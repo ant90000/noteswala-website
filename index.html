@@ -3,40 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NotesWala | Smart AI Study Notes for DU SOL & IGNOU</title>
-    <meta name="description" content="NotesWala (Powered by ExamPass) - Crack your DU SOL and IGNOU exams with Smart AI Notes, 5-Min Audio Summaries, Block Notes, and Solved PYQs for B.Com, BBA & B.A. Start for ₹9!">
-    <meta name="keywords" content="NotesWala, DU SOL Notes PDF, IGNOU Notes PDF, B.Com DU SOL Notes, ExamPass Study Bot, DU SOL Semester 1 Notes">
-    
-    <!-- Tailwind CSS CDN -->
+    <title>NotesWala | DU SOL & IGNOU Instant Exam Notes, PYQs & Audio</title>
+    <meta name="description" content="Instant DU SOL (NEP) & IGNOU study notes, solved PYQs, 1-page cheat sheets, and 5-minute Hinglish audio summaries. Read free on web or unlock full semester PDFs for ₹9.">
+    <meta name="keywords" content="NotesWala, DU SOL Notes, IGNOU Notes, B.Com Sem 1 Notes, Corporate Accounting DU SOL, Company Law Notes, BCOC 131 Notes">
+
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-    <!-- Supabase JS Client (Optional Auto-Sync) -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
     <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                    },
+                    fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
                     colors: {
-                        brand: {
-                            50: '#eef2ff',
-                            100: '#e0e7ff',
-                            500: '#6366f1',
-                            600: '#4f46e5',
-                            700: '#4338ca',
-                            900: '#1e1b4b',
-                        },
+                        brand: { 50: '#eef2ff', 100: '#e0e7ff', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca', 900: '#1e1b4b' },
                         telegram: '#24A1DE',
                     }
                 }
@@ -45,87 +30,20 @@
     </script>
 
     <style>
-        body { background-color: #f8fafc; color: #0f172a; }
-        
-        .glass-nav {
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
-        }
-        .glass-card {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(226, 232, 240, 0.9);
-            box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.06);
-        }
-
-        .blob {
-            position: absolute;
-            filter: blur(90px);
-            z-index: -1;
-            opacity: 0.35;
-            animation: floatBlob 12s ease-in-out infinite;
-        }
-        @keyframes floatBlob {
-            0%, 100% { transform: translate(0, 0) scale(1); }
-            50% { transform: translate(15px, -25px) scale(1.06); }
-        }
-
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .pulse-btn {
-            box-shadow: 0 0 0 0 rgba(36, 161, 222, 0.6);
-            animation: pulseBlue 2s infinite;
-        }
-        @keyframes pulseBlue {
-            0% { box-shadow: 0 0 0 0 rgba(36, 161, 222, 0.6); }
-            70% { box-shadow: 0 0 0 14px rgba(36, 161, 222, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(36, 161, 222, 0); }
-        }
-
-        .timer-circle {
-            width: 68px;
-            height: 68px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: conic-gradient(#4f46e5 var(--progress, 0deg), #e2e8f0 0deg);
-            transition: background 0.2s linear;
-        }
-        .timer-inner {
-            width: 54px;
-            height: 54px;
-            background: white;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 800;
-            font-size: 1.25rem;
-        }
-
+        body { background-color: #f8fafc; color: #0f172a; padding-bottom: 76px; }
+        .glass-nav { background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(12px); border-bottom: 1px solid #e2e8f0; }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .card-hover { transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+        .card-hover:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.08); border-color: #6366f1; }
     </style>
 </head>
-<body class="antialiased selection:bg-brand-600 selection:text-white relative">
+<body class="antialiased selection:bg-brand-600 selection:text-white">
 
-    <!-- ================= ZERO-TOUCH CONFIGURATION ================= -->
+    <!-- ================= CONFIGURATION ================= -->
     <script>
         const APP_CONFIG = {
-            BRAND_NAME: "NotesWala",
             BOT_USERNAME: "ExamPassStudyTestBot",
-            CHANNEL_USERNAME: "ExamPassOfficial",
             LAUNCH_PRICE: "₹9",
             REGULAR_PRICE: "₹49",
             SUPABASE_URL: "",
@@ -134,519 +52,483 @@
         const BOT_URL = `https://t.me/${APP_CONFIG.BOT_USERNAME}`;
     </script>
 
-    <!-- Ambient Background Glow -->
-    <div class="blob bg-brand-500 w-80 h-80 rounded-full top-0 left-[-5rem]"></div>
-    <div class="blob bg-sky-400 w-96 h-96 rounded-full top-32 right-[-6rem]"></div>
-
-    <!-- ================= TOP PROMO BAR ================= -->
-    <div class="bg-gradient-to-r from-brand-900 via-brand-700 to-indigo-900 text-white text-xs sm:text-sm py-2 px-4 text-center font-semibold">
-        🔥 <span class="text-amber-300 font-extrabold">NotesWala Launch Offer:</span> Get 1st Chapter PDF 100% FREE + Full Semester Access at just <span class="underline decoration-amber-400 font-extrabold">₹9</span> (Regular ₹49)!
-    </div>
-
-    <!-- ================= NAVBAR ================= -->
+    <!-- ================= STICKY HEADER (COMPACT & DIRECT) ================= -->
     <header class="sticky top-0 z-40 glass-nav">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6">
+            <div class="flex justify-between items-center h-14">
                 <!-- Brand -->
-                <a href="#" class="flex items-center gap-2.5 group">
-                    <div class="w-10 h-10 rounded-xl bg-brand-600 flex items-center justify-center text-white shadow-md shadow-brand-500/25 group-hover:scale-105 transition">
-                        <i class="fa-solid fa-bolt-lightning text-lg"></i>
+                <a href="#" class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg bg-brand-600 flex items-center justify-center text-white text-sm shadow-sm">
+                        <i class="fa-solid fa-bolt-lightning"></i>
                     </div>
-                    <div>
-                        <span class="text-xl font-extrabold tracking-tight text-slate-900">Notes<span class="text-brand-600">Wala</span></span>
-                        <span class="hidden sm:inline-block ml-1.5 text-[10px] font-bold uppercase tracking-wider bg-brand-50 text-brand-700 px-2 py-0.5 rounded-full border border-brand-200">DU SOL & IGNOU</span>
-                    </div>
+                    <span class="text-lg font-extrabold tracking-tight text-slate-900">Notes<span class="text-brand-600">Wala</span></span>
+                    <span class="text-[10px] font-bold uppercase bg-slate-100 text-slate-700 px-2 py-0.5 rounded border border-slate-200">DU SOL • IGNOU</span>
                 </a>
 
-                <!-- Desktop Nav -->
-                <nav class="hidden md:flex items-center gap-7 text-sm font-bold text-slate-600">
-                    <a href="#library" class="hover:text-brand-600 transition">Notes Library</a>
-                    <a href="#courses" class="hover:text-brand-600 transition">Courses</a>
-                    <a href="#how-it-works" class="hover:text-brand-600 transition">How It Works</a>
-                    <a href="#pricing" class="text-brand-600 hover:text-brand-700 transition">🔥 ₹9 Launch Pass</a>
+                <!-- Quick Nav Links (Desktop) -->
+                <nav class="hidden md:flex items-center gap-6 text-xs font-bold text-slate-600">
+                    <a href="#finder" class="hover:text-brand-600">📚 Subject Finder</a>
+                    <a href="#loop-features" class="hover:text-brand-600">🔄 Web vs Bot</a>
+                    <button onclick="openPassModal()" class="text-amber-600 hover:text-amber-700">🔥 ₹9 Semester Pass</button>
                 </nav>
 
-                <!-- CTA & Mobile Toggle -->
-                <div class="flex items-center gap-3">
-                    <a href="https://t.me/ExamPassStudyTestBot" target="_blank" rel="noopener noreferrer" 
-                       class="bot-link inline-flex items-center gap-2 bg-telegram hover:bg-[#1d8abf] text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-sm transition active:scale-95">
-                        <i class="fa-brands fa-telegram text-base"></i>
-                        <span>Open Study Bot</span>
+                <!-- Right Actions -->
+                <div class="flex items-center gap-2">
+                    <button onclick="openPassModal()" class="inline-flex items-center gap-1.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs px-3 py-2 rounded-lg shadow-sm transition">
+                        <i class="fa-solid fa-crown text-[11px]"></i>
+                        <span>₹9 Pass</span>
+                    </button>
+                    <a href="https://t.me/ExamPassStudyTestBot" target="_blank" rel="noopener"
+                       class="bot-link inline-flex items-center gap-1.5 bg-telegram hover:bg-[#1d8abf] text-white font-bold text-xs px-3 py-2 rounded-lg shadow-sm transition">
+                        <i class="fa-brands fa-telegram text-sm"></i>
+                        <span class="hidden sm:inline">Telegram Bot</span>
+                        <span class="sm:hidden">Bot</span>
                     </a>
-                    <button id="mobile-menu-btn" aria-label="Menu" class="md:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100 focus:outline-none">
-                        <i class="fa-solid fa-bars text-xl"></i>
+                    <button id="mobile-menu-btn" aria-label="Menu" class="md:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100">
+                        <i class="fa-solid fa-bars text-base"></i>
                     </button>
                 </div>
             </div>
         </div>
 
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-2 shadow-xl">
-            <a href="#library" class="block py-2.5 px-3 rounded-lg text-sm font-bold text-slate-700 hover:bg-brand-50 hover:text-brand-600">📂 NotesWala Library (Free Web Read)</a>
-            <a href="#courses" class="block py-2.5 px-3 rounded-lg text-sm font-bold text-slate-700 hover:bg-brand-50 hover:text-brand-600">🎓 DU SOL & IGNOU Courses</a>
-            <a href="#how-it-works" class="block py-2.5 px-3 rounded-lg text-sm font-bold text-slate-700 hover:bg-brand-50 hover:text-brand-600">⚡ How It Works</a>
-            <a href="#pricing" class="block py-2.5 px-3 rounded-lg text-sm font-bold text-brand-600 bg-brand-50">💎 ₹9 Early Bird Pass</a>
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 py-3 space-y-2 shadow-lg">
+            <a href="#finder" class="block py-2 px-3 rounded-lg text-xs font-bold text-slate-700 bg-slate-50">🔍 Search Notes & Solved PYQs</a>
+            <button onclick="openPassModal()" class="w-full text-left py-2 px-3 rounded-lg text-xs font-bold text-amber-900 bg-amber-50 border border-amber-200">🔥 ₹9 Unlimited Semester Pass (Save 80%)</button>
+            <a href="https://t.me/ExamPassStudyTestBot" target="_blank" class="bot-link block py-2 px-3 rounded-lg text-xs font-bold text-telegram bg-sky-50">✈️ Open @ExamPassStudyTestBot (1st PDF Free)</a>
         </div>
     </header>
 
-    <!-- ================= HERO SECTION ================= -->
-    <section class="pt-10 pb-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto text-center reveal active">
-        <div class="inline-flex items-center gap-2 bg-white border border-slate-200 text-brand-700 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold mb-6 shadow-sm">
-            <span class="flex h-2 w-2 rounded-full bg-emerald-500 animate-ping"></span>
-            <span>India's #1 Smart Study Hub for DU SOL & IGNOU</span>
+    <!-- ================= ABOVE-THE-FOLD DASHBOARD (NO TIME WASTE) ================= -->
+    <section id="finder" class="pt-5 pb-6 px-3 sm:px-6 max-w-7xl mx-auto">
+        
+        <!-- Compact Value + ₹9 Offer Banner right at the top -->
+        <div class="bg-slate-900 text-white rounded-2xl p-4 sm:p-5 mb-5 shadow-md border border-slate-800 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+            <div>
+                <div class="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-400 mb-1">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                    <span>2026 NEP UGCF & IGNOU Exam Ready • Zero Fluff</span>
+                </div>
+                <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+                    Read 1-Page Cheat Sheets Free — Or Unlock Full Semester PDFs @ <span class="text-amber-400 underline">₹9</span>
+                </h1>
+                <p class="text-xs text-slate-300 mt-1">
+                    Instant Web Revision below • 1st Full Chapter PDF + 5-Min Audio Summary <strong>100% Free</strong> on our Telegram Bot.
+                </p>
+            </div>
+            <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0">
+                <a href="https://t.me/ExamPassStudyTestBot?start=web_free_pdf" target="_blank" rel="noopener"
+                   class="w-full sm:w-auto text-center bg-telegram hover:bg-[#1d8abf] text-white font-extrabold text-xs sm:text-sm px-4 py-3 rounded-xl shadow transition">
+                    <i class="fa-brands fa-telegram mr-1"></i> Claim 1st Free PDF
+                </a>
+                <button onclick="openPassModal()"
+                        class="w-full sm:w-auto text-center bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm px-4 py-3 rounded-xl shadow transition">
+                    ⚡ Unlock All @ ₹9
+                </button>
+            </div>
         </div>
 
-        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.12] mb-5">
-            300-Page Books Chhodo,<br>
-            <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 via-indigo-600 to-sky-500">NotesWala Se 1 Raat Mein Padho!</span>
-        </h1>
+        <!-- Instant Search + University/Semester Controls (Immediately Visible) -->
+        <div class="bg-white rounded-2xl p-3 sm:p-4 border border-slate-200 shadow-sm mb-5 space-y-3">
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <!-- Search Input -->
+                <div class="relative flex-1">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                    <input type="text" id="search-input" placeholder="Type subject or paper code (e.g. Corporate Accounting, Company Law, BCOC-131, History)..."
+                           class="w-full pl-9 pr-8 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:bg-white focus:border-brand-600 outline-none text-xs sm:text-sm font-semibold">
+                    <button id="clear-search" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-xs">
+                        <i class="fa-solid fa-circle-xmark"></i>
+                    </button>
+                </div>
 
-        <p class="text-base sm:text-lg lg:text-xl text-slate-600 max-w-2xl mx-auto mb-8 font-medium leading-relaxed">
-            Read free chapter summaries right here on <strong class="text-slate-900">NotesWala</strong>, or unlock instant <strong class="text-slate-900">Unit-wise PDFs, 5-Min Hinglish Audio Notes & Solved PYQs</strong> on our automated Telegram Bot.
-        </p>
+                <!-- Semester Filter Dropdown -->
+                <select id="sem-select" onchange="renderNotes()" class="py-2.5 px-3 rounded-xl bg-slate-50 border border-slate-300 text-xs sm:text-sm font-bold text-slate-700 outline-none focus:border-brand-600">
+                    <option value="ALL">All Semesters (Sem 1–6)</option>
+                    <option value="1">Semester 1</option>
+                    <option value="2">Semester 2</option>
+                    <option value="3">Semester 3</option>
+                    <option value="4">Semester 4–6</option>
+                </select>
+            </div>
 
-        <!-- Dual Action Buttons -->
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-xl mx-auto">
-            <a href="https://t.me/ExamPassStudyTestBot" target="_blank" rel="noopener noreferrer" 
-               class="bot-link w-full sm:w-auto pulse-btn inline-flex items-center justify-center gap-3 bg-telegram hover:bg-[#1d8abf] text-white font-extrabold text-base px-7 py-4 rounded-2xl shadow-lg transition transform hover:-translate-y-0.5">
-                <i class="fa-brands fa-telegram text-2xl"></i>
-                <span>Get 1st PDF FREE on Bot</span>
-            </a>
-            <a href="#library" 
-               class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-extrabold text-base px-7 py-4 rounded-2xl shadow-sm transition">
-                <i class="fa-solid fa-book-open text-brand-600"></i>
-                <span>Read Free on Website</span>
-            </a>
+            <!-- Course Filter Pills -->
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5">
+                <button data-filter="ALL" class="filter-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-slate-900 text-white transition">All Courses (10)</button>
+                <button data-filter="B.Com" class="filter-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">DU SOL B.Com</button>
+                <button data-filter="B.Com_Hons" class="filter-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">B.Com (Hons)</button>
+                <button data-filter="BBA" class="filter-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">BBA / BMS</button>
+                <button data-filter="B.A_Prog" class="filter-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">B.A. Prog</button>
+                <button data-filter="IGNOU" class="filter-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">IGNOU (BAG/BCOMG)</button>
+            </div>
         </div>
 
-        <!-- Stats Bar -->
-        <div class="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto pt-8 border-t border-slate-200/80">
-            <div class="bg-white/70 p-3 rounded-xl border border-slate-200/60">
-                <div class="text-xl sm:text-2xl font-extrabold text-slate-900">Sem 1–6</div>
-                <div class="text-xs font-semibold text-slate-500">All Core Subjects</div>
-            </div>
-            <div class="bg-white/70 p-3 rounded-xl border border-slate-200/60">
-                <div class="text-xl sm:text-2xl font-extrabold text-emerald-600">100% Free</div>
-                <div class="text-xs font-semibold text-slate-500">Web Note Reader</div>
-            </div>
-            <div class="bg-white/70 p-3 rounded-xl border border-slate-200/60">
-                <div class="text-xl sm:text-2xl font-extrabold text-brand-600">5-Min Audio</div>
-                <div class="text-xs font-semibold text-slate-500">Hinglish Podcasts</div>
-            </div>
-            <div class="bg-white/70 p-3 rounded-xl border border-slate-200/60">
-                <div class="text-xl sm:text-2xl font-extrabold text-amber-500">₹9 Pass</div>
-                <div class="text-xs font-semibold text-slate-500">Launch Offer</div>
-            </div>
+        <!-- Notes Cards Grid (Visible without scrolling) -->
+        <div id="notes-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+        <!-- Empty Search Fallback -->
+        <div id="empty-state" class="hidden text-center py-10 bg-white rounded-2xl border border-slate-200 max-w-md mx-auto my-4 p-4">
+            <p class="text-sm font-extrabold text-slate-800">Can't find this subject on the web preview?</p>
+            <p class="text-xs text-slate-500 mt-1 mb-4">Our Telegram Bot holds the complete Sem 1–6 database for DU SOL & IGNOU.</p>
+            <a href="https://t.me/ExamPassStudyTestBot?start=search_missing" target="_blank" class="bot-link inline-flex items-center gap-2 bg-brand-600 text-white font-bold text-xs px-5 py-2.5 rounded-xl">
+                <i class="fa-brands fa-telegram"></i> Get It Directly on Bot
+            </a>
         </div>
     </section>
 
     <!-- ================= ADSENSE BANNER 1 ================= -->
-    <div class="max-w-5xl mx-auto px-4 my-4">
-        <div class="w-full min-h-[95px] bg-slate-100 border-2 border-dashed border-slate-300 rounded-2xl flex flex-col items-center justify-center p-4 text-center">
-            <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Sponsored Advertisement</span>
-            <p class="text-xs text-slate-400 mt-0.5">Google AdSense Top Display Banner (Responsive 728x90 / 320x100)</p>
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 my-3">
+        <div class="w-full min-h-[80px] bg-white border border-dashed border-slate-300 rounded-xl flex flex-col items-center justify-center p-3 text-center">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Sponsored Ad Slot</span>
+            <p class="text-[11px] text-slate-400">Google AdSense Responsive Banner (728x90 / 320x100)</p>
         </div>
     </div>
 
-    <!-- ================= INTERACTIVE NOTES LIBRARY (WEB DOWNLOADS + ADS) ================= -->
-    <section id="library" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal">
-        <div class="text-center max-w-2xl mx-auto mb-8">
-            <span class="text-brand-600 font-extrabold text-xs uppercase tracking-wider bg-brand-50 px-3 py-1 rounded-full border border-brand-200">NotesWala Direct Access</span>
-            <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-3 mb-2">Interactive Study Notes Library</h2>
-            <p class="text-slate-600 text-sm sm:text-base">Select your course or search any subject below to read free revision notes or download the complete PDF.</p>
-        </div>
-
-        <!-- Search & Filter Bar -->
-        <div class="max-w-4xl mx-auto mb-8 space-y-4">
-            <div class="relative">
-                <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
-                <input type="text" id="search-input" placeholder="Search subject (e.g. Financial Accounting, Company Law, Business Statistics, History...)" 
-                       class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-white border border-slate-300 focus:border-brand-600 focus:ring-2 focus:ring-brand-500/20 outline-none text-sm font-medium shadow-sm transition">
-            </div>
-
-            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2" id="filter-container">
-                <button data-filter="ALL" class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-slate-900 text-white shadow-sm transition">All Subjects</button>
-                <button data-filter="B.Com" class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:border-brand-500 transition">🎓 DU SOL B.Com</button>
-                <button data-filter="B.Com_Hons" class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:border-brand-500 transition">🏆 B.Com (Hons)</button>
-                <button data-filter="BBA" class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:border-brand-500 transition">📊 BBA / BMS</button>
-                <button data-filter="B.A_Prog" class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:border-brand-500 transition">📖 B.A. Programme</button>
-                <button data-filter="IGNOU" class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:border-brand-500 transition">🏛️ IGNOU (BAG / BCOMG)</button>
-            </div>
-        </div>
-
-        <!-- Dynamic Notes Grid -->
-        <div id="notes-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-
-        <!-- Empty Search State -->
-        <div id="empty-state" class="hidden text-center py-12 bg-white rounded-2xl border border-slate-200 max-w-lg mx-auto">
-            <i class="fa-solid fa-folder-open text-4xl text-slate-300 mb-3"></i>
-            <h3 class="text-lg font-bold text-slate-800">Subject Not Listed Here Yet?</h3>
-            <p class="text-xs sm:text-sm text-slate-500 max-w-sm mx-auto mt-1 mb-5">All 6 Semesters of DU SOL & IGNOU notes are directly available inside our automated Telegram Study Bot!</p>
-            <a href="https://t.me/ExamPassStudyTestBot" target="_blank" rel="noopener noreferrer" class="bot-link inline-flex items-center gap-2 bg-brand-600 text-white font-bold text-sm px-6 py-3 rounded-xl">
-                <i class="fa-brands fa-telegram"></i> Search Inside Telegram Bot
-            </a>
-        </div>
-    </section>
-
-    <!-- ================= COURSE CATALOG OVERVIEW (6 CARDS) ================= -->
-    <section id="courses" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-white rounded-3xl border border-slate-200/80 shadow-sm my-8 reveal">
-        <div class="text-center max-w-2xl mx-auto mb-12">
-            <span class="text-brand-600 font-extrabold text-xs uppercase tracking-wider">Complete University Coverage</span>
-            <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1 mb-3">DU SOL & IGNOU Degree Catalog</h2>
-            <p class="text-slate-600 text-sm sm:text-base">Every course includes Unit-wise PDF Notes, 5-Min Hinglish Audio Summaries, and Top 15 Repeated Exam Questions.</p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div class="rounded-2xl border border-slate-200 p-6 hover:border-brand-500 hover:shadow-lg transition flex flex-col justify-between bg-slate-50/50">
+    <!-- ================= WHY USE BOTH? (THE WEBSITE ⇄ TELEGRAM LOOP) ================= -->
+    <section id="loop-features" class="py-8 px-3 sm:px-6 max-w-7xl mx-auto">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
                 <div>
-                    <div class="flex justify-between items-center mb-4">
-                        <span class="w-11 h-11 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center text-lg"><i class="fa-solid fa-chart-pie"></i></span>
-                        <span class="text-xs font-bold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">DU SOL • Sem 1–6</span>
-                    </div>
-                    <h3 class="text-xl font-extrabold text-slate-900">B.Com (Programme)</h3>
-                    <p class="text-xs text-slate-500 mt-1 mb-4">Financial Accounting, Business Laws, BOM, Corporate Accounting, Company Law, Cost & Management Accounting, GST.</p>
+                    <span class="text-[11px] font-extrabold uppercase text-brand-600">Smart Ecosystem</span>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">How to Use NotesWala Web + Bot Together</h2>
                 </div>
-                <a href="https://t.me/ExamPassStudyTestBot" target="_blank" class="bot-link w-full text-center bg-slate-900 hover:bg-brand-600 text-white font-bold text-sm py-3 rounded-xl transition">Open B.Com Bot Menu &rarr;</a>
+                <span class="text-xs font-bold text-slate-500">Zero login • Synced experience</span>
             </div>
 
-            <div class="rounded-2xl border border-slate-200 p-6 hover:border-brand-500 hover:shadow-lg transition flex flex-col justify-between bg-slate-50/50">
-                <div>
-                    <div class="flex justify-between items-center mb-4">
-                        <span class="w-11 h-11 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center text-lg"><i class="fa-solid fa-award"></i></span>
-                        <span class="text-xs font-bold bg-purple-100 text-purple-800 px-2.5 py-1 rounded-full">DU SOL • Sem 1–6</span>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                    <div class="font-extrabold text-slate-900 mb-1 flex items-center gap-2">
+                        <i class="fa-solid fa-laptop-code text-brand-600"></i> 1. On This Website (100% Free)
                     </div>
-                    <h3 class="text-xl font-extrabold text-slate-900">B.Com (Honours)</h3>
-                    <p class="text-xs text-slate-500 mt-1 mb-4">Management Principles, Financial & Corporate Accounting, Business Maths, Statistics, Income Tax, Auditing & GE Minors.</p>
+                    <p class="text-slate-600 leading-relaxed">
+                        Read <strong>1-Page Last-Minute Cheat Sheets</strong>, solved high-weightage exam questions, and test yourself with quick Viva/MCQ flashcards before entering the exam hall.
+                    </p>
                 </div>
-                <a href="https://t.me/ExamPassStudyTestBot" target="_blank" class="bot-link w-full text-center bg-slate-900 hover:bg-brand-600 text-white font-bold text-sm py-3 rounded-xl transition">Open B.Com (H) Menu &rarr;</a>
-            </div>
 
-            <div class="rounded-2xl border border-slate-200 p-6 hover:border-brand-500 hover:shadow-lg transition flex flex-col justify-between bg-slate-50/50">
-                <div>
-                    <div class="flex justify-between items-center mb-4">
-                        <span class="w-11 h-11 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-lg"><i class="fa-solid fa-briefcase"></i></span>
-                        <span class="text-xs font-bold bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full">DU SOL • Sem 1–6</span>
+                <div class="p-4 rounded-xl bg-sky-50/70 border border-sky-200/80">
+                    <div class="font-extrabold text-slate-900 mb-1 flex items-center gap-2">
+                        <i class="fa-brands fa-telegram text-telegram"></i> 2. On Our Telegram Bot
                     </div>
-                    <h3 class="text-xl font-extrabold text-slate-900">BBA (FIA) / BMS</h3>
-                    <p class="text-xs text-slate-500 mt-1 mb-4">Micro & Macroeconomics, Quantitative Techniques, Organizational Behavior, Marketing, HR & Strategic Management.</p>
+                    <p class="text-slate-600 leading-relaxed">
+                        Download <strong>Offline Unit 1–5 Full PDFs</strong>, listen to <strong>5-Min Hinglish Audio Podcasts</strong> while commuting on the metro, and get instant exam updates.
+                    </p>
                 </div>
-                <a href="https://t.me/ExamPassStudyTestBot" target="_blank" class="bot-link w-full text-center bg-slate-900 hover:bg-brand-600 text-white font-bold text-sm py-3 rounded-xl transition">Open BBA Menu &rarr;</a>
-            </div>
 
-            <div class="rounded-2xl border border-slate-200 p-6 hover:border-brand-500 hover:shadow-lg transition flex flex-col justify-between bg-slate-50/50">
-                <div>
-                    <div class="flex justify-between items-center mb-4">
-                        <span class="w-11 h-11 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center text-lg"><i class="fa-solid fa-book-open-reader"></i></span>
-                        <span class="text-xs font-bold bg-rose-100 text-rose-800 px-2.5 py-1 rounded-full">DU SOL • Sem 1–6</span>
+                <div class="p-4 rounded-xl bg-amber-50/80 border border-amber-200">
+                    <div class="font-extrabold text-slate-900 mb-1 flex items-center gap-2">
+                        <i class="fa-solid fa-bolt text-amber-500"></i> 3. The ₹9 Unlimited Pass
                     </div>
-                    <h3 class="text-xl font-extrabold text-slate-900">B.A. Programme</h3>
-                    <p class="text-xs text-slate-500 mt-1 mb-4">Political Theory, History of India, Economics, Education, English, Hindi Sahitya, EVS, AEC, SEC & VAC Papers.</p>
-                </div>
-                <a href="https://t.me/ExamPassStudyTestBot" target="_blank" class="bot-link w-full text-center bg-slate-900 hover:bg-brand-600 text-white font-bold text-sm py-3 rounded-xl transition">Open B.A. Prog Menu &rarr;</a>
-            </div>
-
-            <div class="rounded-2xl border border-slate-200 p-6 hover:border-brand-500 hover:shadow-lg transition flex flex-col justify-between bg-slate-50/50">
-                <div>
-                    <div class="flex justify-between items-center mb-4">
-                        <span class="w-11 h-11 rounded-xl bg-teal-100 text-teal-600 flex items-center justify-center text-lg"><i class="fa-solid fa-building-columns"></i></span>
-                        <span class="text-xs font-bold bg-teal-100 text-teal-800 px-2.5 py-1 rounded-full">IGNOU • All Blocks</span>
-                    </div>
-                    <h3 class="text-xl font-extrabold text-slate-900">IGNOU B.A. (BAG)</h3>
-                    <p class="text-xs text-slate-500 mt-1 mb-4">Simplified Block-wise Summary PDFs, TEE Previous Year Solved Papers, and Solved Assignment Reference Guides.</p>
-                </div>
-                <a href="https://t.me/ExamPassStudyTestBot" target="_blank" class="bot-link w-full text-center bg-slate-900 hover:bg-brand-600 text-white font-bold text-sm py-3 rounded-xl transition">Open IGNOU BAG &rarr;</a>
-            </div>
-
-            <div class="rounded-2xl border border-slate-200 p-6 hover:border-brand-500 hover:shadow-lg transition flex flex-col justify-between bg-slate-50/50">
-                <div>
-                    <div class="flex justify-between items-center mb-4">
-                        <span class="w-11 h-11 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-lg"><i class="fa-solid fa-graduation-cap"></i></span>
-                        <span class="text-xs font-bold bg-indigo-100 text-indigo-800 px-2.5 py-1 rounded-full">IGNOU • All Blocks</span>
-                    </div>
-                    <h3 class="text-xl font-extrabold text-slate-900">IGNOU B.Com (BCOMG)</h3>
-                    <p class="text-xs text-slate-500 mt-1 mb-4">BCOC-131, BCOC-132, BCOC-133, BCOC-134 & all semester blocks explained in easy Hinglish & English points.</p>
-                </div>
-                <a href="https://t.me/ExamPassStudyTestBot" target="_blank" class="bot-link w-full text-center bg-slate-900 hover:bg-brand-600 text-white font-bold text-sm py-3 rounded-xl transition">Open IGNOU BCOMG &rarr;</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- ================= HOW IT WORKS & ₹9 LAUNCH PASS ================= -->
-    <section id="how-it-works" class="py-14 sm:py-20 bg-slate-900 text-white px-4 sm:px-6 lg:px-8 reveal">
-        <div class="max-w-6xl mx-auto">
-            <div class="text-center max-w-2xl mx-auto mb-12">
-                <span class="bg-brand-500/20 text-brand-200 border border-brand-400/30 font-bold text-xs uppercase tracking-wider px-3.5 py-1 rounded-full">3-Step Instant Setup</span>
-                <h2 class="text-2xl sm:text-4xl font-extrabold mt-3 mb-3">How NotesWala Works</h2>
-                <p class="text-slate-400 text-sm sm:text-base">Zero app installs. Zero login forms. Study on the website with ads or unlock ad-free PDFs on Telegram.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-                <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-6">
-                    <div class="w-10 h-10 rounded-xl bg-brand-600 text-white font-extrabold flex items-center justify-center text-lg mb-4">1</div>
-                    <h3 class="text-lg font-bold mb-2">Pick Your Subject</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">Browse the NotesWala library for free chapter previews, or launch our Telegram Study Bot and select your semester (1 to 6).</p>
-                </div>
-
-                <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-6">
-                    <div class="w-10 h-10 rounded-xl bg-emerald-500 text-slate-950 font-extrabold flex items-center justify-center text-lg mb-4">2</div>
-                    <h3 class="text-lg font-bold mb-2">Claim 1st PDF 100% Free</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">Every student gets their first full unit PDF note or audio summary completely free on Telegram to test our quality first.</p>
-                </div>
-
-                <div id="pricing" class="bg-gradient-to-br from-brand-600 via-indigo-700 to-slate-900 border-2 border-amber-400/80 rounded-2xl p-6 shadow-2xl relative">
-                    <span class="absolute -top-3 right-4 bg-amber-400 text-slate-950 text-[11px] font-extrabold px-3 py-0.5 rounded-full uppercase tracking-wide">Limited Launch Offer</span>
-                    <div class="flex items-baseline gap-2 mb-2">
-                        <span class="text-3xl font-extrabold text-white">₹9</span>
-                        <span class="text-sm text-indigo-200 line-through">₹49</span>
-                        <span class="text-xs text-amber-300 font-bold">/ 30 Days Unlimited</span>
-                    </div>
-                    <h3 class="text-lg font-extrabold mb-2">Unlock All Subjects Pass</h3>
-                    <p class="text-indigo-100 text-sm leading-relaxed mb-5">Pay via any UPI App (Paytm/GPay/PhonePe) or Telegram Stars and get instant 1-click access to all PDFs, Audio Notes & PYQs!</p>
-                    <a href="https://t.me/ExamPassStudyTestBot" target="_blank" class="bot-link block w-full text-center bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm py-3 rounded-xl transition">
-                        Claim ₹9 Pass on Bot &rarr;
-                    </a>
+                    <p class="text-slate-600 leading-relaxed">
+                        1st Chapter PDF is free for everyone. Need the whole semester? Pay <strong>₹9 once via UPI</strong> inside the bot to unlock every subject, unit PDF & audio summary for 30 days.
+                    </p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ================= ADSENSE BANNER 2 ================= -->
-    <div class="max-w-5xl mx-auto px-4 my-10">
-        <div class="w-full min-h-[95px] bg-slate-100 border-2 border-dashed border-slate-300 rounded-2xl flex flex-col items-center justify-center p-4 text-center">
-            <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Sponsored Advertisement</span>
-            <p class="text-xs text-slate-400 mt-0.5">Google AdSense Multiplex / Footer Banner Placeholder</p>
-        </div>
-    </div>
-
-    <!-- ================= FOOTER (ADSENSE COMPLIANT) ================= -->
-    <footer class="bg-white border-t border-slate-200 pt-10 pb-8 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
-            <div class="text-center sm:text-left">
-                <div class="inline-flex items-center gap-2">
-                    <div class="w-7 h-7 rounded-lg bg-brand-600 flex items-center justify-center text-white text-xs">
-                        <i class="fa-solid fa-bolt-lightning"></i>
-                    </div>
-                    <span class="text-lg font-extrabold text-slate-900">Notes<span class="text-brand-600">Wala</span></span>
-                </div>
-                <p class="text-xs text-slate-500 mt-2 max-w-md">
-                    &copy; 2026 NotesWala (Powered by ExamPass). All rights reserved. Independent educational platform created with AI-assisted original study notes; not officially affiliated with Delhi University (DU SOL) or IGNOU.
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-white border-t border-slate-200 py-8 px-3 sm:px-6 mt-6">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+                <span class="text-base font-extrabold text-slate-900">Notes<span class="text-brand-600">Wala</span></span>
+                <p class="text-[11px] text-slate-500 mt-1">
+                    &copy; 2026 NotesWala (ExamPass). Independent educational platform; not affiliated with DU SOL or IGNOU.
                 </p>
             </div>
-
-            <div class="flex flex-wrap justify-center items-center gap-5 text-xs sm:text-sm font-bold text-slate-600">
-                <button onclick="openPolicyModal('privacy')" class="hover:text-brand-600 transition">Privacy Policy</button>
-                <button onclick="openPolicyModal('terms')" class="hover:text-brand-600 transition">Terms of Use</button>
-                <button onclick="openPolicyModal('contact')" class="hover:text-brand-600 transition">Contact & Support</button>
-                <a href="https://t.me/ExamPassStudyTestBot" target="_blank" class="bot-link text-telegram hover:underline flex items-center gap-1">
-                    <i class="fa-brands fa-telegram"></i> @ExamPassStudyTestBot
-                </a>
+            <div class="flex flex-wrap justify-center gap-4 text-xs font-bold text-slate-600">
+                <button onclick="openPolicyModal('privacy')" class="hover:text-brand-600">Privacy Policy</button>
+                <button onclick="openPolicyModal('terms')" class="hover:text-brand-600">Terms</button>
+                <button onclick="openPolicyModal('contact')" class="hover:text-brand-600">Support</button>
+                <a href="https://t.me/ExamPassStudyTestBot" target="_blank" class="bot-link text-telegram">@ExamPassStudyTestBot</a>
             </div>
         </div>
     </footer>
 
-    <!-- ================= AD-MONETIZED DOWNLOAD & WEB READER MODAL ================= -->
-    <div id="download-modal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-        <div class="bg-white max-w-xl w-full rounded-3xl p-6 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto" id="modal-box">
-            <div class="flex justify-between items-start gap-4 pb-4 border-b border-slate-100">
-                <div>
-                    <span id="modal-badge" class="text-[11px] font-extrabold uppercase tracking-wider bg-brand-50 text-brand-700 px-2.5 py-0.5 rounded-full">DU SOL</span>
-                    <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1" id="modal-title">Preparing Study Material...</h3>
+    <!-- ================= STICKY BOTTOM BAR (ALWAYS VISIBLE ₹9 PASS) ================= -->
+    <div class="fixed bottom-0 inset-x-0 z-30 bg-slate-900/95 backdrop-blur-md text-white border-t border-slate-700 px-3 py-2.5 shadow-2xl">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <span class="bg-amber-400 text-slate-950 font-extrabold text-xs px-2 py-1 rounded-md shrink-0">₹9 PASS</span>
+                <div class="truncate">
+                    <p class="text-xs sm:text-sm font-extrabold truncate">Unlock All Sem 1–6 PDFs, Audio & Solved PYQs</p>
+                    <p class="text-[10px] text-slate-300 hidden sm:block">1st PDF 100% Free • Instant UPI Activation on Telegram</p>
                 </div>
-                <button onclick="closeDownloadModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-rose-100 hover:text-rose-600 flex items-center justify-center text-slate-500 transition">
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <button onclick="openPassModal()" class="bg-white/10 hover:bg-white/20 text-white font-bold text-xs px-3 py-2 rounded-lg border border-white/15">
+                    Details
+                </button>
+                <a href="https://t.me/ExamPassStudyTestBot?start=claim_9_pass" target="_blank" rel="noopener"
+                   class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs px-3.5 py-2 rounded-lg shadow">
+                    Claim @ ₹9 &rarr;
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= INSTANT STUDY READER + BOT LOOP MODAL ================= -->
+    <div id="study-modal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-4">
+        <div class="bg-white max-w-2xl w-full rounded-2xl p-4 sm:p-6 shadow-2xl border border-slate-200 max-h-[92vh] overflow-y-auto">
+            
+            <!-- Modal Header -->
+            <div class="flex justify-between items-start gap-3 pb-3 border-b border-slate-200">
+                <div>
+                    <span id="modal-badge" class="text-[10px] font-extrabold uppercase bg-brand-50 text-brand-700 px-2 py-0.5 rounded border border-brand-200">DU SOL</span>
+                    <h3 id="modal-title" class="text-base sm:text-xl font-extrabold text-slate-900 mt-1">Subject Title</h3>
+                </div>
+                <button onclick="closeStudyModal()" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-rose-100 hover:text-rose-600 flex items-center justify-center text-slate-500 shrink-0">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
 
-            <div class="my-4 w-full min-h-[160px] bg-slate-100 border-2 border-dashed border-slate-300 rounded-2xl flex flex-col items-center justify-center p-4 text-center">
-                <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Advertisement</span>
-                <p class="text-xs text-slate-500 font-medium mt-1">Google AdSense In-Modal Display Ad (300x250)</p>
-                <span class="text-[11px] text-slate-400 mt-1">Supports NotesWala free student notes</span>
+            <!-- Tabs Inside Reader: 1. Cheat Sheet (Instant) | 2. Solved Q&A (Instant) | 3. Full PDF Download -->
+            <div class="flex gap-1.5 my-3 bg-slate-100 p-1 rounded-xl text-xs font-extrabold">
+                <button onclick="switchReaderTab('cheat')" id="tab-cheat" class="flex-1 py-2 rounded-lg bg-white text-slate-900 shadow-sm">⚡ 1-Page Cheat Sheet</button>
+                <button onclick="switchReaderTab('pyq')" id="tab-pyq" class="flex-1 py-2 rounded-lg text-slate-600 hover:text-slate-900">🎯 Repeated PYQ</button>
+                <button onclick="switchReaderTab('download')" id="tab-download" class="flex-1 py-2 rounded-lg text-brand-600 hover:text-brand-700">📥 Full PDF & Audio</button>
             </div>
 
-            <div id="timer-section" class="py-4 flex flex-col items-center justify-center text-center">
-                <div id="timer-circle" class="timer-circle" style="--progress: 0deg;">
-                    <div class="timer-inner text-brand-600" id="countdown-num">8</div>
+            <!-- TAB 1: Instant Cheat Sheet (Zero Wait = High Retention) -->
+            <div id="panel-cheat" class="space-y-3">
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line font-medium" id="modal-cheat-content"></div>
+                <div class="flex items-center justify-between bg-indigo-50 border border-indigo-200 rounded-xl p-3">
+                    <span class="text-xs font-bold text-indigo-950">Want all 5 Units + 5-Min Hinglish Audio on your phone?</span>
+                    <button onclick="switchReaderTab('download')" class="bg-brand-600 text-white font-extrabold text-xs px-3 py-1.5 rounded-lg shrink-0">Get Full PDF &rarr;</button>
                 </div>
-                <p class="text-sm font-bold text-slate-700 mt-3">Generating Free Revision Sheet & Bot Link...</p>
-                <p class="text-xs text-slate-400 mt-0.5">Please wait a few seconds</p>
             </div>
 
-            <div id="unlocked-section" class="hidden space-y-4">
-                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-left">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 flex items-center gap-1.5">
-                            <i class="fa-solid fa-circle-check"></i> Free Web Quick-Revision Preview
-                        </span>
-                        <button onclick="downloadSummaryTxt()" class="text-xs font-bold text-brand-600 hover:underline flex items-center gap-1">
-                            <i class="fa-solid fa-file-arrow-down"></i> Save Cheat-Sheet (.txt)
-                        </button>
-                    </div>
-                    <div id="modal-preview-text" class="text-xs sm:text-sm text-slate-700 space-y-2 leading-relaxed max-h-44 overflow-y-auto pr-1"></div>
+            <!-- TAB 2: Instant Solved PYQ + Interactive Self-Check -->
+            <div id="panel-pyq" class="hidden space-y-3">
+                <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-3.5">
+                    <span class="text-[10px] font-extrabold uppercase bg-amber-200 text-amber-950 px-2 py-0.5 rounded">15-Mark Repeated Exam Question</span>
+                    <p id="modal-pyq-q" class="text-xs sm:text-sm font-extrabold text-slate-900 mt-2"></p>
+                    <div id="modal-pyq-a" class="text-xs sm:text-sm text-slate-700 mt-2 pt-2 border-t border-amber-200/80 whitespace-pre-line leading-relaxed"></div>
+                </div>
+            </div>
+
+            <!-- TAB 3: Ad-Supported Download + Deep Link to Bot -->
+            <div id="panel-download" class="hidden space-y-3">
+                <!-- AdSense Slot Inside Download Tab (Policy Safe) -->
+                <div class="w-full min-h-[120px] bg-slate-100 border border-dashed border-slate-300 rounded-xl flex flex-col items-center justify-center p-3 text-center">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Sponsored Advertisement</span>
+                    <p class="text-xs text-slate-500 mt-0.5">Google AdSense In-Article Display Slot (300x250)</p>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                    <a id="modal-bot-btn" href="https://t.me/ExamPassStudyTestBot" target="_blank" rel="noopener noreferrer"
-                       class="w-full inline-flex items-center justify-center gap-2 bg-telegram hover:bg-[#1d8abf] text-white font-extrabold text-sm py-3.5 px-4 rounded-xl shadow-md transition">
-                        <i class="fa-brands fa-telegram text-lg"></i>
-                        <span>Get Full PDF on Bot</span>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                    <a id="modal-bot-deeplink" href="https://t.me/ExamPassStudyTestBot" target="_blank" rel="noopener"
+                       class="w-full inline-flex items-center justify-center gap-2 bg-telegram hover:bg-[#1d8abf] text-white font-extrabold text-xs sm:text-sm py-3 px-4 rounded-xl shadow transition">
+                        <i class="fa-brands fa-telegram text-base"></i>
+                        <span>Send Full PDF & Audio on Bot</span>
                     </a>
                     <button onclick="downloadSummaryTxt()"
-                            class="w-full inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm py-3.5 px-4 rounded-xl transition">
-                        <i class="fa-solid fa-download"></i>
-                        <span>Download Web Summary</span>
+                            class="w-full inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm py-3 px-4 rounded-xl transition">
+                        <i class="fa-solid fa-file-arrow-down"></i>
+                        <span>Download Web Cheat-Sheet (.txt)</span>
                     </button>
                 </div>
+                <p class="text-[11px] text-center text-slate-500">
+                    💡 <strong>Tip:</strong> First unit PDF on Telegram is ₹0. Unlock all subjects for 30 days at just <strong>₹9</strong>!
+                </p>
             </div>
         </div>
     </div>
 
-    <!-- ================= LEGAL / POLICY MODAL ================= -->
+    <!-- ================= ₹9 PASS DETAILS MODAL (NO SCROLLING NEEDED) ================= -->
+    <div id="pass-modal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-slate-900 text-white max-w-md w-full rounded-3xl p-6 shadow-2xl border-2 border-amber-400 relative">
+            <button onclick="closePassModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-300">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <span class="bg-amber-400 text-slate-950 font-extrabold text-[10px] uppercase px-2.5 py-1 rounded-full">Limited Student Launch Offer</span>
+            <div class="flex items-baseline gap-2 mt-3 mb-1">
+                <span class="text-4xl font-extrabold text-white">₹9</span>
+                <span class="text-sm text-slate-400 line-through">₹49</span>
+                <span class="text-xs text-amber-300 font-bold">/ 30 Days Full Access</span>
+            </div>
+            <p class="text-xs text-slate-300 mb-4">Cheaper than a single samosa or photocopy. Works across DU SOL & IGNOU.</p>
+
+            <ul class="space-y-2 text-xs text-slate-200 mb-6 border-t border-slate-800 pt-4">
+                <li><i class="fa-solid fa-circle-check text-emerald-400 mr-2"></i><strong>1st PDF is 100% Free</strong> to test quality first</li>
+                <li><i class="fa-solid fa-circle-check text-emerald-400 mr-2"></i>All Unit 1–5 Crisp Revision PDFs (Sem 1 to 6)</li>
+                <li><i class="fa-solid fa-circle-check text-emerald-400 mr-2"></i>5-Minute Hinglish Audio Summaries for every subject</li>
+                <li><i class="fa-solid fa-circle-check text-emerald-400 mr-2"></i>Top 15 Repeated Exam PYQs with Answer Structure</li>
+                <li><i class="fa-solid fa-circle-check text-emerald-400 mr-2"></i>Instant activation via UPI (GPay/PhonePe/Paytm)</li>
+            </ul>
+
+            <a href="https://t.me/ExamPassStudyTestBot?start=buy_9_pass" target="_blank" rel="noopener"
+               class="block w-full text-center bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm py-3.5 rounded-xl shadow-lg transition">
+                <i class="fa-brands fa-telegram mr-1"></i> Open Bot & Claim ₹9 Pass &rarr;
+            </a>
+        </div>
+    </div>
+
+    <!-- ================= POLICY MODAL ================= -->
     <div id="policy-modal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-        <div class="bg-white max-w-lg w-full rounded-3xl p-6 shadow-2xl border border-slate-200">
+        <div class="bg-white max-w-lg w-full rounded-2xl p-5 shadow-2xl border border-slate-200">
             <div class="flex justify-between items-center pb-3 border-b border-slate-100">
-                <h3 id="policy-title" class="text-lg font-extrabold text-slate-900">Policy</h3>
-                <button onclick="closePolicyModal()" class="text-slate-400 hover:text-rose-500"><i class="fa-solid fa-xmark text-xl"></i></button>
+                <h3 id="policy-title" class="text-base font-extrabold text-slate-900">Policy</h3>
+                <button onclick="closePolicyModal()" class="text-slate-400 hover:text-rose-500"><i class="fa-solid fa-xmark"></i></button>
             </div>
-            <div id="policy-body" class="py-4 text-xs sm:text-sm text-slate-600 space-y-3 leading-relaxed max-h-[65vh] overflow-y-auto"></div>
+            <div id="policy-body" class="py-3 text-xs text-slate-600 space-y-2 leading-relaxed"></div>
         </div>
     </div>
 
-    <!-- ================= APPLICATION JAVASCRIPT ================= -->
+    <!-- ================= APPLICATION LOGIC ================= -->
     <script>
-        // 1. Mobile Menu Toggle Fix (100% Working)
-        const menuBtn = document.getElementById("mobile-menu-btn");
-        const mobileMenu = document.getElementById("mobile-menu");
-
-        if (menuBtn && mobileMenu) {
-            menuBtn.addEventListener("click", (e) => {
-                e.stopPropagation();
-                mobileMenu.classList.toggle("hidden");
-            });
-
-            mobileMenu.querySelectorAll("a").forEach(link => {
-                link.addEventListener("click", () => {
-                    mobileMenu.classList.add("hidden");
-                });
-            });
-
-            document.addEventListener("click", (e) => {
-                if (!mobileMenu.contains(e.target) && !menuBtn.contains(e.target)) {
-                    mobileMenu.classList.add("hidden");
-                }
-            });
-        }
-
-        // 2. Pre-Loaded Official DU SOL & IGNOU Catalog
         const DEFAULT_LIBRARY = [
             {
                 id: 1,
+                code: "bcom_sem1_fa",
                 course: "B.Com",
-                badge: "DU SOL • B.Com Sem 1",
+                sem: "1",
+                badge: "DU SOL • Sem 1",
                 title: "Financial Accounting",
                 type: "pdf",
-                desc: "Unit 1 to 5 Complete Notes: Accounting Concepts, IFRS, Depreciation, Inventory, Branch & Departmental Accounting.",
-                preview: "• Accounting Principles: Entity, Money Measurement, Going Concern, Dual Aspect & Conservatism.\n• Depreciation Methods: Straight Line Method (SLM) vs Written Down Value (WDV).\n• Final Accounts: Trading, P&L Account, and Balance Sheet adjustments.\n• Branch Accounting: Debtors System, Stock & Debtors System, and Inland Branches.\n• Top Exam Focus: Distinguish between Capital & Revenue Expenditure + Numerical on Branch Debtors."
+                desc: "Accounting Concepts, IFRS, Depreciation (SLM/WDV), Inventory Valuation, Final Accounts & Branch Accounting.",
+                cheat: "• Going Concern, Accrual & Prudence (Conservatism) are the 3 most asked theory concepts.\n• SLM charges fixed depreciation on original cost; WDV charges on reducing balance.\n• AS-2 (Inventory): Valued at lower of Cost or Net Realizable Value (NRV); FIFO & Weighted Average methods.\n• Branch Debtors System: Opening Balance + Goods Sent - Cash Remitted - Closing Balance = Branch Profit/Loss.",
+                pyqQ: "Q. Distinguish between Straight Line Method (SLM) and Written Down Value (WDV) method of depreciation. Which is better for heavy machinery?",
+                pyqA: "1. Basis of Calculation: SLM calculates on Original Cost; WDV on Written Down book value.\n2. Annual Charge: Constant in SLM; decreases every year in WDV.\n3. Book Value to Zero: Asset can become zero in SLM; never becomes zero in WDV.\n4. Total Burden (Dep + Repair): Uneven in SLM; balanced in WDV (best for heavy machinery)."
             },
             {
                 id: 2,
+                code: "bcom_sem1_bl",
                 course: "B.Com",
-                badge: "DU SOL • B.Com Sem 1",
+                sem: "1",
+                badge: "DU SOL • Sem 1",
                 title: "Business Laws",
                 type: "pdf",
-                desc: "Indian Contract Act 1872, Sale of Goods Act 1930, and LLP Act 2008 explained with landmark case laws.",
-                preview: "• Essential Elements of a Valid Contract (Sec 10): Offer, Acceptance, Lawful Consideration, Free Consent.\n• Void vs Voidable Agreements & Contingent Contracts.\n• Breach of Contract & Remedies (Hadley v. Baxendale rule).\n• Sale of Goods Act: Conditions vs Warranties, Doctrine of Caveat Emptor, Unpaid Seller Rights.\n• LLP Act 2008: Nature of LLP, Designated Partners, and Incorporation process."
+                desc: "Indian Contract Act 1872, Sale of Goods Act 1930, and Limited Liability Partnership (LLP) Act 2008.",
+                cheat: "• Sec 10 Valid Contract: Offer + Acceptance + Lawful Consideration + Capacity + Free Consent.\n• 'All contracts are agreements, but all agreements are not contracts' (Balfour v. Balfour).\n• Caveat Emptor (Let the buyer beware) under Sale of Goods Act & its 5 statutory exceptions.\n• LLP is a separate legal entity with perpetual succession; minimum 2 Designated Partners.",
+                pyqQ: "Q. 'No Consideration, No Contract.' Explain this rule under Section 25 of the Indian Contract Act along with its exceptions.",
+                pyqA: "General Rule: An agreement without consideration is void (ex nudo pacto non oritur actio).\nExceptions under Sec 25:\n1. Natural Love and Affection (written & registered between near relatives).\n2. Compensation for past voluntary services.\n3. Promise to pay a time-barred debt (in writing).\n4. Completed gifts & Creation of Agency."
             },
             {
                 id: 3,
+                code: "bcom_sem1_bom",
                 course: "B.Com",
-                badge: "DU SOL • B.Com Sem 1",
+                sem: "1",
+                badge: "DU SOL • Sem 1",
                 title: "Business Organization & Management",
                 type: "audio",
-                desc: "5-Min Hinglish Audio Summary + Revision PDF covering MSMEs, Planning, Organizing, Leadership & Motivation.",
-                preview: "• Forms of Business: Sole Proprietorship, HUF, Partnership, LLP, and Joint Stock Company.\n• Functions of Management (POSDCORB): Planning, Organizing, Staffing, Directing, Controlling.\n• Motivation Theories: Maslow's Hierarchy of Needs & Herzberg's Two-Factor Theory.\n• Leadership Styles: Autocratic, Democratic, and Laissez-Faire.\n• Modern Trends: Work-life balance, Corporate Social Responsibility (CSR), and Ethics."
+                desc: "5-Min Hinglish Audio + Notes: Forms of Business, POSDCORB, Maslow & Herzberg Motivation, Leadership.",
+                cheat: "• Sole Proprietorship (unlimited liability) vs LLP/Company (limited liability).\n• Planning bridges the gap between where we are and where we want to go.\n• Maslow's 5 Needs: Physiological ➔ Safety ➔ Social ➔ Esteem ➔ Self-Actualization.\n• Herzberg: Hygiene factors prevent dissatisfaction; Motivators create true satisfaction.",
+                pyqQ: "Q. Compare Maslow's Hierarchy of Needs with Herzberg's Two-Factor Theory of Motivation.",
+                pyqA: "1. Structure: Maslow gives 5 sequential steps; Herzberg divides into 2 buckets (Hygiene & Motivators).\n2. Lower Needs: Maslow's first 3 needs correspond to Herzberg's Hygiene factors (Salary, Security).\n3. Higher Needs: Esteem & Self-Actualization match Herzberg's Motivators (Recognition, Growth)."
             },
             {
                 id: 4,
+                code: "bcom_sem2_ca",
                 course: "B.Com",
-                badge: "DU SOL • B.Com Sem 2",
+                sem: "2",
+                badge: "DU SOL • Sem 2",
                 title: "Corporate Accounting",
                 type: "pdf",
-                desc: "Share Capital Issue & Forfeiture, Redemption of Preference Shares & Debentures, Amalgamation & Cash Flow.",
-                preview: "• Issue, Forfeiture & Re-issue of Shares: Pro-rata allotment & Capital Reserve transfer.\n• Redemption of Preference Shares (Sec 55): Out of divisible profits (CRR) or fresh issue.\n• Financial Statements of Companies: Schedule III Balance Sheet format.\n• Internal Reconstruction & Amalgamation (AS-14): Purchase Consideration methods.\n• Cash Flow Statement (AS-3): Operating, Investing, and Financing activities."
+                desc: "Issue & Forfeiture of Shares, Redemption of Preference Shares, Amalgamation (AS-14) & Cash Flow (AS-3).",
+                cheat: "• Forfeited shares can be re-issued at a discount not exceeding the amount forfeited.\n• Capital Reserve = Profit on Forfeiture proportionate to re-issued shares minus Re-issue Discount.\n• Sec 55 Preference Redemption: Only fully paid shares can be redeemed out of Profits (CRR) or Fresh Issue.\n• Cash Flow (AS-3): Divided into Operating, Investing, and Financing activities.",
+                pyqQ: "Q. Explain the legal provisions of Section 55 of the Companies Act 2013 regarding Redemption of Preference Shares.",
+                pyqA: "1. Must be authorized by Articles of Association.\n2. Shares must be fully paid-up before redemption.\n3. Funded either out of divisible profits (transferring nominal value to Capital Redemption Reserve - CRR) or proceeds of a fresh issue of shares.\n4. CRR can only be used for issuing fully paid bonus shares."
             },
             {
                 id: 5,
+                code: "bcom_sem2_cl",
                 course: "B.Com",
-                badge: "DU SOL • B.Com Sem 2",
+                sem: "2",
+                badge: "DU SOL • Sem 2",
                 title: "Company Law",
                 type: "pdf",
-                desc: "Companies Act 2013: Lifting of Corporate Veil, MOA & AOA, Prospectus, Directors, and Winding Up.",
-                preview: "• Corporate Personality & Lifting the Corporate Veil (Salomon v. Salomon).\n• Types of Companies: OPC, Small Company, Private vs Public, Section 8 Company.\n• Memorandum of Association (MOA) Clauses & Doctrine of Ultra Vires.\n• Articles of Association (AOA) & Doctrine of Indoor Management (Turquand's Rule).\n• Company Meetings: AGM, EGM, Quorum, Proxies, and Board of Directors powers."
+                desc: "Companies Act 2013: Corporate Veil, MOA & AOA, Doctrine of Ultra Vires, Indoor Management & Meetings.",
+                cheat: "• Salomon v. Salomon established Separate Legal Entity.\n• Lifting of Corporate Veil: Fraud, Enemy Character, Tax Evasion, Ultra Vires acts.\n• Doctrine of Ultra Vires (Ashbury Railway case): Acts beyond MOA are wholly void.\n• Doctrine of Indoor Management (Royal British Bank v. Turquand): Outsiders are protected from internal irregularities.",
+                pyqQ: "Q. What is the Doctrine of Indoor Management (Turquand's Rule)? State its exceptions.",
+                pyqA: "Meaning: While Doctrine of Constructive Notice protects the company from outsiders, Indoor Management protects innocent outsiders dealing with the company, assuming internal proceedings were regular.\nExceptions:\n1. Knowledge of irregularity.\n2. Suspicion of irregularity (negligence).\n3. Forgery (Ruben v. Great Fingall Consolidated)."
             },
             {
                 id: 6,
+                code: "bcom_sem3_fm",
                 course: "B.Com",
-                badge: "DU SOL • B.Com Sem 3",
-                title: "Financial Management & Business Statistics",
+                sem: "3",
+                badge: "DU SOL • Sem 3",
+                title: "Financial Management & Statistics",
                 type: "pdf",
-                desc: "Time Value of Money, Capital Budgeting (NPV/IRR), Cost of Capital, Working Capital & Statistical Measures.",
-                preview: "• Time Value of Money: Compounding & Discounting techniques.\n• Capital Budgeting: Payback Period, NPV, IRR, and Profitability Index.\n• Cost of Capital (WACC): Cost of Debt, Preference, and Equity (CAPM).\n• Capital Structure Theories: Net Income, Net Operating Income & MM Hypothesis.\n• Business Statistics: Mean, Median, Mode, Standard Deviation, Correlation & Regression."
+                desc: "Time Value of Money, Capital Budgeting (NPV vs IRR), Cost of Capital (WACC), Working Capital & Correlation.",
+                cheat: "• Wealth Maximization (NPV > 0) is superior to Profit Maximization because it considers Time Value & Risk.\n• NPV is better than IRR for mutually exclusive projects due to reinvestment rate assumption.\n• WACC combines after-tax Cost of Debt (Kd), Preference (Kp), and Equity (Ke).",
+                pyqQ: "Q. Why is Wealth Maximization considered a better operational criterion than Profit Maximization?",
+                pyqA: "1. Considers Time Value of Money (discounts future cash flows).\n2. Accounts for Risk and Uncertainty.\n3. Focuses on Cash Flows rather than ambiguous accounting profits.\n4. Protects long-term shareholder value."
             },
             {
                 id: 7,
+                code: "bcomh_mpa",
                 course: "B.Com_Hons",
-                badge: "DU SOL • B.Com (Hons)",
+                sem: "1",
+                badge: "B.Com (Hons) • Sem 1",
                 title: "Management Principles & Applications",
                 type: "pdf",
-                desc: "Classical, Neo-Classical & Modern Management Schools, Strategic Planning, Decision Making & Control.",
-                preview: "• Evolution of Management: Taylor's Scientific Management, Fayol's 14 Principles, Weber's Bureaucracy.\n• Hawthorne Experiments (Elton Mayo) & Human Relations Approach.\n• Strategic Analysis: SWOT Matrix, Porter's Five Forces & BCG Matrix.\n• Departmentation, Span of Control, Decentralization vs Delegation.\n• Controlling Techniques: Budgetary Control, PERT & CPM."
+                desc: "Taylor's Scientific Management, Fayol's 14 Principles, SWOT, Porter's 5 Forces, Span of Control.",
+                cheat: "• Taylor focused on shop-floor efficiency (Time & Motion study); Fayol focused on top-level administration.\n• Porter's 5 Forces: Supplier Power, Buyer Power, Threat of Substitutes, New Entrants, Competitive Rivalry.\n• Delegation is 1-to-1 authority transfer; Decentralization is organization-wide.",
+                pyqQ: "Q. Discuss Henry Fayol's 14 Principles of Management with special emphasis on Unity of Command vs Unity of Direction.",
+                pyqA: "• Unity of Command: One subordinate receives orders from only ONE superior (prevents dual subordination).\n• Unity of Direction: One head and one plan for a group of activities having the same objective (prevents departmental overlap)."
             },
             {
                 id: 8,
+                code: "bba_micro",
                 course: "BBA",
-                badge: "DU SOL • BBA / BMS",
-                title: "Principles of Microeconomics & Management",
+                sem: "1",
+                badge: "BBA / BMS • Sem 1",
+                title: "Microeconomics & Business Decisions",
                 type: "pdf",
-                desc: "Demand & Supply Elasticity, Consumer Utility, Production Cost Curves, Market Structures & Case Studies.",
-                preview: "• Law of Demand, Price, Income & Cross Elasticity of Demand.\n• Consumer Behavior: Cardinal Utility vs Indifference Curve Analysis.\n• Theory of Cost & Production: Law of Variable Proportions & Returns to Scale.\n• Market Structures: Perfect Competition, Monopoly, Monopolistic Competition & Oligopoly."
+                desc: "Price Elasticity, Indifference Curve Analysis, Law of Variable Proportions, Monopoly & Oligopoly.",
+                cheat: "• Indifference Curves (IC) slope downward, are convex to the origin, and never intersect.\n• Consumer Equilibrium: MRSxy = Px / Py.\n• Short-run production: Law of Variable Proportions (3 stages; rational producer operates in Stage II).",
+                pyqQ: "Q. Explain the properties of Indifference Curves and show how a consumer reaches equilibrium.",
+                pyqA: "1. Downward sloping (more of X requires less of Y).\n2. Convex to origin due to Diminishing Marginal Rate of Substitution (MRS).\n3. Higher IC represents higher satisfaction.\nEquilibrium occurs where the Budget Line is tangent to the highest possible Indifference Curve."
             },
             {
                 id: 9,
+                code: "ba_pol_hist",
                 course: "B.A_Prog",
-                badge: "DU SOL • B.A. Programme",
-                title: "Political Theory & History of India",
+                sem: "1",
+                badge: "B.A. Prog • Sem 1",
+                title: "Political Theory & Ancient Indian History",
                 type: "pdf",
-                desc: "Liberty, Equality, Justice, Rights, Harappan Civilization, Mauryan Empire & Gupta Period Notes (Hindi & Eng).",
-                preview: "• What is Politics? Normative vs Empirical approaches to Political Theory.\n• Core Concepts: Negative vs Positive Liberty (Isaiah Berlin), Rawls' Theory of Justice.\n• History of India I: Sources of Ancient History, Harappan Town Planning & Vedic Society.\n• Rise of Magadha, Ashoka's Dhamma, and Gupta Golden Age debate."
+                desc: "Negative vs Positive Liberty, Rawls' Justice, Harappan Town Planning, Ashoka's Dhamma (Hindi & Eng).",
+                cheat: "• Isaiah Berlin: Negative Liberty = absence of external interference; Positive Liberty = self-mastery.\n• John Rawls' Justice: 'Veil of Ignorance' + Difference Principle (benefit the least advantaged).\n• Harappan Civilization: Grid-pattern streets, covered drainage system, Great Bath at Mohenjo-daro.",
+                pyqQ: "Q. Critically examine John Rawls' Theory of Justice with reference to the 'Veil of Ignorance'.",
+                pyqA: "Rawls proposes a hypothetical 'Original Position' behind a Veil of Ignorance where individuals do not know their class, caste, or wealth. Rational people choose two principles:\n1. Equal Basic Liberties for all.\n2. Social & economic inequalities arranged to benefit the least advantaged (Difference Principle) with fair equality of opportunity."
             },
             {
                 id: 10,
+                code: "ignou_bcoc131",
                 course: "IGNOU",
+                sem: "1",
                 badge: "IGNOU • BCOMG / BAG",
-                title: "BCOC-131 & BEVAE-181 Block Notes",
+                title: "BCOC-131 & BEVAE-181 Block Summaries",
                 type: "pdf",
-                desc: "Simplified IGNOU Block-wise Summaries, Solved Assignment Reference Formats, and Term-End Exam PYQs.",
-                preview: "• BCOC-131 Financial Accounting: Complete Block 1 to 5 simplified theory & solved numericals.\n• BEVAE-181 Environmental Studies: Ecosystem, Biodiversity, Pollution & Sustainable Development MCQs.\n• TEE Exam Strategy: How to structure 20-mark answers in IGNOU Term-End Examinations."
+                desc: "Simplified Block 1–5 Summaries, Consignment & Joint Venture Accounts, plus Solved Assignment Formats.",
+                cheat: "• Consignment: Goods sent by Principal (Consignor) to Agent (Consignee) on commission basis.\n• Del Credere Commission: Extra commission given to consignee to bear bad debt losses.\n• BEVAE-181: 50 Marks MCQ format — focus on Forest Ecosystems, Biodiversity Hotspots & Montreal/Kyoto Protocols.",
+                pyqQ: "Q. Differentiate between Consignment and Sale. What is Del Credere Commission?",
+                pyqA: "1. Ownership: Remains with consignor in Consignment; transfers immediately in Sale.\n2. Risk: Born by consignor; born by buyer in Sale.\n3. Return of Goods: Unsold stock can be returned in Consignment.\nDel Credere Commission protects the consignor against bad debts on credit sales made by the consignee."
             }
         ];
 
         let activeFilter = "ALL";
         let currentItem = null;
-        let timerInterval = null;
         let libraryData = [...DEFAULT_LIBRARY];
 
         function renderNotes() {
             const grid = document.getElementById("notes-grid");
             const emptyState = document.getElementById("empty-state");
-            const query = (document.getElementById("search-input").value || "").toLowerCase().trim();
+            const searchInput = document.getElementById("search-input");
+            const clearBtn = document.getElementById("clear-search");
+            const semValue = document.getElementById("sem-select").value;
+            const query = (searchInput.value || "").toLowerCase().trim();
+
+            clearBtn.classList.toggle("hidden", !query);
 
             const filtered = libraryData.filter(item => {
                 const matchesCourse = activeFilter === "ALL" || item.course === activeFilter;
-                const matchesQuery = !query || 
-                    item.title.toLowerCase().includes(query) || 
-                    item.desc.toLowerCase().includes(query) || 
+                const matchesSem = semValue === "ALL" || item.sem === semValue;
+                const matchesQuery = !query ||
+                    item.title.toLowerCase().includes(query) ||
+                    item.desc.toLowerCase().includes(query) ||
                     item.badge.toLowerCase().includes(query);
-                return matchesCourse && matchesQuery;
+                return matchesCourse && matchesSem && matchesQuery;
             });
 
             if (filtered.length === 0) {
@@ -656,179 +538,139 @@
             }
 
             emptyState.classList.add("hidden");
-            grid.innerHTML = filtered.map(item => {
-                const isAudio = item.type === "audio";
-                const iconClass = isAudio ? "fa-solid fa-headphones text-indigo-600 bg-indigo-50" : "fa-solid fa-file-pdf text-rose-600 bg-rose-50";
-                return `
-                    <div class="glass-card rounded-2xl p-6 flex flex-col justify-between hover:-translate-y-1 hover:border-brand-500/50 transition duration-300">
-                        <div>
-                            <div class="flex items-center justify-between gap-2 mb-4">
-                                <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-brand-50 text-brand-700 border border-brand-100">${item.badge}</span>
-                                <div class="w-10 h-10 rounded-xl ${iconClass} flex items-center justify-center text-lg">
-                                    <i class="${iconClass.split(' ').slice(0,2).join(' ')}"></i>
-                                </div>
-                            </div>
-                            <h3 class="text-lg font-extrabold text-slate-900 mb-2">${item.title}</h3>
-                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">${item.desc}</p>
+            grid.innerHTML = filtered.map(item => `
+                <div class="bg-white rounded-2xl p-4 border border-slate-200 card-hover flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-md bg-brand-50 text-brand-700 border border-brand-100">${item.badge}</span>
+                            <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">⚡ Instant Cheat-Sheet</span>
                         </div>
-                        <div class="flex items-center gap-2 pt-3 border-t border-slate-100">
-                            <button onclick="openDownloadModal(${item.id})" class="w-full inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-brand-600 text-white font-bold text-xs sm:text-sm py-3 px-4 rounded-xl transition">
-                                <i class="fa-solid fa-bolt-lightning text-amber-400"></i>
-                                <span>Read Free / Download PDF</span>
-                            </button>
-                        </div>
+                        <h3 class="text-base font-extrabold text-slate-900 mb-1">${item.title}</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-4">${item.desc}</p>
                     </div>
-                `;
-            }).join("");
+                    <div class="grid grid-cols-2 gap-2 pt-3 border-t border-slate-100">
+                        <button onclick="openStudyModal(${item.id}, 'cheat')" class="inline-flex items-center justify-center gap-1.5 bg-slate-900 hover:bg-brand-600 text-white font-bold text-xs py-2.5 px-3 rounded-xl transition">
+                            <i class="fa-solid fa-book-open text-amber-400"></i>
+                            <span>Read Notes</span>
+                        </button>
+                        <a href="${BOT_URL}?start=${item.code}" target="_blank" rel="noopener"
+                           class="inline-flex items-center justify-center gap-1.5 bg-sky-50 hover:bg-telegram hover:text-white text-telegram border border-sky-200 font-extrabold text-xs py-2.5 px-3 rounded-xl transition">
+                            <i class="fa-brands fa-telegram"></i>
+                            <span>Full PDF Bot</span>
+                        </a>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function clearSearch() {
+            document.getElementById("search-input").value = "";
+            renderNotes();
         }
 
         document.querySelectorAll(".filter-btn").forEach(btn => {
             btn.addEventListener("click", () => {
                 activeFilter = btn.getAttribute("data-filter");
                 document.querySelectorAll(".filter-btn").forEach(b => {
-                    b.className = "filter-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:border-brand-500 transition";
+                    b.className = "filter-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
                 });
-                btn.className = "filter-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-slate-900 text-white shadow-sm transition";
+                btn.className = "filter-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-slate-900 text-white transition";
                 renderNotes();
             });
         });
 
         document.getElementById("search-input").addEventListener("input", renderNotes);
 
-        function openDownloadModal(id) {
+        // Study Reader Modal Logic (Instant Value First)
+        function openStudyModal(id, defaultTab = 'cheat') {
             currentItem = libraryData.find(x => x.id === id) || libraryData[0];
-            const modal = document.getElementById("download-modal");
-            const timerSection = document.getElementById("timer-section");
-            const unlockedSection = document.getElementById("unlocked-section");
-            const countNum = document.getElementById("countdown-num");
-            const circle = document.getElementById("timer-circle");
-
             document.getElementById("modal-badge").innerText = currentItem.badge;
             document.getElementById("modal-title").innerText = currentItem.title;
-            document.getElementById("modal-preview-text").innerText = currentItem.preview;
-            document.getElementById("modal-bot-btn").href = BOT_URL;
+            document.getElementById("modal-cheat-content").innerText = currentItem.cheat;
+            document.getElementById("modal-pyq-q").innerText = currentItem.pyqQ;
+            document.getElementById("modal-pyq-a").innerText = currentItem.pyqA;
+            document.getElementById("modal-bot-deeplink").href = `${BOT_URL}?start=${currentItem.code}`;
 
-            timerSection.classList.remove("hidden");
-            unlockedSection.classList.add("hidden");
+            switchReaderTab(defaultTab);
+            const modal = document.getElementById("study-modal");
             modal.classList.remove("hidden");
             modal.classList.add("flex");
-
-            let seconds = 8;
-            countNum.innerText = seconds;
-            circle.style.setProperty("--progress", "0deg");
-
-            clearInterval(timerInterval);
-            timerInterval = setInterval(() => {
-                seconds--;
-                countNum.innerText = seconds;
-                circle.style.setProperty("--progress", `${((8 - seconds) / 8) * 360}deg`);
-
-                if (seconds <= 0) {
-                    clearInterval(timerInterval);
-                    timerSection.classList.add("hidden");
-                    unlockedSection.classList.remove("hidden");
-                }
-            }, 1000);
         }
 
-        function closeDownloadModal() {
-            clearInterval(timerInterval);
-            const modal = document.getElementById("download-modal");
+        function switchReaderTab(tab) {
+            ['cheat', 'pyq', 'download'].forEach(t => {
+                document.getElementById(`panel-${t}`).classList.toggle("hidden", t !== tab);
+                const btn = document.getElementById(`tab-${t}`);
+                if (t === tab) {
+                    btn.className = "flex-1 py-2 rounded-lg bg-white text-slate-900 shadow-sm";
+                } else {
+                    btn.className = "flex-1 py-2 rounded-lg text-slate-600 hover:text-slate-900";
+                }
+            });
+        }
+
+        function closeStudyModal() {
+            const modal = document.getElementById("study-modal");
             modal.classList.add("hidden");
             modal.classList.remove("flex");
         }
 
-        function downloadSummaryTxt() {
-            if (!currentItem) return;
-            const content = `========================================\nNOTESWALA QUICK REVISION SHEET\nSubject: ${currentItem.title} (${currentItem.badge})\nFull PDF & Audio Bot: ${BOT_URL}\n========================================\n\n${currentItem.preview}\n\n----------------------------------------\nUnlock all units & solved PYQs on Telegram: ${BOT_URL}`;
-            const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement("a");
-            a.href = url;
-            a.download = `${currentItem.title.replace(/\s+/g, "_")}_NotesWala.txt`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-        }
-
-        const POLICIES = {
-            privacy: {
-                title: "Privacy Policy — NotesWala",
-                body: `<p><strong>1. Information We Collect:</strong> NotesWala does not require account registration on this website. When you use our Telegram Study Bot (@ExamPassStudyTestBot), we store your public Telegram User ID solely to track your 1-Free download limit and active subscription validity.</p>
-                       <p><strong>2. Google AdSense & Cookies:</strong> Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website. Users may opt out of personalized advertising by visiting Google Ads Settings.</p>
-                       <p><strong>3. Data Security:</strong> All records are stored securely in encrypted cloud databases (Supabase) and are never sold or shared with third parties.</p>`
-            },
-            terms: {
-                title: "Terms of Use & Disclaimer",
-                body: `<p><strong>1. Independent Platform:</strong> NotesWala is an independent educational resource platform and is not officially affiliated with Delhi University (DU SOL) or IGNOU.</p>
-                       <p><strong>2. Original AI-Assisted Content:</strong> All study notes, summaries, and audio guides are originally structured for exam revision purposes. Redistribution or commercial resale of our PDFs is strictly prohibited.</p>
-                       <p><strong>3. Subscription Policy:</strong> Our Launch Pass unlocks 30 days of unlimited access to available bot resources via UPI or Telegram Stars.</p>`
-            },
-            contact: {
-                title: "Contact & Student Support",
-                body: `<p><strong>Telegram Support Bot:</strong> Open <a href="${BOT_URL}" target="_blank" class="text-brand-600 underline font-bold">@ExamPassStudyTestBot</a> and send <code>/paysupport</code> for any payment or note delivery queries.</p>
-                       <p><strong>Response Time:</strong> UPI verification and support queries are resolved within 15–30 minutes during active study hours.</p>`
-            }
-        };
-
-        function openPolicyModal(type) {
-            const p = POLICIES[type];
-            if (!p) return;
-            document.getElementById("policy-title").innerText = p.title;
-            document.getElementById("policy-body").innerHTML = p.body;
-            const m = document.getElementById("policy-modal");
+        function openPassModal() {
+            const m = document.getElementById("pass-modal");
             m.classList.remove("hidden");
             m.classList.add("flex");
         }
 
-        function closePolicyModal() {
-            const m = document.getElementById("policy-modal");
+        function closePassModal() {
+            const m = document.getElementById("pass-modal");
             m.classList.add("hidden");
             m.classList.remove("flex");
         }
 
-        document.querySelectorAll(".bot-link").forEach(el => { el.href = BOT_URL; });
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("active");
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.08 });
-        document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
-
-        async function syncFromSupabase() {
-            if (!APP_CONFIG.SUPABASE_URL || !APP_CONFIG.SUPABASE_ANON_KEY || !window.supabase) return;
-            try {
-                const client = window.supabase.createClient(APP_CONFIG.SUPABASE_URL, APP_CONFIG.SUPABASE_ANON_KEY);
-                const { data, error } = await client
-                    .from("resources")
-                    .select("id,course,semester,subject,resource_type,title")
-                    .eq("is_active", true)
-                    .limit(18);
-                if (!error && data && data.length > 0) {
-                    const dbItems = data.map(row => ({
-                        id: 1000 + row.id,
-                        course: row.course,
-                        badge: `${row.course} • Sem ${row.semester}`,
-                        title: `${row.subject} — ${row.title}`,
-                        type: row.resource_type,
-                        desc: `Official ${row.course} Semester ${row.semester} study material (${row.resource_type.toUpperCase()}) available for instant download.`,
-                        preview: `• Subject: ${row.subject}\n• Resource: ${row.title}\n• Course: ${row.course} (Semester ${row.semester})\n• Click 'Get Full PDF on Bot' below to download this file directly inside Telegram.`
-                    }));
-                    libraryData = [...dbItems, ...DEFAULT_LIBRARY];
-                    renderNotes();
-                }
-            } catch (e) {
-                console.warn("Using default catalog fallback.");
-            }
+        function downloadSummaryTxt() {
+            if (!currentItem) return;
+            const text = `NOTESWALA 1-PAGE EXAM CHEAT SHEET\nSubject: ${currentItem.title} (${currentItem.badge})\n\n--- KEY REVISION POINTS ---\n${currentItem.cheat}\n\n--- REPEATED EXAM QUESTION ---\n${currentItem.pyqQ}\n\nAnswer Structure:\n${currentItem.pyqA}\n\n----------------------------------------\nGet Full Unit 1-5 PDF & 5-Min Audio on Telegram:\n${BOT_URL}?start=${currentItem.code}`;
+            const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `${currentItem.title.replace(/\s+/g, "_")}_NotesWala.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
         }
 
+        const POLICIES = {
+            privacy: { title: "Privacy Policy", body: "<p>NotesWala does not collect personal registration data on the web. Telegram User IDs are used strictly inside @ExamPassStudyTestBot to manage the 1-Free PDF quota and ₹9 Pass validity. Third-party ad partners (Google AdSense) may use cookies to serve relevant educational ads.</p>" },
+            terms: { title: "Terms & Disclaimer", body: "<p>NotesWala is an independent exam-prep platform and is not officially affiliated with Delhi University (DU SOL) or IGNOU. All summaries are original revision aids.</p>" },
+            contact: { title: "Student Support", body: `<p>For instant support or UPI pass activation, open <a href="${BOT_URL}" target="_blank" class="text-brand-600 underline font-bold">@ExamPassStudyTestBot</a> and send <code>/paysupport</code>.</p>` }
+        };
+
+        function openPolicyModal(type) {
+            document.getElementById("policy-title").innerText = POLICIES[type].title;
+            document.getElementById("policy-body").innerHTML = POLICIES[type].body;
+            document.getElementById("policy-modal").classList.remove("hidden");
+            document.getElementById("policy-modal").classList.add("flex");
+        }
+
+        function closePolicyModal() {
+            document.getElementById("policy-modal").classList.add("hidden");
+            document.getElementById("policy-modal").classList.remove("flex");
+        }
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById("mobile-menu-btn");
+        const mobileMenu = document.getElementById("mobile-menu");
+        menuBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            mobileMenu.classList.toggle("hidden");
+        });
+        document.addEventListener("click", (e) => {
+            if (!mobileMenu.contains(e.target) && !menuBtn.contains(e.target)) {
+                mobileMenu.classList.add("hidden");
+            }
+        });
+
         renderNotes();
-        syncFromSupabase();
     </script>
 </body>
 </html>
