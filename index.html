@@ -527,11 +527,14 @@
                 <button onclick="switchReaderTab('notes')" id="tab-notes" class="clay-pill clay-pill-active px-4 py-1.5 text-xs font-extrabold shrink-0">
                     <i class="fa-solid fa-book-open mr-1"></i> Complete Notes
                 </button>
+                <button onclick="switchReaderTab('tables')" id="tab-tables" class="clay-pill bg-slate-50 text-slate-700 px-4 py-1.5 text-xs font-bold shrink-0">
+                    <i class="fa-solid fa-table-list mr-1"></i> Tables &amp; Formulas
+                </button>
                 <button onclick="switchReaderTab('pyq')" id="tab-pyq" class="clay-pill bg-slate-50 text-slate-700 px-4 py-1.5 text-xs font-bold shrink-0">
-                    <i class="fa-solid fa-circle-question mr-1"></i> Solved PYQs &amp; Blueprint
+                    <i class="fa-solid fa-circle-question mr-1"></i> 15-Mark PYQs
                 </button>
                 <button onclick="switchReaderTab('tricks')" id="tab-tricks" class="clay-pill bg-slate-50 text-slate-700 px-4 py-1.5 text-xs font-bold shrink-0">
-                    <i class="fa-solid fa-bolt mr-1"></i> Memory Tricks &amp; Recall
+                    <i class="fa-solid fa-bolt mr-1"></i> Tricks &amp; 60s Recall
                 </button>
             </div>
 
@@ -540,6 +543,10 @@
 
                 <div id="panel-notes" class="relative z-10 space-y-4">
                     <div id="modal-notes-content" class="space-y-4"></div>
+                </div>
+
+                <div id="panel-tables" class="hidden relative z-10 space-y-4">
+                    <div id="modal-tables-content" class="space-y-4"></div>
                 </div>
 
                 <div id="panel-pyq" class="hidden relative z-10 space-y-4">
@@ -577,19 +584,94 @@
                 accent: "indigo",
                 badge: "B.Com • Sem 1",
                 title: "Financial Accounting",
-                desc: "Accounting principles, IFRS, depreciation (SLM/WDV), inventory valuation (AS-2), final accounts & branch accounting.",
+                desc: "Complete 5-unit 80/20 notes: GAAP & Ind AS, AS-2 Inventory, AS-10 Depreciation, Final Accounts & NPO, Branches & Leases.",
+                coreIdea: "Financial Accounting is the language of business — it records every money transaction, calculates yearly profit or loss, and shows what a business owns (Assets) and owes (Liabilities).",
+                example: "A retail store records daily sales & rent (Unit 1), values closing stock via FIFO and depreciates vans (Unit 2), prepares its Balance Sheet (Unit 3), tracks Delhi & Noida branch profits separately (Unit 4), and manages leased equipment on Tally (Unit 5).",
                 units: [
-                    { name: "Unit 1: Accounting Principles & Standards", body: "Covers Going Concern, Accrual, Consistency, and Prudence (Conservatism). Prudence ensures anticipated losses are recorded while unrealized gains are ignored. Ind AS aligns Indian accounting with IFRS." },
-                    { name: "Unit 2: Depreciation (SLM vs WDV)", body: "Straight Line Method (SLM) charges a fixed amount on original cost every year and can reduce book value to zero. Written Down Value (WDV) charges depreciation on the reducing balance and gives an even combined charge (depreciation + repairs)." },
-                    { name: "Unit 3: Inventory Valuation (AS-2)", body: "Inventories are valued at lower of Cost or Net Realizable Value (NRV). Primary methods: FIFO (First-In First-Out) and Weighted Average Cost." },
-                    { name: "Unit 4: Branch & Departmental Accounts", body: "Debtors System for dependent branches: Opening Balance + Goods Sent - Cash Remitted - Closing Balance = Branch Profit/Loss." }
+                    {
+                        name: "Unit I: Theoretical Framework & Accounting Process",
+                        points: [
+                            "<strong>Accounting Concepts:</strong> Business Entity (owner & firm separate), Going Concern (continues indefinitely), Money Measurement, Historical Cost, Dual Aspect (Assets = Liabilities + Capital), Accrual, and Matching.",
+                            "<strong>Key Conventions:</strong> Conservatism/Prudence (provide for all probable losses, ignore unrealized gains), Consistency, Materiality, and Full Disclosure.",
+                            "<strong>Golden Rules:</strong> Personal (Dr Receiver / Cr Giver), Real (Dr What Comes In / Cr What Goes Out), Nominal (Dr Expenses & Losses / Cr Incomes & Gains).",
+                            "<strong>Accounting Standards:</strong> AS & Ind AS (converged with IFRS) ensure comparability and transparency."
+                        ]
+                    },
+                    {
+                        name: "Unit II: Business Income, Inventory (AS-2) & Depreciation (AS-10)",
+                        points: [
+                            "<strong>Inventory Valuation (AS-2):</strong> Valued at the <strong>lower of Cost or Net Realisable Value (NRV)</strong>. Allowed cost formulas: FIFO and Weighted Average (LIFO is NOT permitted in India).",
+                            "<strong>Depreciation (AS-10):</strong> Systematic allocation of depreciable cost over useful life; it is a non-cash expense charged to P&L.",
+                            "<strong>SLM vs. WDV:</strong> SLM charges equal depreciation on original cost each year; WDV charges a fixed % on reducing book value (accepted for Income Tax)."
+                        ]
+                    },
+                    {
+                        name: "Unit III: Final Accounts (Sole Proprietorship & NPO)",
+                        points: [
+                            "<strong>Trading & P&L A/c:</strong> Trading A/c finds Gross Profit (direct expenses: wages, carriage inward); P&L A/c finds Net Profit (indirect expenses: rent, salaries, depreciation).",
+                            "<strong>Balance Sheet:</strong> Position statement proving Assets = Liabilities + Capital on a specific date.",
+                            "<strong>NPO Final Accounts:</strong> Receipts & Payments A/c (Cash basis, Real A/c), Income & Expenditure A/c (Accrual basis, Nominal A/c showing Surplus/Deficit), and Balance Sheet (Capital Fund)."
+                        ]
+                    },
+                    {
+                        name: "Unit IV: Inland Branches & Departmental Accounting",
+                        points: [
+                            "<strong>Dependent Branches:</strong> Books kept by Head Office via Debtors System or Stock & Debtors System. Remove 'Loading' (unrealized profit) when goods are sent at invoice price.",
+                            "<strong>Independent Branches:</strong> Maintain separate books and send Trial Balance to HO for incorporation.",
+                            "<strong>Departmental Accounts:</strong> Allocate common expenses logically — Rent by floor area, Lighting by light points, Selling expenses by sales ratio."
+                        ]
+                    },
+                    {
+                        name: "Unit V: Lease Accounting & Computerised Accounting",
+                        points: [
+                            "<strong>Finance vs. Operating Lease:</strong> Finance Lease transfers substantially all risks & rewards of ownership (capitalized as asset + liability); Operating Lease is a short-term rental (expensed).",
+                            "<strong>Computerised Accounting (CAS):</strong> Software like Tally automates vouchers, ledgers, Trial Balance, and real-time MIS reports."
+                        ]
+                    }
+                ],
+                tables: [
+                    {
+                        title: "Master Formula & Rule Cheat Sheet",
+                        headers: ["Topic", "Formula / Rule", "Exam Use"],
+                        rows: [
+                            ["Accounting Equation", "Assets = Liabilities + Capital", "Foundation of Balance Sheet"],
+                            ["COGS", "Opening Stock + Purchases + Direct Exp. − Closing Stock", "Trading Account Gross Profit"],
+                            ["AS-2 Inventory", "Lower of Cost or NRV", "Closing stock under Prudence"],
+                            ["SLM Depreciation", "(Original Cost − Scrap Value) ÷ Useful Life", "Uniform annual charge"],
+                            ["NPO Subscriptions", "Received + End O/S + Beg Adv − Beg O/S − End Adv", "Accrual income for I&E A/c"]
+                        ]
+                    },
+                    {
+                        title: "SLM vs. WDV Depreciation",
+                        headers: ["Basis", "SLM (Fixed Installment)", "WDV (Reducing Balance)"],
+                        rows: [
+                            ["Calculation Base", "Original Cost", "Written-down Book Value"],
+                            ["Annual Charge", "Constant every year", "Decreases every year"],
+                            ["Reaches Zero?", "Yes, can become zero", "Never reaches zero"],
+                            ["Tax Approval", "Not generally accepted", "Accepted under Income Tax Act"]
+                        ]
+                    }
                 ],
                 pyqs: [
-                    { q: "Distinguish between SLM and WDV methods of depreciation. Which is better for heavy machinery?", a: "1. Base: Original Cost (SLM) vs Book Value (WDV).\n2. Annual Charge: Constant (SLM) vs Decreasing (WDV).\n3. Zero Value: Possible (SLM) vs Never zero (WDV).\n4. Conclusion: WDV is better for heavy machinery because repairs rise as depreciation falls, keeping total yearly cost balanced." }
+                    {
+                        q: "Explain the major Accounting Concepts and Conventions (GAAP) with examples.",
+                        a: "Intro: Define GAAP as standard rules ensuring reliable financial reporting.\n1. Business Entity & Going Concern: Separate owner identity; indefinite continuity.\n2. Accrual & Matching: Match revenues and expenses to the same period regardless of cash.\n3. Conservatism (Prudence): Record expected losses (e.g., bad-debt provision), ignore expected profits.\n4. Consistency & Full Disclosure: Same accounting methods year-to-year + material notes.\nConclusion: GAAP prevents manipulation and builds investor & lender trust."
+                    },
+                    {
+                        q: "Distinguish between SLM and WDV methods of depreciation, and explain Finance vs. Operating Lease.",
+                        a: "1. SLM charges fixed depreciation on original cost (best for furniture/patents).\n2. WDV charges % on reducing balance, balancing rising repairs with falling depreciation (best for heavy machinery & tax).\n3. Finance Lease transfers ownership risks/rewards (shown on Balance Sheet) whereas Operating Lease is a short-term rental (charged to P&L)."
+                    }
                 ],
                 tricks: [
-                    "G-A-P Core Concepts: Going Concern, Accrual, Prudence.",
-                    "AS-2 Rule: Always pick the LOWER of Cost or NRV (think: Be safe, never overstate stock)."
+                    "Golden Rules — P-R-N: Personal (Receiver Dr / Giver Cr), Real (In Dr / Out Cr), Nominal (Expenses Dr / Income Cr).",
+                    "AS Numbers: AS-2 = Stock (Inventory), AS-10 = Fixed Assets (Depreciation).",
+                    "NPO Subscription Rule: Add what belongs to THIS year (End O/S, Beg Adv); subtract what belongs to OTHER years."
+                ],
+                recall: [
+                    { q: "Which concept separates owner from business?", a: "Business Entity Concept." },
+                    { q: "How is closing stock valued under AS-2?", a: "Lower of Cost or Net Realisable Value (NRV)." },
+                    { q: "Is LIFO allowed under AS-2 / Ind AS-2?", a: "No — only FIFO and Weighted Average." },
+                    { q: "Which NPO account works on accrual basis?", a: "Income & Expenditure Account." }
                 ]
             },
             {
@@ -600,19 +682,94 @@
                 accent: "peach",
                 badge: "B.Com • Sem 1",
                 title: "Business Laws",
-                desc: "Indian Contract Act 1872, Sale of Goods Act 1930, and Limited Liability Partnership (LLP) Act 2008.",
+                desc: "Complete 5-unit 80/20 notes: Indian Contract Act 1872, Free Consent, Special Contracts, Sale of Goods Act 1930 & LLP Act 2008.",
+                coreIdea: "Business Law sets the legal rulebook for commercial deals — defining when a promise becomes a binding contract, protecting buyers & sellers, and structuring LLPs safely.",
+                example: "Ordering a phone online creates a valid contract (Unit 1–2), non-delivery triggers breach remedies (Unit 3), warranty rights come from the Sale of Goods Act (Unit 4), and the seller may be an LLP (Unit 5).",
                 units: [
-                    { name: "Unit 1: Indian Contract Act, 1872", body: "Sec 10 Essentials of a Valid Contract: Offer + Acceptance + Lawful Consideration + Capacity + Free Consent + Lawful Object. Key Case: Balfour v. Balfour (domestic agreements are not contracts)." },
-                    { name: "Unit 2: Consideration & Free Consent", body: "Sec 25: No consideration, no contract — exceptions include natural love & affection (written & registered), past voluntary service, and time-barred debt. Consent is not free if caused by coercion, undue influence, fraud, misrepresentation, or mistake." },
-                    { name: "Unit 3: Sale of Goods Act, 1930", body: "Distinction between Sale (ownership transfers now) and Agreement to Sell (future transfer). Doctrine of Caveat Emptor ('Let the buyer beware') and its 5 statutory exceptions." },
-                    { name: "Unit 4: LLP Act, 2008", body: "Hybrid structure combining limited liability of a company with flexibility of a partnership. Separate legal entity, perpetual succession, minimum 2 Designated Partners." }
+                    {
+                        name: "Unit I: Indian Contract Act, 1872 — Formation & Essentials",
+                        points: [
+                            "<strong>Contract Formula (Sec. 2(h)):</strong> Agreement + Enforceability by Law = Contract. Every contract is an agreement, but not every agreement is a contract (<em>Balfour v. Balfour</em>).",
+                            "<strong>Offer & Acceptance:</strong> Must be clear, communicated, and unqualified. Shop displays/menus are <em>Invitations to Offer</em>. General offer case: <em>Carlill v. Carbolic Smoke Ball Co.</em>",
+                            "<strong>Consideration (Sec. 25):</strong> 'No consideration, no contract' — exceptions: natural love & affection (written & registered), past voluntary service, time-barred debt.",
+                            "<strong>Capacity (Sec. 11):</strong> Major (18+), sound mind, not disqualified. A minor's agreement is <strong>void ab initio</strong> (<em>Mohori Bibee v. Dharmodas Ghose</em>)."
+                        ]
+                    },
+                    {
+                        name: "Unit II: Free Consent, Void Agreements & Contingent Contracts",
+                        points: [
+                            "<strong>Free Consent (Sec. 14):</strong> Destroyed by Coercion, Undue Influence, Fraud, Misrepresentation (all make contract <strong>voidable</strong>), or Bilateral Mistake of fact (<strong>void</strong>).",
+                            "<strong>Void Agreements:</strong> Restraint of marriage (Sec. 26), restraint of trade (Sec. 27), restraint of legal proceedings (Sec. 28), wagering (Sec. 30).",
+                            "<strong>Contingent & Quasi-Contracts:</strong> Contingent (Sec. 31) depends on an uncertain future event (insurance). Quasi-contracts (Sec. 68–72) prevent unjust enrichment (e.g., necessaries to a minor)."
+                        ]
+                    },
+                    {
+                        name: "Unit III: Discharge of Contract, Breach & Special Contracts",
+                        points: [
+                            "<strong>Discharge Modes:</strong> Performance, Mutual Agreement (novation/rescission), Lapse of Time, Operation of Law, Supervening Impossibility (Sec. 56 — Doctrine of Frustration), or Breach.",
+                            "<strong>Remedies for Breach:</strong> Rescission, Damages (<em>Hadley v. Baxendale</em>), Quantum Meruit, Specific Performance, and Injunction.",
+                            "<strong>Special Contracts:</strong> Indemnity (2 parties, Sec. 124), Guarantee (3 parties, Sec. 126), Bailment (Sec. 148), Pledge (Sec. 172), Agency (Sec. 182)."
+                        ]
+                    },
+                    {
+                        name: "Unit IV: The Sale of Goods Act, 1930",
+                        points: [
+                            "<strong>Sale vs. Agreement to Sell (Sec. 4):</strong> Sale transfers ownership & risk immediately (executed); Agreement to Sell transfers them later (executory).",
+                            "<strong>Condition vs. Warranty (Sec. 12):</strong> Condition is essential (breach = reject & cancel); Warranty is collateral (breach = damages only).",
+                            "<strong>Caveat Emptor (Sec. 16):</strong> 'Let the buyer beware' — exceptions: fitness for purpose disclosed, sale by description, merchantable quality, sale by sample, fraud.",
+                            "<strong>Unpaid Seller Rights:</strong> Against goods — Lien, Stoppage in Transit, Resale. Against buyer — suit for price & damages."
+                        ]
+                    },
+                    {
+                        name: "Unit V: Limited Liability Partnership (LLP) Act, 2008",
+                        points: [
+                            "<strong>Hybrid Nature:</strong> Combines partnership flexibility with company-style limited liability. Separate legal entity with perpetual succession.",
+                            "<strong>Partners:</strong> Min 2 partners (no max) and at least 2 Designated Partners (1 resident in India). Partners are agents of the LLP, <strong>not</strong> of each other."
+                        ]
+                    }
+                ],
+                tables: [
+                    {
+                        title: "Landmark Sections & Cases Cheat Sheet",
+                        headers: ["Section / Case", "Legal Rule", "Where to Quote"],
+                        rows: [
+                            ["Sec. 10 (ICA)", "Essentials of a valid contract", "Every contract formation answer"],
+                            ["Balfour v. Balfour", "Domestic promises lack legal intention", "Agreement vs. Contract"],
+                            ["Carlill v. Carbolic", "General offer accepted by performance", "Offer & Acceptance"],
+                            ["Mohori Bibee Case", "Minor's agreement is void ab initio", "Capacity to Contract (Sec. 11)"],
+                            ["Sec. 56 (ICA)", "Doctrine of Frustration (impossibility)", "Discharge of Contract"],
+                            ["Sec. 16 (SOGA)", "Caveat Emptor & implied conditions", "Sale of Goods Act"]
+                        ]
+                    },
+                    {
+                        title: "Condition vs. Warranty (Sec. 12)",
+                        headers: ["Basis", "Condition", "Warranty"],
+                        rows: [
+                            ["Importance", "Essential to main purpose", "Collateral / secondary"],
+                            ["Remedy on Breach", "Reject goods & cancel contract", "Claim damages only"]
+                        ]
+                    }
                 ],
                 pyqs: [
-                    { q: "'No Consideration, No Contract.' Explain Section 25 and its exceptions.", a: "General rule: Agreements without consideration are void.\nExceptions:\n1. Natural love & affection between near relatives (written & registered).\n2. Past voluntary service.\n3. Written promise to pay a time-barred debt.\n4. Completed gifts & Creation of Agency." }
+                    {
+                        q: "'All contracts are agreements, but all agreements are not contracts.' Explain essentials under Sec. 10.",
+                        a: "Intro: Quote Sec. 2(h).\n1. Offer & Acceptance (Carlill v. Carbolic).\n2. Intention to create legal relations (Balfour v. Balfour).\n3. Lawful Consideration & Object (Sec. 23 & 25).\n4. Capacity (Sec. 11) & Free Consent (Sec. 14).\n5. Not expressly declared void.\nConclusion: Only agreements satisfying all Sec. 10 conditions are enforceable in court."
+                    },
+                    {
+                        q: "Define Caveat Emptor under the Sale of Goods Act, 1930 and explain its exceptions.",
+                        a: "Meaning: 'Let the buyer beware' (Sec. 16).\nExceptions: (1) Fitness for disclosed purpose, (2) Sale by description (Sec. 15), (3) Merchantable quality, (4) Sale by sample (Sec. 17), (5) Fraud/active concealment."
+                    }
                 ],
                 tricks: [
-                    "C-U-F-M-M destroys Free Consent: Coercion, Undue Influence, Fraud, Misrepresentation, Mistake.",
-                    "Caveat Emptor = Buyer Beware."
+                    "Free Consent Killers — C-U-F-M-M: Coercion, Undue Influence, Fraud, Misrepresentation, Mistake.",
+                    "Unpaid Seller Rights on Goods — L-S-R: Lien, Stoppage in Transit, Resale.",
+                    "Special Contracts — I-G-B-P-A: Indemnity, Guarantee, Bailment, Pledge, Agency."
+                ],
+                recall: [
+                    { q: "Status of a minor's agreement?", a: "Void ab initio (Mohori Bibee v. Dharmodas Ghose)." },
+                    { q: "Meaning of Caveat Emptor?", a: "Let the buyer beware." },
+                    { q: "Minimum Designated Partners in an LLP?", a: "Two (at least one resident in India)." },
+                    { q: "Can a buyer reject goods for breach of Warranty?", a: "No — only claim damages." }
                 ]
             },
             {
@@ -623,19 +780,94 @@
                 accent: "mint",
                 badge: "B.Com • Sem 1",
                 title: "Business Organisation & Management",
-                desc: "Forms of business organisation, planning, organising, delegation, Maslow & Herzberg motivation, leadership & controlling.",
+                desc: "Complete 5-unit 80/20 notes: Forms of Business, Taylor/Fayol/Mayo, Organising & Delegation, Motivation & Leadership, CSR & Modern Trends.",
+                coreIdea: "BOM teaches how to pick the right legal structure for a business and how to plan, organise, lead, and control people to hit goals efficiently.",
+                example: "A founder starts a cafe as a Sole Proprietorship (Unit 1), sets expansion targets (Unit 2), assigns roles & delegates tasks (Unit 3), motivates staff with bonuses (Unit 4), and adopts digital/green practices (Unit 5).",
                 units: [
-                    { name: "Unit 1: Forms of Business Organisation", body: "Sole Proprietorship (unlimited liability), Partnership (Act 1932), LLP (Act 2008), Joint Stock Company (separate legal entity, limited liability), One Person Company (OPC), and Cooperatives." },
-                    { name: "Unit 2: Management Functions (POSDC)", body: "Planning (looking ahead), Organising (structure & roles), Staffing (hiring & training), Directing (leading & motivating), and Controlling (comparing actual vs planned performance)." },
-                    { name: "Unit 3: Motivation & Leadership", body: "Maslow's 5-step Hierarchy: Physiological → Safety → Social → Esteem → Self-Actualization. Herzberg's Two-Factor Theory: Hygiene factors prevent dissatisfaction; Motivators create true satisfaction." },
-                    { name: "Unit 4: Contemporary Trends", body: "Brick & Mortar vs Click vs Brick & Click models, E-Commerce, Franchising, and Outsourcing non-core activities." }
+                    {
+                        name: "Unit I: Business & Forms of Business Organisation",
+                        points: [
+                            "<strong>Business vs. Profession vs. Employment:</strong> Business earns profit (no fixed degree); Profession earns fees (CA/Doctor); Employment earns salary under an employer.",
+                            "<strong>Forms of Organisation:</strong> Sole Proprietorship (1 owner, unlimited liability), Partnership (2–50 partners, Act 1932), HUF (Karta manages), Cooperative (democratic, service motto), Joint Stock Company (separate legal entity, limited liability, perpetual succession), OPC & LLP.",
+                            "<strong>Modern Formats:</strong> Brick & Mortar (offline), Click (online), Brick & Click (hybrid), Franchising, and Outsourcing."
+                        ]
+                    },
+                    {
+                        name: "Unit II: Foundations of Management & Planning",
+                        points: [
+                            "<strong>POLC / POSDC Functions:</strong> Planning, Organising, Staffing, Directing, Controlling.",
+                            "<strong>Effectiveness vs. Efficiency:</strong> Effectiveness = doing the RIGHT task on time; Efficiency = doing the task RIGHT with minimum waste/cost.",
+                            "<strong>Management Thinkers:</strong> F.W. Taylor (Scientific Management — shop-floor efficiency), Henri Fayol (14 Administrative Principles), Elton Mayo (Hawthorne Studies — human relations), Peter Drucker (MBO)."
+                        ]
+                    },
+                    {
+                        name: "Unit III: Organising & Delegation",
+                        points: [
+                            "<strong>Delegation Elements (A-R-A):</strong> Authority (flows down), Responsibility (flows up), Accountability (cannot be delegated).",
+                            "<strong>Delegation vs. Decentralisation:</strong> Delegation is mandatory 1-to-1 transfer; Decentralisation is optional organization-wide empowerment.",
+                            "<strong>Structures:</strong> Functional, Divisional (product/region), Matrix (dual bosses), and Network/Virtual. Wide span = flat structure; narrow span = tall structure."
+                        ]
+                    },
+                    {
+                        name: "Unit IV: Directing, Motivation, Leadership & Controlling",
+                        points: [
+                            "<strong>Maslow's 5 Needs:</strong> Physiological → Safety → Social → Esteem → Self-Actualisation.",
+                            "<strong>Herzberg's Two-Factor Theory:</strong> Hygiene factors (salary, policy, working conditions) prevent dissatisfaction; Motivators (recognition, growth) create true satisfaction.",
+                            "<strong>Leadership Styles:</strong> Autocratic (boss-centered), Democratic (participative), Laissez-Faire (free-rein).",
+                            "<strong>Controlling:</strong> Set standards → Measure actual → Compare → Analyze deviations → Corrective action."
+                        ]
+                    },
+                    {
+                        name: "Unit V: Contemporary Issues in Management",
+                        points: [
+                            "<strong>CSR & Business Ethics:</strong> Responsibility toward society and planet beyond profit.",
+                            "<strong>Workforce Diversity & Work-Life Balance:</strong> Managing diverse talent with flexi-time and inclusive culture.",
+                            "<strong>Learning Organisations & BPR:</strong> Continuous adaptation, Business Process Re-engineering, and sustainable management."
+                        ]
+                    }
+                ],
+                tables: [
+                    {
+                        title: "Master Thinkers Cheat Sheet",
+                        headers: ["Thinker", "Core Contribution", "Exam Focus"],
+                        rows: [
+                            ["F.W. Taylor", "Scientific Management (time/motion study, piece wage)", "Shop-floor productivity"],
+                            ["Henri Fayol", "14 Principles (Unity of Command, Scalar Chain)", "Top-level administration"],
+                            ["Elton Mayo", "Hawthorne Studies (informal groups & morale)", "Human Relations school"],
+                            ["Abraham Maslow", "5-Level Need Hierarchy", "Motivation 15-mark Q"],
+                            ["F. Herzberg", "Hygiene vs. Motivator Factors", "Job satisfaction Q"],
+                            ["Peter Drucker", "Management by Objectives (MBO)", "Planning & appraisal"]
+                        ]
+                    },
+                    {
+                        title: "Delegation vs. Decentralisation",
+                        headers: ["Basis", "Delegation", "Decentralisation"],
+                        rows: [
+                            ["Scope", "Narrow (manager to subordinate)", "Wide (whole organisation)"],
+                            ["Nature", "Compulsory", "Optional policy choice"],
+                            ["Purpose", "Reduce manager workload", "Empower lower levels"]
+                        ]
+                    }
                 ],
                 pyqs: [
-                    { q: "Compare Maslow's Hierarchy of Needs with Herzberg's Two-Factor Theory.", a: "Maslow gives 5 sequential need levels; Herzberg splits factors into Hygiene (prevent dissatisfaction: salary, security) and Motivators (drive satisfaction: recognition, growth)." }
+                    {
+                        q: "Compare Taylor's Scientific Management with Fayol's Administrative Management.",
+                        a: "1. Focus: Taylor = shop-floor efficiency; Fayol = top-level management.\n2. Techniques vs. Principles: Taylor gave time/motion study & functional foremanship; Fayol gave 14 principles.\n3. Key Conflict: Taylor's Functional Foremanship gives 8 bosses to 1 worker; Fayol strictly insists on Unity of Command (1 boss).\nConclusion: Complementary pillars of Classical Management."
+                    },
+                    {
+                        q: "Explain Maslow's Need Hierarchy and Herzberg's Two-Factor Theory of Motivation.",
+                        a: "Maslow arranges 5 sequential needs (Physiological to Self-Actualisation). Herzberg separates Hygiene factors (prevent dissatisfaction) from Motivators (drive satisfaction). Fix hygiene first, then enrich jobs."
+                    }
                 ],
                 tricks: [
-                    "POSDC: Planning, Organising, Staffing, Directing, Controlling.",
-                    "Hygiene = Zero dissatisfaction (not extra motivation)."
+                    "Maslow — P-S-S-E-S ('Please Stop Sending Boring Emails, Sir'): Physiological, Safety, Social, Esteem, Self-Actualisation.",
+                    "Delegation — A-R-A: Authority down, Responsibility up, Accountability stays with boss."
+                ],
+                recall: [
+                    { q: "Father of Scientific Management?", a: "F.W. Taylor." },
+                    { q: "Can accountability be delegated?", a: "Never — the manager stays ultimately accountable." },
+                    { q: "In Herzberg's theory, is salary a Motivator or Hygiene factor?", a: "Hygiene factor (prevents dissatisfaction)." },
+                    { q: "One employee, one boss is which principle?", a: "Unity of Command (Henri Fayol)." }
                 ]
             },
             {
@@ -646,19 +878,75 @@
                 accent: "sky",
                 badge: "B.Com • Sem 1",
                 title: "English Fluency 1",
-                desc: "Diary entry, blog writing, 10-exchange dialogue, notice writing, formal letters, CV/resume, RC & note-making.",
+                desc: "Complete exam formats: Diary Entry, Blog, 10-Exchange Dialogue, Notice, Formal Letter & CV, RC, Note-Making & Grammar.",
+                coreIdea: "English Fluency 1 tests practical communication — if you master the exact exam formats (Diary, Letter, Notice, CV, Note-Making) and basic grammar accuracy, you can easily score 75%+.",
+                example: "Drafting a clean job application with CV, making structured 1.1/1.2 notes with an abbreviations box from an unseen passage, and fixing 10 grammar errors in an editing paragraph.",
                 units: [
-                    { name: "Unit 1: Writing Formats (Fixed Structures)", body: "Diary Entry: Date, Day, Time, 'Dear Diary', body, sign-off. Notice: Box format, Institution Name, 'NOTICE', Date, Subject, body, Name/Designation." },
-                    { name: "Unit 2: Formal Letters & Job Applications", body: "Sender Address → Date → Receiver Address → Subject → Salutation → Body → Sign-off. Attach a clean reverse-chronological CV." },
-                    { name: "Unit 3: Note-Making & Comprehension", body: "Use Title + numbered headings (1, 1.1, 1.2) + abbreviations key inside a box at the bottom. Never copy full sentences in note-making." },
-                    { name: "Unit 4: Grammar Essentials", body: "Articles (a/an by sound, 'the' for specific nouns), Prepositions (in/on/at), and Subject-Verb Agreement." }
+                    {
+                        name: "Module I: Fixed Writing Formats (Diary, Notice, Blog & Dialogue)",
+                        points: [
+                            "<strong>Diary Entry:</strong> Left-aligned Date (15 August 2026), Day, Time → 'Dear Diary,' → 3 short paragraphs (event, feelings, lesson) → Sign-off.",
+                            "<strong>Notice Writing:</strong> Always draw a <strong>box</strong>. Institution Name (center) → NOTICE → Date (left) → Subject → Body (event, date, time, venue) → Name & Designation.",
+                            "<strong>Blog Post:</strong> Catchy Title → Byline → Hook Intro → 2–3 Subheadings → Conclusion + Call-to-Action (invite comments).",
+                            "<strong>Dialogue Writing:</strong> Topic + 2 named characters → 10 natural exchanges (20 lines) with greeting, focused discussion, and polite closure."
+                        ]
+                    },
+                    {
+                        name: "Module II: Formal Letters, Job Applications, CV & RTI/FIR",
+                        points: [
+                            "<strong>Formal Letter / Job Application:</strong> Sender Address (max 3 lines) → Date → Receiver Designation & Address → Subject → Salutation → 3 tight paragraphs (Reference, Qualification/Skills, Action) → 'Yours sincerely'.",
+                            "<strong>CV / Resume:</strong> Contact Info → Career Objective → Education (reverse chronological: highest degree first) → Skills → Experience/Achievements → Personal Details.",
+                            "<strong>RTI Application:</strong> Addressed to Public Information Officer (PIO); Subject: 'Request for information under RTI Act, 2005'; list numbered queries + fee willingness."
+                        ]
+                    },
+                    {
+                        name: "Module III: Reading Comprehension & Note-Making",
+                        points: [
+                            "<strong>Skimming vs. Scanning:</strong> Skim for the central idea; Scan for exact dates, names, and numbers. Answer in your own words — don't copy huge blocks verbatim.",
+                            "<strong>Note-Making Format:</strong> Title → Numbered Headings & Subheadings (1, 1.1, 1.2, 2, 2.1...) using crisp phrases (no full sentences) → <strong>Key to Abbreviations box</strong> at the end (e.g., imp. = important, env. = environment)."
+                        ]
+                    },
+                    {
+                        name: "Module IV: Functional Grammar & Editing",
+                        points: [
+                            "<strong>Articles (a / an / the):</strong> Choose 'a' or 'an' by <strong>vowel SOUND</strong>, not letter (<em>an hour, an honest man, a university</em>). Use 'the' for specific/unique nouns.",
+                            "<strong>Prepositions:</strong> 'on' for days/dates (on 5th Nov), 'at' for exact time/places (at the station, at 6 PM), 'in' for months/years/enclosed spaces, 'since' for point of time, 'for' for duration.",
+                            "<strong>Subject-Verb Agreement & Tenses:</strong> Match singular subjects with singular verbs; check time markers like 'yesterday' (V2) and 'will' (base V1, never V3)."
+                        ]
+                    }
+                ],
+                tables: [
+                    {
+                        title: "Exam Task Structure & Mark-Losers",
+                        headers: ["Task", "Must-Have Format", "Avoid This Mistake"],
+                        rows: [
+                            ["Notice", "Box + Institution + NOTICE + Date + Venue", "Forgetting the outer box"],
+                            ["Formal Letter", "Sender → Date → Receiver → Subject → 3 Paras", "Using slang or contractions (can't, u)"],
+                            ["Note-Making", "Title + 1.1/1.2 bullets + Abbreviations Box", "Writing full sentences"],
+                            ["CV / Resume", "Reverse chronological education (latest first)", "Missing contact or objective"]
+                        ]
+                    }
                 ],
                 pyqs: [
-                    { q: "Write the standard format for a Formal Letter / Job Application with CV.", a: "1. Sender Address (3 lines max)\n2. Date (15 August 2026)\n3. Receiver Address\n4. Subject Line\n5. Salutation + 3 short paragraphs (Reference, Qualification/Skills, Closing) + Enclosure (CV)." }
+                    {
+                        q: "Write a Job Application with CV for the post of Editorial Assistant / Teacher.",
+                        a: "1. Sender Address + Date (e.g., 15 August 2026 — never 15/08/26).\n2. Receiver Address + Subject: Application for the post of...\n3. Body: 'With reference to your advertisement in The Hindu...' + Degree & skills + 'My CV is enclosed herewith.'\n4. Attach structured CV (Name, Contact, Objective, Education, Skills, Declaration)."
+                    },
+                    {
+                        q: "How do you score full marks in Unseen Passage + Note-Making?",
+                        a: "Read the questions first, underline keywords in the passage, answer in 2–3 crisp lines in your own words, and for Note-Making always include a Title, indented 1.1/1.2 points, and a boxed Abbreviations Key (5–6 short forms)."
+                    }
                 ],
                 tricks: [
-                    "Always draw a box around Notice & Advertisement.",
-                    "Articles check SOUND, not just the first letter (an hour, a university)."
+                    "Paragraph Builder — P-E-E-L: Point → Evidence → Explain → Link.",
+                    "Articles check SOUND, not spelling: 'an hour', 'a university'.",
+                    "Date Format Rule: Write '15 August 2026' (never 15/08/2026)."
+                ],
+                recall: [
+                    { q: "Which reading skill locates a specific date fastest?", a: "Scanning." },
+                    { q: "Should formal letters use contractions like 'don't'?", a: "No — write 'do not'." },
+                    { q: "Which verb form follows 'will'?", a: "Base form V1 (e.g., 'will organize', never 'will organized')." },
+                    { q: "Mandatory box at the end of Note-Making?", a: "Key to Abbreviations." }
                 ]
             },
             {
@@ -669,19 +957,92 @@
                 accent: "lavender",
                 badge: "B.Com • Sem 2",
                 title: "Corporate Accounting",
-                desc: "Share capital & forfeiture, redemption of preference shares (Sec 55), debentures, goodwill/share valuation, AS-14 & AS-3.",
+                desc: "Complete 5-unit 80/20 notes: Shares & Forfeiture, Sec. 55 Redemption & Buy-Back, Schedule III, Goodwill/Share Valuation, AS-14 & AS-3.",
+                coreIdea: "Corporate Accounting applies the Companies Act, 2013 and AS/Ind AS to record share capital, debentures, Schedule III final accounts, mergers, and cash flows of companies.",
+                example: "When a company launches an IPO (Unit 1), redeems preference shares (Unit 2), publishes Schedule III Balance Sheet & Cash Flows (Unit 3 & 5), and merges with a rival (Unit 4), corporate accounting governs every entry.",
                 units: [
-                    { name: "Unit 1: Shares, Forfeiture & Buy-back", body: "Minimum subscription = 90% (SEBI). Sec 52 limits Securities Premium use. Forfeited shares can be re-issued at a discount up to the amount forfeited; balance goes to Capital Reserve." },
-                    { name: "Unit 2: Redemption & Debentures", body: "Sec 55: Only fully paid preference shares can be redeemed out of divisible profits (creating CRR) or fresh issue proceeds. Debentures carry fixed interest regardless of profit." },
-                    { name: "Unit 3: Valuation of Goodwill & Shares", body: "Goodwill methods: Average Profit, Super Profit, and Capitalization. Share valuation: Net Assets (NAV), Yield/Income, and Fair Value." },
-                    { name: "Unit 4: AS-14 Amalgamation & AS-3 Cash Flow", body: "Amalgamation in nature of Merger (Pooling of Interests) vs Purchase (Purchase Method). AS-3 divides cash flows into Operating, Investing, and Financing." }
+                    {
+                        name: "Unit I: Accounting for Share Capital & Debentures",
+                        points: [
+                            "<strong>Share Capital & SEBI Rules:</strong> Authorised → Issued → Subscribed → Called-up → Paid-up. Minimum subscription = <strong>90%</strong> (SEBI). Sec. 52 restricts Securities Premium use (bonus shares, preliminary expenses, buy-back).",
+                            "<strong>Forfeiture & Reissue:</strong> 14-day notice before forfeiture. Reissue discount cannot exceed the forfeited amount; surplus transfers to <strong>Capital Reserve</strong>.",
+                            "<strong>ESOP, Bonus & Rights Issue:</strong> ESOP gives employees option to buy shares at a preset price; Bonus shares are free from reserves; Rights shares go to existing holders first.",
+                            "<strong>Debentures:</strong> Borrowed capital with fixed interest paid even in loss; can be issued as collateral security or redeemed via lump sum, instalments, or conversion."
+                        ]
+                    },
+                    {
+                        name: "Unit II: Redemption of Preference Shares & Buy-Back",
+                        points: [
+                            "<strong>Preference Redemption (Sec. 55):</strong> Must be fully paid. Redeemed out of <strong>divisible profits</strong> (transfer nominal value to <strong>CRR — Capital Redemption Reserve</strong>) or proceeds of fresh share issue.",
+                            "<strong>Buy-Back of Shares (Sec. 68):</strong> Max 25% of paid-up capital + free reserves; post-buy-back Debt–Equity ratio ≤ 2:1; funded from free reserves, Securities Premium, or fresh issue."
+                        ]
+                    },
+                    {
+                        name: "Unit III: Schedule III Final Accounts & Valuation",
+                        points: [
+                            "<strong>Schedule III Vertical Format:</strong> Balance Sheet separates Equity & Liabilities (Shareholders' Funds, Non-Current, Current) and Assets (Non-Current, Current).",
+                            "<strong>Valuation of Goodwill:</strong> Average Profit, Weighted Average, Super Profit (= Avg Profit − Normal Profit), and Capitalisation methods.",
+                            "<strong>Valuation of Shares:</strong> Net Asset Value (NAV), Yield/Income Method, and Fair Value (= average of NAV & Yield). Value metrics: EVA, MVA, SVA."
+                        ]
+                    },
+                    {
+                        name: "Unit IV: Amalgamation (AS-14 / Ind AS 103) & Internal Reconstruction",
+                        points: [
+                            "<strong>Amalgamation in Nature of Merger:</strong> Pooling of Interests method — assets/liabilities at book value, ≥90% equity continuity, reserves carried forward.",
+                            "<strong>Amalgamation in Nature of Purchase:</strong> Purchase method — fair values recorded; PC > Net Assets = Goodwill, PC < Net Assets = Capital Reserve.",
+                            "<strong>Internal Reconstruction:</strong> Reorganizes capital & wipes accumulated losses via <strong>Capital Reduction A/c</strong> without liquidating the company (requires NCLT approval)."
+                        ]
+                    },
+                    {
+                        name: "Unit V: Cash Flow Statement (AS-3) & Corporate Reporting",
+                        points: [
+                            "<strong>AS-3 Cash Flows:</strong> Operating (core business & WC changes), Investing (fixed assets & investments), and Financing (shares, debt, dividends).",
+                            "<strong>Modern Reporting:</strong> Annual Report vs. Financial Statements, Board's Report (Sec. 134), Segment Reporting (AS-17), XBRL digital tagging, Triple Bottom Line (People, Planet, Profit), and CSR (Sec. 135 — 2% of avg net profit)."
+                        ]
+                    }
+                ],
+                tables: [
+                    {
+                        title: "Master Formula & Standard Cheat Sheet",
+                        headers: ["Topic", "Formula / Standard", "Exam Application"],
+                        rows: [
+                            ["Super Profit", "Average Profit − Normal Profit", "Goodwill valuation"],
+                            ["CRR Transfer (Sec. 55)", "Nominal Value Redeemed − Fresh Issue", "Redemption out of profits"],
+                            ["EVA", "NOPAT − (Capital Employed × Cost of Capital)", "True economic profit"],
+                            ["AS-3 / AS-14 / AS-17", "Cash Flow / Amalgamation / Segment Reporting", "Must-quote AS numbers"],
+                            ["CSR Spending (Sec. 135)", "2% of Avg. Net Profit (past 3 years)", "Corporate reporting Q"]
+                        ]
+                    },
+                    {
+                        title: "Merger vs. Purchase (AS-14)",
+                        headers: ["Basis", "Merger (Pooling)", "Purchase Method"],
+                        rows: [
+                            ["Asset Values", "Book value retained", "Agreed / Fair value"],
+                            ["Shareholder Continuity", "≥ 90% become shareholders", "Not mandatory"],
+                            ["Old Reserves", "Carried forward", "Not carried forward (except statutory)"]
+                        ]
+                    }
                 ],
                 pyqs: [
-                    { q: "Explain Section 55 provisions for Redemption of Preference Shares.", a: "1. Authorized by AOA.\n2. Fully paid-up before redemption.\n3. Out of divisible profits (transfer nominal value to CRR) or proceeds of fresh issue.\n4. CRR can only issue fully paid bonus shares." }
+                    {
+                        q: "Explain Section 55 (Redemption of Preference Shares) and Section 68 (Buy-Back of Shares).",
+                        a: "Sec. 55: Authorised by AOA, fully paid shares only, funded via divisible profits (create CRR) or fresh issue; CRR used only for fully paid bonus shares.\nSec. 68: Max 25% of paid-up + free reserves, post-buy-back Debt–Equity ≤ 2:1, Securities Premium CAN be used for buy-back."
+                    },
+                    {
+                        q: "Explain XBRL, Segment Reporting (AS-17), Triple Bottom Line, and CSR Reporting (Sec. 135).",
+                        a: "XBRL: Machine-readable digital financial tagging. AS-17: Separate reporting by business & geographical segments. TBL: Measures People, Planet, Profit. CSR (Sec. 135): Mandatory 2% profit spend if Net Worth ≥ ₹500 Cr, Turnover ≥ ₹1000 Cr, or Net Profit ≥ ₹5 Cr."
+                    }
                 ],
                 tricks: [
-                    "AS-3 = O-I-F (Operating, Investing, Financing).",
-                    "Capital Reserve = Profit forfeited - Discount on reissue."
+                    "AS Numbers: AS-3 = Cash Flow, AS-14 = Amalgamation, AS-17 = Segment Reporting, AS-18 = Related Parties.",
+                    "TBL = 3 Ps: People, Planet, Profit.",
+                    "CSR Trigger: 500 Cr Net Worth / 1000 Cr Turnover / 5 Cr Net Profit → Spend 2%."
+                ],
+                recall: [
+                    { q: "Which reserve is created when preference shares are redeemed from profits?", a: "Capital Redemption Reserve (CRR)." },
+                    { q: "Minimum subscription required under SEBI?", a: "90% of issued shares." },
+                    { q: "Full form of XBRL?", a: "eXtensible Business Reporting Language." },
+                    { q: "Debentures included in Purchase Consideration?", a: "No — PC covers payments to shareholders only." }
                 ]
             },
             {
@@ -692,18 +1053,88 @@
                 accent: "indigo",
                 badge: "B.Com • Sem 2",
                 title: "Company Law",
-                desc: "Companies Act 2013, Corporate Veil, MOA & AOA, Ultra Vires, Indoor Management, Directors & Meetings.",
+                desc: "Complete 5-unit 80/20 notes: Corporate Veil, MOA & AOA, Ultra Vires, Indoor Management, Prospectus, Directors, AGM & Winding Up.",
+                coreIdea: "Company Law (Companies Act, 2013) governs how a company is born, managed, audited, and closed — protecting shareholders, creditors, and the public.",
+                example: "When Zomato raises public capital, its MOA defines permitted business, its Board runs daily operations, and shareholders vote at the AGM.",
                 units: [
-                    { name: "Unit 1: Corporate Personality & Veil", body: "Salomon v. Salomon established Separate Legal Entity. Corporate veil is lifted for fraud, tax evasion, enemy character, or improper conduct." },
-                    { name: "Unit 2: MOA, AOA & Doctrines", body: "MOA is the charter (Ultra Vires acts beyond MOA are void — Ashbury Railway case). Indoor Management (Turquand's Rule) protects innocent outsiders from internal irregularities." },
-                    { name: "Unit 3: Directors & Meetings", body: "Minimum directors: 1 (OPC), 2 (Private), 3 (Public); max 15 without special resolution. AGM must be held annually with 21 clear days' notice." }
+                    {
+                        name: "Unit I: Corporate Personality & Types of Companies",
+                        points: [
+                            "<strong>Features:</strong> Separate Legal Entity (<em>Salomon v. Salomon</em>), Limited Liability, Perpetual Succession, Separate Property, Transferability of Shares.",
+                            "<strong>Lifting of Corporate Veil:</strong> Courts ignore separate entity for Fraud, Tax evasion, Enemy character (<em>Daimler Co.</em>), Avoiding welfare laws, or Public interest.",
+                            "<strong>Company Types:</strong> Private (Sec. 2(68): 2–200 members), Public (Sec. 2(71): min 7, no max), OPC (Sec. 2(62): 1 member + 1 nominee), Section 8 (NPO), Small Company."
+                        ]
+                    },
+                    {
+                        name: "Unit II: Formation, MOA, AOA & Core Doctrines",
+                        points: [
+                            "<strong>MOA (Charter):</strong> 6 clauses — Name, Registered Office, Object, Liability, Capital, Association. <strong>AOA:</strong> Internal bylaws.",
+                            "<strong>Doctrine of Ultra Vires:</strong> Acts beyond MOA Object Clause are <em>void ab initio</em> (<em>Ashbury Railway Carriage v. Riche</em>).",
+                            "<strong>Constructive Notice vs. Indoor Management:</strong> Constructive Notice protects the company; Indoor Management (<em>Royal British Bank v. Turquand</em>) protects innocent outsiders from internal irregularities."
+                        ]
+                    },
+                    {
+                        name: "Unit III: Prospectus & Share Capital",
+                        points: [
+                            "<strong>Prospectus Types:</strong> Red Herring (missing price/quantity), Shelf (multiple issues up to 1 year), Abridged (summary).",
+                            "<strong>Misstatement Liability:</strong> Civil (compensation/rescission) and Criminal (Sec. 34/35). Transfer (voluntary) vs. Transmission (by law/death)."
+                        ]
+                    },
+                    {
+                        name: "Unit IV: Directors & Company Meetings",
+                        points: [
+                            "<strong>Directors (Sec. 149):</strong> Min 1 (OPC), 2 (Private), 3 (Public); Max 15 (more via Special Resolution). Requires 1 Resident Director (182+ days) and 1 Woman Director for prescribed companies.",
+                            "<strong>AGM (Sec. 96):</strong> First within 9 months of FY end; subsequent within 6 months (max gap ≤ 15 months). <strong>EGM (Sec. 100):</strong> Urgent matters between AGMs.",
+                            "<strong>Resolutions:</strong> Ordinary (>50% majority) vs. Special (75% majority, 3:1)."
+                        ]
+                    },
+                    {
+                        name: "Unit V: Dividends, Audit & Winding Up",
+                        points: [
+                            "<strong>Dividends (Sec. 123):</strong> Paid from profits after depreciation; unpaid moves to Unpaid Dividend A/c (30 days) and IEPF (7 years).",
+                            "<strong>Winding Up:</strong> Compulsory by NCLT or Voluntary Liquidation under IBC 2016."
+                        ]
+                    }
+                ],
+                tables: [
+                    {
+                        title: "MOA vs. AOA Comparison",
+                        headers: ["Basis", "MOA", "AOA"],
+                        rows: [
+                            ["Nature", "Charter / Constitution", "Internal rules & bylaws"],
+                            ["Scope", "Relationship with outsiders", "Relationship with members"],
+                            ["Alteration", "Difficult (SR + Govt/NCLT)", "Easier (Special Resolution)"],
+                            ["Supremacy", "Supreme over AOA", "Subordinate to MOA & Act"]
+                        ]
+                    },
+                    {
+                        title: "Ordinary vs. Special Resolution",
+                        headers: ["Basis", "Ordinary Resolution", "Special Resolution"],
+                        rows: [
+                            ["Votes Needed", "Simple majority (>50%)", "At least 75% (3:1)"],
+                            ["Example", "Appoint auditor, declare dividend", "Alter MOA/AOA, change name"]
+                        ]
+                    }
                 ],
                 pyqs: [
-                    { q: "Explain the Doctrine of Indoor Management and its exceptions.", a: "Outsiders can assume internal company procedures are properly followed (Royal British Bank v. Turquand). Exceptions: (1) Knowledge of irregularity, (2) Suspicion/negligence, (3) Forgery." }
+                    {
+                        q: "Explain the Doctrine of Indoor Management (Turquand's Rule) and its exceptions.",
+                        a: "Contrast Constructive Notice (protects company) with Indoor Management (protects innocent outsiders — Royal British Bank v. Turquand).\nExceptions: (1) Knowledge of irregularity, (2) Suspicion/negligence, (3) Forgery (Ruben v. Great Fingall), (4) Acts outside apparent authority."
+                    },
+                    {
+                        q: "Discuss 'A company is a separate legal entity' with Salomon v. Salomon and Lifting of Corporate Veil.",
+                        a: "State company features → Explain Salomon v. Salomon facts & ruling → Detail judicial & statutory grounds for lifting the corporate veil (Fraud, Tax evasion, Enemy character, Welfare avoidance)."
+                    }
                 ],
                 tricks: [
-                    "MOA = External charter (Ultra Vires). AOA = Internal rulebook.",
-                    "Directors: 1-2-3 rule (OPC-Private-Public)."
+                    "Directors Min Rule — 1-2-3: OPC = 1, Private = 2, Public = 3.",
+                    "MOA = External Charter (Ultra Vires); AOA = Internal Rulebook."
+                ],
+                recall: [
+                    { q: "Min/Max members in a Private Company?", a: "2 to 200." },
+                    { q: "Landmark case for Ultra Vires?", a: "Ashbury Railway Carriage v. Riche." },
+                    { q: "Max gap between two AGMs?", a: "15 months." },
+                    { q: "Majority for Special Resolution?", a: "75% (3:1)." }
                 ]
             },
             {
@@ -714,17 +1145,87 @@
                 accent: "mint",
                 badge: "B.Com • Sem 2",
                 title: "Human Resource Management",
-                desc: "HRP, Recruitment vs Selection, Training & Development, Performance Appraisal (360°), Compensation & Industrial Relations.",
+                desc: "Complete 5-unit 80/20 notes: HRP, Job Analysis (JD/JS), Recruitment vs. Selection, Training, 360° Appraisal, Compensation & IR.",
+                coreIdea: "HRM is the strategic process of attracting, developing, compensating, motivating, and retaining the right people so employees and the firm grow together.",
+                example: "Infosys forecasts hiring (HRP), defines roles (Job Analysis), runs campus drives (Recruitment & Selection), trains freshers (Training), and reviews performance (Appraisal).",
                 units: [
-                    { name: "Unit 1: HRM & HR Planning", body: "Shift from Personnel Management to strategic HRM. HRP forecasts future HR demand and supply to avoid shortages or surpluses." },
-                    { name: "Unit 2: Recruitment & Selection", body: "Recruitment is a POSITIVE process (attracting applicants). Selection is a NEGATIVE process (screening and rejecting unsuitable candidates)." },
-                    { name: "Unit 3: Training & Performance Appraisal", body: "On-the-job (Coaching, Job Rotation) vs Off-the-job (Case Study, Vestibule). Modern appraisal includes 360-Degree Feedback, MBO, and BARS." }
+                    {
+                        name: "Unit I: Introduction to HRM & Human Resource Planning (HRP)",
+                        points: [
+                            "<strong>Functions:</strong> Managerial (Plan, Organise, Direct, Control) + Operative (Procurement, Development, Compensation, Integration, Maintenance).",
+                            "<strong>HRM vs. Personnel Management:</strong> Personnel Management is reactive/paperwork-focused; HRM is proactive, strategic, and views staff as assets.",
+                            "<strong>HRP:</strong> Forecasts manpower demand and supply to prevent shortages and surpluses."
+                        ]
+                    },
+                    {
+                        name: "Unit II: Job Analysis, Recruitment & Selection",
+                        points: [
+                            "<strong>Job Analysis Outputs:</strong> Job Description (JD — duties, tasks, working conditions) & Job Specification (JS — qualifications, skills, experience).",
+                            "<strong>Recruitment (Positive):</strong> Builds a talent pool via Internal (promotions, transfers, referrals) and External (campus, job portals, ads) sources.",
+                            "<strong>Selection (Negative):</strong> Screens & rejects unsuitable applicants (Screening → Tests → Interview → Reference → Medical → Final Offer)."
+                        ]
+                    },
+                    {
+                        name: "Unit III: Training, Development & Performance Appraisal",
+                        points: [
+                            "<strong>Training vs. Development:</strong> Training = short-term, current job skill; Development = long-term career growth.",
+                            "<strong>Training Methods:</strong> On-the-Job (Coaching, Job Rotation, Apprenticeship) vs. Off-the-Job (Case Study, Role Play, Vestibule Training).",
+                            "<strong>Appraisal Methods:</strong> Traditional (Ranking, Graphic Scale) vs. Modern (<strong>360-Degree Appraisal</strong>, <strong>MBO</strong>, <strong>BARS</strong>)."
+                        ]
+                    },
+                    {
+                        name: "Unit IV: Compensation, Incentives & Fringe Benefits",
+                        points: [
+                            "<strong>Wage Systems:</strong> Time-rate (steady quality) vs. Piece-rate (high output).",
+                            "<strong>Incentives & Perks:</strong> Monetary (bonus, profit-sharing), Non-monetary (recognition, flexi-hours), Fringe Benefits (PF, gratuity, health insurance)."
+                        ]
+                    },
+                    {
+                        name: "Unit V: Industrial Relations, Grievances & Emerging Trends",
+                        points: [
+                            "<strong>Grievance Handling:</strong> Formal step-by-step system to resolve employee complaints fairly.",
+                            "<strong>Modern Trends:</strong> Remote/hybrid work, HR Analytics, AI recruiting, DEI, and Employee Wellness."
+                        ]
+                    }
+                ],
+                tables: [
+                    {
+                        title: "Recruitment vs. Selection",
+                        headers: ["Basis", "Recruitment", "Selection"],
+                        rows: [
+                            ["Nature", "Positive (attracts applicants)", "Negative (rejects unsuitable)"],
+                            ["Sequence", "First step", "Second step"],
+                            ["Outcome", "Pool of applications", "Appointment letter / Contract"]
+                        ]
+                    },
+                    {
+                        title: "Job Description vs. Job Specification",
+                        headers: ["Basis", "Job Description (JD)", "Job Specification (JS)"],
+                        rows: [
+                            ["Focus", "About the Job", "About the Job Holder"],
+                            ["Contents", "Duties, authority, location", "Degree, skills, experience"]
+                        ]
+                    }
                 ],
                 pyqs: [
-                    { q: "Differentiate between Recruitment and Selection.", a: "Recruitment builds a pool of candidates (positive, no contractual relation). Selection chooses the best fit from that pool (negative, creates employment contract)." }
+                    {
+                        q: "Distinguish between Recruitment and Selection. Explain Internal and External sources.",
+                        a: "Give Positive vs. Negative comparison table → Internal sources (promotions, transfers, referrals — cheaper, boosts morale) → External sources (campus drives, portals, agencies — fresh talent, wider choice)."
+                    },
+                    {
+                        q: "What is Performance Appraisal? Explain 360-Degree Appraisal and MBO.",
+                        a: "Define appraisal → Contrast traditional vs. modern methods → Detail 360° (boss, peers, subordinates, self, clients) and MBO goal cycle → Mention biases (Halo Effect, Central Tendency)."
+                    }
                 ],
                 tricks: [
-                    "Recruitment = Invite (+). Selection = Reject (-)."
+                    "JD = Job; JS = Staff.",
+                    "Recruitment = Invite (+); Selection = Reject (-)."
+                ],
+                recall: [
+                    { q: "Which process is positive: Recruitment or Selection?", a: "Recruitment." },
+                    { q: "What is the Halo Effect?", a: "Rating someone high on everything because of one strong trait." },
+                    { q: "What is Vestibule Training?", a: "Training on replica machines away from the actual factory floor." },
+                    { q: "Who gives feedback in 360-Degree Appraisal?", a: "Boss, peers, subordinates, self, and customers." }
                 ]
             },
             {
@@ -735,18 +1236,77 @@
                 accent: "peach",
                 badge: "B.Com • Sem 2",
                 title: "Digital Marketing",
-                desc: "SEO (On-page/Off-page), SEM/PPC, Social Media Marketing, Content Funnel, Email Marketing & Web Analytics.",
+                desc: "Complete 5-unit 80/20 notes: POEM Framework, Digital Funnel, SEO vs. SEM (PPC), SMM, Email/Affiliate & Google Analytics.",
+                coreIdea: "Digital Marketing uses online channels (search, social, email, content) to attract, convert, and retain customers with measurable ROI.",
+                example: "Searching 'budget laptop' on Google (SEO/SEM), watching a Reel review (SMM), abandoning cart, and getting a 10% off reminder email (Email/Retargeting).",
                 units: [
-                    { name: "Unit 1: SEO & SEM Basics", body: "SEO drives organic (free) traffic via keywords, meta tags, backlinks, and page speed. SEM/PPC uses paid bidding (Google Ads) based on CPC and Quality Score." },
-                    { name: "Unit 2: Social Media & Content Marketing", body: "AIDA Funnel: Attention → Interest → Desire → Action. Organic reach vs paid targeting across Instagram, YouTube, and LinkedIn." },
-                    { name: "Unit 3: Analytics & Metrics", body: "Key KPIs: CTR (Clicks / Impressions), Conversion Rate, Bounce Rate, and ROAS (Return on Ad Spend)." }
+                    {
+                        name: "Unit I: Digital Marketing & POEM Framework",
+                        points: [
+                            "<strong>POEM Channels:</strong> Paid Media (Google/Meta Ads), Owned Media (website, blog, email list), Earned Media (reviews, shares, backlinks).",
+                            "<strong>Digital Funnel (AIDA):</strong> Awareness → Interest/Consideration → Conversion/Purchase → Retention/Advocacy."
+                        ]
+                    },
+                    {
+                        name: "Unit II: SEO & SEM (PPC)",
+                        points: [
+                            "<strong>SEO (Organic):</strong> On-Page (keywords, meta tags, H1–H3), Off-Page (backlinks, guest posts), Technical (speed, HTTPS, sitemap, Core Web Vitals).",
+                            "<strong>SEM / PPC (Paid):</strong> Google Ads ranked via Ad Rank = Max Bid × Quality Score.",
+                            "<strong>KPIs:</strong> CTR = (Clicks ÷ Impressions) × 100, CPC, CPM, Conversion Rate, ROAS = Ad Revenue ÷ Ad Spend."
+                        ]
+                    },
+                    {
+                        name: "Unit III: Social Media (SMM) & Content Marketing",
+                        points: [
+                            "<strong>Platforms:</strong> Instagram/YouTube (visual/Reels), LinkedIn (B2B), X (real-time updates), Facebook (local groups).",
+                            "<strong>Content & Influencers:</strong> Educational/entertaining content builds trust; Micro & Macro influencers reach targeted personas."
+                        ]
+                    },
+                    {
+                        name: "Unit IV: Email, Display, Retargeting & Affiliate",
+                        points: [
+                            "<strong>Email Marketing:</strong> Highest-ROI retention tool using opt-in lists, segmentation, personalization, and A/B testing.",
+                            "<strong>Retargeting & Affiliate:</strong> Retargeting shows ads to past visitors; Affiliates earn commission only on verified sales."
+                        ]
+                    },
+                    {
+                        name: "Unit V: Web Analytics, Ethics & DPDP Privacy",
+                        points: [
+                            "<strong>Google Analytics:</strong> Tracks Organic/Paid/Direct/Referral traffic, Bounce Rate, Session Duration, and Conversions.",
+                            "<strong>Ethics:</strong> No clickbait/fake reviews; comply with cookie consent and India's DPDP Act."
+                        ]
+                    }
+                ],
+                tables: [
+                    {
+                        title: "SEO vs. SEM (PPC)",
+                        headers: ["Basis", "SEO (Organic)", "SEM / PPC (Paid)"],
+                        rows: [
+                            ["Cost", "Free clicks (content effort)", "Paid per click (ad budget)"],
+                            ["Speed", "Slow (months)", "Instant (hours)"],
+                            ["Longevity", "Long-lasting traffic", "Stops when budget ends"]
+                        ]
+                    }
                 ],
                 pyqs: [
-                    { q: "Differentiate between SEO and SEM.", a: "SEO builds free, long-term organic rankings. SEM delivers immediate paid visibility via auction bidding (CPC)." }
+                    {
+                        q: "Differentiate between SEO and SEM. Explain On-Page, Off-Page, and Technical SEO.",
+                        a: "Include SEO vs. SEM table → Explain On-Page (keywords, title/meta), Off-Page (backlinks, brand mentions), and Technical (page speed, HTTPS, mobile-friendly)."
+                    },
+                    {
+                        q: "Explain the POEM framework and Digital Marketing Funnel with an Indian e-commerce example.",
+                        a: "Detail Paid, Owned, and Earned media → Map Awareness, Consideration, Conversion, and Retention using a brand like Nykaa or boAt."
+                    }
                 ],
                 tricks: [
-                    "AIDA: Attention → Interest → Desire → Action.",
-                    "CTR = Clicks ÷ Impressions × 100."
+                    "POEM: Paid, Owned, Earned Media.",
+                    "AIDA: Attention → Interest → Desire → Action."
+                ],
+                recall: [
+                    { q: "Formula for CTR?", a: "(Clicks ÷ Impressions) × 100." },
+                    { q: "Formula for ROAS?", a: "Revenue from Ads ÷ Ad Spend." },
+                    { q: "Formula for Ad Rank?", a: "Max Bid × Quality Score." },
+                    { q: "On-Page vs. Off-Page SEO?", a: "On-Page = inside your site; Off-Page = backlinks from outside." }
                 ]
             },
             {
@@ -757,17 +1317,81 @@
                 accent: "sky",
                 badge: "B.Com • Sem 3",
                 title: "Financial Management",
-                desc: "Time Value of Money, Capital Budgeting (NPV vs IRR), Cost of Capital (WACC), Capital Structure & Working Capital.",
+                desc: "Complete 5-unit 80/20 notes: Wealth vs. Profit Max, TVM, NPV vs. IRR, WACC & Capital Structure, Walter/Gordon/MM & Working Capital.",
+                coreIdea: "Financial Management is the art of raising money at the lowest cost, investing in wealth-creating projects, and sharing profits wisely.",
+                example: "Tata Motors decides Debt vs. Equity (Financing), checks factory NPV > 0 (Capital Budgeting), sets dividend payout (Dividend Decision), and manages cash/stock (Working Capital).",
                 units: [
-                    { name: "Unit 1: Objectives & TVM", body: "Wealth Maximization (NPV > 0) is superior to Profit Maximization because it accounts for risk and the Time Value of Money." },
-                    { name: "Unit 2: Capital Budgeting", body: "NPV discounts cash flows at cost of capital; IRR is the rate making NPV = 0. NPV is preferred for mutually exclusive projects." },
-                    { name: "Unit 3: Cost of Capital & Leverage", body: "WACC combines after-tax Kd, Kp, Ke, and Kr. Operating Leverage measures fixed operating cost risk; Financial Leverage measures debt risk." }
+                    {
+                        name: "Unit I: Nature of FM, Objectives & TVM",
+                        points: [
+                            "<strong>Three Decisions:</strong> Investment (Capital Budgeting), Financing (Debt vs. Equity), Dividend (Pay vs. Retain).",
+                            "<strong>Wealth vs. Profit Maximization:</strong> Wealth Maximization (maximizing share price) is superior because it accounts for Time Value of Money (TVM) and Risk.",
+                            "<strong>TVM Formulas:</strong> FV = PV(1 + r)^n; PV = FV ÷ (1 + r)^n."
+                        ]
+                    },
+                    {
+                        name: "Unit II: Capital Budgeting",
+                        points: [
+                            "<strong>Traditional:</strong> Payback Period (ignores TVM & post-payback inflows) and ARR (uses accounting profit).",
+                            "<strong>Modern (Discounted):</strong> NPV = PV of Inflows − Outflow (accept if NPV > 0), IRR (rate where NPV = 0; accept if IRR > WACC), PI = PV Inflows ÷ Outflow (accept if PI > 1).",
+                            "<strong>Conflict Rule:</strong> NPV is superior to IRR for mutually exclusive projects."
+                        ]
+                    },
+                    {
+                        name: "Unit III: Cost of Capital, Capital Structure & Leverages",
+                        points: [
+                            "<strong>WACC (Ko):</strong> Weighted average of after-tax Kd = I(1−t)/NP, Kp, and Ke (CAPM: Rf + β(Rm − Rf)). Debt is cheapest due to tax shield.",
+                            "<strong>Capital Structure Theories:</strong> NI (debt lowers WACC & raises value), NOI & MM without tax (irrelevant), Traditional (optimal mix exists).",
+                            "<strong>Leverages:</strong> DOL = Contribution/EBIT; DFL = EBIT/EBT; DCL = DOL × DFL."
+                        ]
+                    },
+                    {
+                        name: "Unit IV: Dividend Decisions",
+                        points: [
+                            "<strong>Walter & Gordon (Relevance):</strong> Growth firm (r > Ke) → 0% payout; Declining firm (r < Ke) → 100% payout; Normal (r = Ke) → indifferent.",
+                            "<strong>MM Hypothesis (Irrelevance):</strong> Under perfect markets, dividend payout does not affect firm value."
+                        ]
+                    },
+                    {
+                        name: "Unit V: Working Capital Management",
+                        points: [
+                            "<strong>Operating Cycle:</strong> Cash → Raw Material → WIP → Finished Goods → Debtors → Cash.",
+                            "<strong>Inventory & Cash:</strong> EOQ = √(2AO/C) minimizes ordering + carrying costs; Baumol's model optimizes cash."
+                        ]
+                    }
+                ],
+                tables: [
+                    {
+                        title: "Master FM Formula Sheet",
+                        headers: ["Measure", "Formula", "Decision Rule"],
+                        rows: [
+                            ["NPV", "PV of Cash Inflows − Initial Outflow", "Accept if NPV > 0"],
+                            ["After-Tax Kd", "[I × (1 − t)] ÷ NP", "Cheapest due to tax shield"],
+                            ["CAPM (Ke)", "Rf + β × (Rm − Rf)", "Risk-adjusted equity cost"],
+                            ["DOL / DFL", "Contribution ÷ EBIT  |  EBIT ÷ EBT", "DCL = DOL × DFL"],
+                            ["EOQ", "√[(2 × A × O) ÷ C]", "Optimal order size"]
+                        ]
+                    }
                 ],
                 pyqs: [
-                    { q: "Why is Wealth Maximization preferred over Profit Maximization?", a: "1. Includes Time Value of Money.\n2. Considers Risk & Uncertainty.\n3. Uses Cash Flows instead of accounting profit.\n4. Focuses on long-term value." }
+                    {
+                        q: "Compare Profit Maximization and Wealth Maximization. Why is Wealth Maximization superior?",
+                        a: "Profit maximization is short-term, ambiguous, and ignores TVM & risk. Wealth maximization uses discounted cash flows, accounts for risk, and focuses on long-term shareholder value."
+                    },
+                    {
+                        q: "Explain Walter's and Gordon's Dividend Models vs. MM Hypothesis.",
+                        a: "Walter & Gordon prove dividends matter based on r vs. Ke (Grow = Retain; Decline = Pay). MM argues value depends only on earning power and investment policy in perfect markets."
+                    }
                 ],
                 tricks: [
-                    "NPV Rule: Accept if NPV > 0."
+                    "Walter & Gordon — 'Grow = Keep, Decline = Pay': r > Ke → 0% payout; r < Ke → 100% payout.",
+                    "Operating Cycle — C-R-W-F-D-C: Cash → Raw Material → WIP → Finished Goods → Debtors → Cash."
+                ],
+                recall: [
+                    { q: "Best method when two projects conflict?", a: "NPV (Net Present Value)." },
+                    { q: "Why is Debt cheaper than Equity?", a: "Interest is tax-deductible (tax shield)." },
+                    { q: "Discount rate where NPV = 0?", a: "IRR (Internal Rate of Return)." },
+                    { q: "Formula for Combined Leverage?", a: "DOL × DFL (Contribution ÷ EBT)." }
                 ]
             },
             {
@@ -778,551 +1402,77 @@
                 accent: "lavender",
                 badge: "B.Com • Sem 3",
                 title: "Business Statistics",
-                desc: "Central Tendency, Dispersion, Correlation (Karl Pearson & Spearman), Regression & Index Numbers.",
+                desc: "Complete 5-unit 80/20 notes: Central Tendency & Variation, Probability & Distributions, Correlation & Regression, Index Numbers & Time Series.",
+                coreIdea: "Business Statistics turns raw data into averages, spread, probability estimates, relationships, and forecasts for data-backed business decisions.",
+                example: "A retail chain tracks average monthly sales (Central Tendency), checks store consistency (C.V.), measures ad impact on sales (Correlation/Regression), adjusts for inflation (Index Numbers), and forecasts Diwali spikes (Time Series).",
                 units: [
-                    { name: "Unit 1: Central Tendency & Dispersion", body: "Mean, Median, Mode relationships (Mode = 3 Median - 2 Mean). Standard Deviation is the best measure of dispersion." },
-                    { name: "Unit 2: Correlation & Regression", body: "Correlation coefficient r lies between -1 and +1. Regression estimates unknown Y from known X." }
-                ],
-                pyqs: [
-                    { q: "Explain the properties of Karl Pearson's Correlation Coefficient (r).", a: "r always lies between -1 and +1, is independent of change of origin and scale, and measures linear relationship strength." }
-                ],
-                tricks: [
-                    "Empirical Mode Formula: Mode = 3 Median − 2 Mean."
-                ]
-            },
-            {
-                id: "bcom_s3_pm",
-                code: "bcom_sem3_pm",
-                course: "B.Com",
-                sem: "3",
-                accent: "amber",
-                badge: "B.Com • Sem 3",
-                title: "Principles of Marketing",
-                desc: "4Ps / 7Ps Marketing Mix, STP (Segmentation, Targeting, Positioning), Product Life Cycle (PLC) & Pricing Strategies.",
-                units: [
-                    { name: "Unit 1: Marketing Mix & STP", body: "Product, Price, Place, Promotion (+ People, Process, Physical Evidence for services). STP divides markets and positions value." },
-                    { name: "Unit 2: Product Life Cycle & Pricing", body: "4 PLC stages: Introduction, Growth, Maturity, Decline. Pricing: Skimming (high initial) vs Penetration (low initial)." }
-                ],
-                pyqs: [
-                    { q: "Compare Price Skimming and Price Penetration strategies.", a: "Skimming launches high to capture early adopters (ideal for tech). Penetration launches low to gain rapid market share (ideal for FMCG)." }
-                ],
-                tricks: [
-                    "PLC: I-G-M-D (Introduction, Growth, Maturity, Decline)."
-                ]
-            },
-            {
-                id: "bcom_s4_cost",
-                code: "bcom_sem4_cost",
-                course: "B.Com",
-                sem: "4",
-                accent: "indigo",
-                badge: "B.Com • Sem 4",
-                title: "Cost Accounting",
-                desc: "Cost Sheet, Material Control (EOQ, FIFO/LIFO), Labour Costing, Overheads & Process Costing.",
-                units: [
-                    { name: "Unit 1: Cost Sheet & Classification", body: "Prime Cost = Direct Material + Direct Labour + Direct Expenses. Add Factory OH → Works Cost; Admin OH → Cost of Production; Selling OH → Cost of Sales." },
-                    { name: "Unit 2: EOQ & Inventory Levels", body: "EOQ = √(2AO / C). Balances ordering cost and carrying cost." }
-                ],
-                pyqs: [
-                    { q: "What is EOQ? State its assumptions.", a: "Economic Order Quantity minimizes total ordering and carrying costs. Assumes constant demand, fixed ordering cost, and instant replenishment." }
-                ],
-                tricks: [
-                    "EOQ = Square root of (2 × Annual Demand × Ordering Cost ÷ Carrying Cost)."
-                ]
-            },
-            {
-                id: "bcom_s5_itax",
-                code: "bcom_sem5_tax",
-                course: "B.Com",
-                sem: "5",
-                accent: "rose",
-                badge: "B.Com • Sem 5",
-                title: "Income Tax Law & Practice",
-                desc: "Residential Status (Sec 6), 5 Heads of Income, Deductions (80C–80U) & Computation of Total Income.",
-                units: [
-                    { name: "Unit 1: Residential Status (Sec 6)", body: "Basic conditions: 182+ days in PY, OR 60+ days in PY and 365+ days in preceding 4 PYs." },
-                    { name: "Unit 2: Five Heads of Income", body: "Salary, House Property, PGBP, Capital Gains, and Income from Other Sources." }
-                ],
-                pyqs: [
-                    { q: "Explain the Basic and Additional conditions for determining an Individual's Residential Status.", a: "Meet either basic condition to be Resident; meet BOTH additional conditions (Resident in 2/10 PYs AND 730+ days in 7 PYs) to be ROR." }
-                ],
-                tricks: [
-                    "5 Heads: S-H-P-C-O."
-                ]
-            },
-            {
-                id: "bcom_s6_gst",
-                code: "bcom_sem6_gst",
-                course: "B.Com",
-                sem: "6",
-                accent: "mint",
-                badge: "B.Com • Sem 6",
-                title: "GST & Customs Law",
-                desc: "CGST/SGST/IGST structure, Supply under GST, Input Tax Credit (ITC), Registration & Customs Valuation.",
-                units: [
-                    { name: "Unit 1: Dual GST Structure", body: "Intra-state supply attracts CGST + SGST. Inter-state supply attracts IGST. Destination-based indirect tax." },
-                    { name: "Unit 2: Input Tax Credit (ITC)", body: "Prevents cascading effect by allowing tax paid on inputs to be offset against output tax liability (subject to Sec 16 & Sec 17(5) blocked credits)." }
-                ],
-                pyqs: [
-                    { q: "How does GST remove the cascading effect of taxes?", a: "Through seamless Input Tax Credit (ITC) across the supply chain from manufacturer to retailer." }
-                ],
-                tricks: [
-                    "Same State = CGST + SGST. Cross State = IGST."
-                ]
-            },
-            {
-                id: "bcomh_mpa",
-                code: "bcomh_mpa",
-                course: "B.Com_Hons",
-                sem: "1",
-                accent: "sky",
-                badge: "B.Com (Hons) • Sem 1",
-                title: "Management Principles & Applications",
-                desc: "Taylor's Scientific Management, Fayol's 14 Principles, SWOT, Porter's 5 Forces & Span of Control.",
-                units: [
-                    { name: "Unit 1: Classical Thinkers", body: "Taylor focused on shop-floor efficiency (Time & Motion study). Fayol focused on administration (14 Principles)." },
-                    { name: "Unit 2: Strategic Tools", body: "SWOT analysis (internal S/W, external O/T) and Porter's 5 Forces for industry attractiveness." }
-                ],
-                pyqs: [
-                    { q: "Differentiate between Unity of Command and Unity of Direction.", a: "Unity of Command = 1 employee, 1 boss. Unity of Direction = 1 plan, 1 head per objective." }
-                ],
-                tricks: [
-                    "Taylor = Shop floor. Fayol = Top floor."
-                ]
-            },
-            {
-                id: "bba_micro",
-                code: "bba_micro",
-                course: "BBA",
-                sem: "1",
-                accent: "peach",
-                badge: "BBA • Sem 1",
-                title: "Microeconomics",
-                desc: "Elasticity of demand, Indifference Curves, Law of Variable Proportions & Market Structures.",
-                units: [
-                    { name: "Unit 1: Demand & Consumer Behaviour", body: "Indifference Curves slope downward, are convex to the origin, and never intersect. Equilibrium occurs where MRSxy = Px/Py." },
-                    { name: "Unit 2: Production & Markets", body: "Law of Variable Proportions has 3 stages; rational firms operate in Stage II." }
-                ],
-                pyqs: [
-                    { q: "State the properties of Indifference Curves.", a: "Downward sloping, convex to origin, higher IC = higher utility, and never intersect each other." }
-                ],
-                tricks: [
-                    "Equilibrium = Budget Line tangent to highest IC."
-                ]
-            },
-            {
-                id: "ba_pol_hist",
-                code: "ba_pol_hist",
-                course: "B.A_Prog",
-                sem: "1",
-                accent: "lavender",
-                badge: "B.A. Prog • Sem 1",
-                title: "Political Theory & Ancient History",
-                desc: "Negative vs Positive Liberty, Rawls' Justice, Harappan Town Planning & Ashoka's Dhamma.",
-                units: [
-                    { name: "Unit 1: Political Theory", body: "Isaiah Berlin: Negative Liberty = absence of external restraint; Positive Liberty = self-mastery. John Rawls: Veil of Ignorance + Difference Principle." },
-                    { name: "Unit 2: Ancient Indian History", body: "Harappan Civilization: grid streets, covered drains, Great Bath. Ashoka's Dhamma promoted non-violence and tolerance." }
-                ],
-                pyqs: [
-                    { q: "Explain John Rawls' Theory of Justice.", a: "Behind the Veil of Ignorance, rational people choose equal basic liberties and allow inequalities only if they benefit the least advantaged." }
-                ],
-                tricks: [
-                    "Rawls = Veil of Ignorance."
-                ]
-            },
-            {
-                id: "ignou_bcoc131",
-                code: "ignou_bcoc131",
-                course: "IGNOU",
-                sem: "1",
-                accent: "amber",
-                badge: "IGNOU • BCOMG",
-                title: "BCOC-131 Financial Accounting",
-                desc: "Block 1–5 summaries: Consignment Accounts, Joint Venture, Hire Purchase & Branch Accounting.",
-                units: [
-                    { name: "Block 1–3: Consignment & Joint Venture", body: "In Consignment, ownership stays with the Consignor. Del Credere commission compensates the Consignee for bearing bad debts." },
-                    { name: "Block 4–5: Hire Purchase & Branch", body: "Hire Purchase transfers ownership only after the last installment is paid." }
-                ],
-                pyqs: [
-                    { q: "Differentiate between Consignment and Sale.", a: "Ownership stays with consignor in Consignment and transfers immediately in Sale; unsold stock can be returned in Consignment." }
-                ],
-                tricks: [
-                    "Del Credere = Bad-debt protection commission."
-                ]
-            }
-        ];
-
-        const ACCENT_MAP = {
-            indigo:   { bg: "bg-indigo-50",  text: "text-indigo-700",  border: "border-indigo-200",  dot: "bg-indigo-500" },
-            peach:    { bg: "bg-orange-50",  text: "text-orange-700",  border: "border-orange-200",  dot: "bg-orange-400" },
-            mint:     { bg: "bg-emerald-50", text: "text-emerald-700", border: "border-emerald-200", dot: "bg-emerald-500" },
-            sky:      { bg: "bg-sky-50",     text: "text-sky-700",     border: "border-sky-200",     dot: "bg-sky-500" },
-            lavender: { bg: "bg-violet-50",  text: "text-violet-700",  border: "border-violet-200",  dot: "bg-violet-500" },
-            amber:    { bg: "bg-amber-50",   text: "text-amber-800",   border: "border-amber-200",   dot: "bg-amber-500" },
-            rose:     { bg: "bg-rose-50",    text: "text-rose-700",    border: "border-rose-200",    dot: "bg-rose-500" }
-        };
-
-        let activeFilter = "ALL";
-        let libraryData = [...DEFAULT_LIBRARY];
-        let supabaseClient = null;
-
-        // =========================================================
-        // INIT APP & BACKGROUND SUPABASE SYNC
-        // =========================================================
-        function initApp() {
-            document.querySelectorAll(".bot-link").forEach(el => {
-                el.href = BOT_URL;
-            });
-
-            if (APP_CONFIG.SUPABASE_URL && APP_CONFIG.SUPABASE_ANON_KEY && window.supabase) {
-                try {
-                    supabaseClient = window.supabase.createClient(APP_CONFIG.SUPABASE_URL, APP_CONFIG.SUPABASE_ANON_KEY);
-                    syncWithSupabase();
-                    setInterval(syncWithSupabase, APP_CONFIG.AUTO_SYNC_INTERVAL_MS);
-                } catch (e) {
-                    // Fallback silently to local library
-                }
-            }
-
-            bindHeroParallax();
-            buildWatermarks();
-            renderNotes();
-        }
-
-        async function syncWithSupabase() {
-            if (!supabaseClient) return;
-            try {
-                const { data, error } = await supabaseClient
-                    .from("resources")
-                    .select("id,course,semester,subject,chapter,resource_type,title,is_active")
-                    .eq("is_active", true)
-                    .order("id", { ascending: false });
-
-                if (error || !Array.isArray(data) || data.length === 0) return;
-
-                const grouped = {};
-                data.forEach(row => {
-                    const key = `${row.course}__${row.semester}__${row.subject}`;
-                    if (!grouped[key]) grouped[key] = [];
-                    grouped[key].push(row);
-                });
-
-                libraryData = DEFAULT_LIBRARY.map(item => ({ ...item, units: [...item.units] }));
-
-                Object.entries(grouped).forEach(([key, docs]) => {
-                    const [course, sem, subject] = key.split("__");
-                    const existing = libraryData.find(
-                        x => x.course === course && String(x.sem) === String(sem) && x.title.toLowerCase() === subject.toLowerCase()
-                    );
-                    const docUnits = docs.map(d => ({
-                        name: `${d.resource_type === 'audio' ? '🎧' : d.resource_type === 'pyq' ? '📝' : '📄'} ${d.title}`,
-                        body: `Synced directly from @${APP_CONFIG.BOT_USERNAME}. Course: ${course} (Semester ${sem}).`
-                    }));
-                    if (existing) {
-                        existing.units = [...docUnits, ...existing.units];
-                    } else {
-                        libraryData.unshift({
-                            id: `sync_${course}_${sem}_${subject.replace(/\W+/g, "_")}`,
-                            code: `${course.toLowerCase()}_sem${sem}`,
-                            course,
-                            sem: String(sem),
-                            accent: "mint",
-                            badge: `${course.replace("_", " ")} • Sem ${sem}`,
-                            title: subject,
-                            desc: `Auto-synced from @${APP_CONFIG.BOT_USERNAME} (${docs.length} uploaded document${docs.length > 1 ? 's' : ''}).`,
-                            units: docUnits,
-                            pyqs: [{ q: "How do I access newly uploaded documents?", a: "Any document uploaded via @ExamPassBot automatically appears here." }],
-                            tricks: ["Synced automatically from @ExamPassBot."]
-                        });
+                    {
+                        name: "Unit I: Descriptive Statistics (Averages, Variation, Skewness & Moments)",
+                        points: [
+                            "<strong>Averages:</strong> Mathematical (AM, GM for growth rates, HM for speed/ratios) & Positional (Median, Mode, Quartiles). Empirical relation: Mode = 3 Median − 2 Mean.",
+                            "<strong>Variation:</strong> Range, QD, Mean Deviation, Standard Deviation (σ), Variance (σ²), and Coefficient of Variation (C.V. = σ/X̄ × 100 — lower C.V. = more consistent).",
+                            "<strong>Skewness, Kurtosis & Moments:</strong> Karl Pearson/Bowley measure asymmetry; β2 measures peakedness; Central Moments (μ1–μ4) unify all four."
+                        ]
+                    },
+                    {
+                        name: "Unit II: Probability, Distributions & Decision Theory",
+                        points: [
+                            "<strong>Probability & Bayes' Theorem:</strong> Addition, Multiplication, Conditional laws; Bayes updates prior probability with new evidence.",
+                            "<strong>Distributions:</strong> Binomial (Mean = np, SD = √npq), Poisson (rare events), Normal (symmetrical bell curve; Standard Normal z = (X − μ)/σ).",
+                            "<strong>Decision Theory:</strong> Uncertainty (Laplace, Maximin, Maximax, Minimax Regret) vs. Risk (EMV, EVPI, Decision Trees)."
+                        ]
+                    },
+                    {
+                        name: "Unit III: Simple Correlation & Regression Analysis",
+                        points: [
+                            "<strong>Correlation (r):</strong> Lies between −1 and +1; symmetrical; <strong>Correlation is not Causation</strong>. Karl Pearson (linear) & Spearman's Rank.",
+                            "<strong>Regression:</strong> Asymmetrical (two lines: Y on X and X on Y) fitted via Principle of Least Squares to predict unknown values."
+                        ]
+                    },
+                    {
+                        name: "Unit IV: Index Numbers",
+                        points: [
+                            "<strong>Methods:</strong> Laspeyres (base-year weights), Paasche (current-year weights), Fisher's Ideal Index (√(L × P) — satisfies Time & Factor Reversal tests).",
+                            "<strong>Adjustments & Indices:</strong> Chain Base, Splicing, CPI, IIP, BSE Sensex & NSE Nifty."
+                        ]
+                    },
+                    {
+                        name: "Unit V: Time Series Analysis",
+                        points: [
+                            "<strong>Components (T-S-C-I):</strong> Secular Trend (T), Seasonal (S), Cyclical (C), Irregular (I).",
+                            "<strong>Trend & Seasonality:</strong> Moving Averages, Least Squares, Ratio-to-Trend, and Ratio-to-Moving-Average."
+                        ]
                     }
-                });
-
-                renderNotes();
-            } catch (err) {
-                // Silent fallback
-            }
-        }
-
-        // =========================================================
-        // RENDER STUDY CARDS + 3D TILT MOTION
-        // =========================================================
-        function renderNotes() {
-            const grid = document.getElementById("notes-grid");
-            const emptyState = document.getElementById("empty-state");
-            const query = (document.getElementById("search-input").value || "").toLowerCase().trim();
-            const semVal = document.getElementById("sem-select").value;
-
-            document.getElementById("clear-search").classList.toggle("hidden", !query);
-            document.getElementById("total-subjects-count").textContent = `${libraryData.length} Subjects`;
-
-            const filtered = libraryData.filter(item => {
-                const matchCourse = activeFilter === "ALL" || item.course === activeFilter;
-                const matchSem = semVal === "ALL" || String(item.sem) === semVal;
-                const matchQuery = !query ||
-                    item.title.toLowerCase().includes(query) ||
-                    item.desc.toLowerCase().includes(query) ||
-                    item.badge.toLowerCase().includes(query);
-                return matchCourse && matchSem && matchQuery;
-            });
-
-            if (filtered.length === 0) {
-                grid.innerHTML = "";
-                emptyState.classList.remove("hidden");
-                return;
-            }
-
-            emptyState.classList.add("hidden");
-            grid.innerHTML = filtered.map((item, idx) => {
-                const a = ACCENT_MAP[item.accent] || ACCENT_MAP.indigo;
-                return `
-                <article class="clay-card clay-card-animated tilt-card p-5 flex flex-col justify-between" style="--i:${Math.min(idx, 12)}">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-3">
-                            <span class="text-[11px] font-extrabold px-3 py-1 rounded-full ${a.bg} ${a.text} border ${a.border} inline-flex items-center gap-1.5">
-                                <span class="w-1.5 h-1.5 rounded-full ${a.dot}"></span>
-                                ${item.badge}
-                            </span>
-                            <span class="text-[10px] font-bold text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full">Free Read</span>
-                        </div>
-                        <h3 class="text-lg font-extrabold text-slate-900 leading-snug mb-1.5">${item.title}</h3>
-                        <p class="text-xs text-slate-600 leading-relaxed mb-4">${item.desc}</p>
-                    </div>
-                    <div class="flex items-center gap-2 pt-3 border-t-2 border-slate-100">
-                        <button onclick="openStudyModal('${item.id}')" class="clay-btn-primary flex-1 py-2.5 px-4 text-xs font-extrabold inline-flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-book-open"></i>
-                            <span>Read Complete Notes</span>
-                        </button>
-                        <a href="${BOT_URL}?start=${item.code}" target="_blank" rel="noopener" title="Open on @${APP_CONFIG.BOT_USERNAME}"
-                           class="clay-btn-soft w-11 h-10 inline-flex items-center justify-center text-sky-500">
-                            <i class="fa-brands fa-telegram text-base"></i>
-                        </a>
-                    </div>
-                </article>`;
-            }).join("");
-
-            bindCardTilt();
-        }
-
-        function bindCardTilt() {
-            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-            document.querySelectorAll(".tilt-card").forEach(card => {
-                card.addEventListener("mousemove", (e) => {
-                    const rect = card.getBoundingClientRect();
-                    const x = (e.clientX - rect.left) / rect.width - 0.5;
-                    const y = (e.clientY - rect.top) / rect.height - 0.5;
-                    card.style.transform = `perspective(700px) rotateX(${(-y * 6).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg) translateY(-5px)`;
-                });
-                card.addEventListener("mouseleave", () => {
-                    card.style.transform = "";
-                });
-            });
-        }
-
-        function bindHeroParallax() {
-            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-            const stage = document.getElementById("hero-stage");
-            if (!stage) return;
-            stage.addEventListener("mousemove", (e) => {
-                const rect = stage.getBoundingClientRect();
-                const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 14;
-                const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 14;
-                stage.querySelectorAll(".float-chip").forEach((chip, i) => {
-                    const factor = (i % 2 === 0 ? 1 : -0.8);
-                    chip.style.marginLeft = `${(dx * factor).toFixed(1)}px`;
-                    chip.style.marginTop = `${(dy * factor).toFixed(1)}px`;
-                });
-            });
-            stage.addEventListener("mouseleave", () => {
-                stage.querySelectorAll(".float-chip").forEach(chip => {
-                    chip.style.marginLeft = "0px";
-                    chip.style.marginTop = "0px";
-                });
-            });
-        }
-
-        function clearSearch() {
-            document.getElementById("search-input").value = "";
-            renderNotes();
-        }
-
-        function resetAllFilters() {
-            document.getElementById("search-input").value = "";
-            document.getElementById("sem-select").value = "ALL";
-            activeFilter = "ALL";
-            document.querySelectorAll(".filter-btn").forEach((b, i) => {
-                b.className = i === 0
-                    ? "filter-btn clay-pill clay-pill-active shrink-0 px-4 py-2 text-xs font-extrabold"
-                    : "filter-btn clay-pill bg-white text-slate-700 hover:bg-slate-50 shrink-0 px-4 py-2 text-xs font-bold";
-            });
-            renderNotes();
-        }
-
-        document.querySelectorAll(".filter-btn").forEach(btn => {
-            btn.addEventListener("click", () => {
-                activeFilter = btn.getAttribute("data-filter");
-                document.querySelectorAll(".filter-btn").forEach(b => {
-                    b.className = "filter-btn clay-pill bg-white text-slate-700 hover:bg-slate-50 shrink-0 px-4 py-2 text-xs font-bold";
-                });
-                btn.className = "filter-btn clay-pill clay-pill-active shrink-0 px-4 py-2 text-xs font-extrabold";
-                renderNotes();
-            });
-        });
-        document.getElementById("search-input").addEventListener("input", renderNotes);
-
-        // =========================================================
-        // PROTECTED READER MODAL
-        // =========================================================
-        function openStudyModal(id) {
-            const item = libraryData.find(x => x.id === id);
-            if (!item) return;
-
-            document.getElementById("modal-badge").textContent = item.badge;
-            document.getElementById("modal-title").textContent = item.title;
-            document.getElementById("modal-bot-link").href = `${BOT_URL}?start=${item.code}`;
-
-            document.getElementById("modal-notes-content").innerHTML = item.units.map(u => `
-                <div class="bg-white rounded-2xl p-4 sm:p-5 border-2 border-slate-200 border-b-4">
-                    <h4 class="text-sm sm:text-base font-extrabold text-indigo-900 mb-1.5">${u.name}</h4>
-                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line">${u.body}</p>
-                </div>
-            `).join("");
-
-            document.getElementById("modal-pyq-content").innerHTML = item.pyqs.map(p => `
-                <div class="bg-amber-50 rounded-2xl p-4 sm:p-5 border-2 border-amber-200 border-b-4 border-b-amber-300">
-                    <span class="text-[10px] font-extrabold uppercase bg-amber-200 text-amber-950 px-2.5 py-0.5 rounded-full">Repeated Exam Question</span>
-                    <h4 class="text-sm font-extrabold text-slate-900 mt-2">Q. ${p.q}</h4>
-                    <div class="text-xs sm:text-sm text-slate-700 mt-2.5 pt-2.5 border-t border-amber-200 whitespace-pre-line leading-relaxed">${p.a}</div>
-                </div>
-            `).join("");
-
-            document.getElementById("modal-tricks-content").innerHTML = item.tricks.map(t => `
-                <div class="bg-emerald-50 rounded-2xl p-4 border-2 border-emerald-200 border-b-4 border-b-emerald-300 flex items-start gap-3">
-                    <i class="fa-solid fa-bolt text-emerald-600 mt-0.5"></i>
-                    <p class="text-xs sm:text-sm font-semibold text-emerald-950 leading-relaxed">${t}</p>
-                </div>
-            `).join("");
-
-            switchReaderTab("notes");
-            const modal = document.getElementById("study-modal");
-            const card = document.getElementById("study-modal-card");
-            modal.classList.remove("hidden");
-            modal.classList.add("flex");
-            if (card) {
-                card.classList.remove("modal-shell-enter");
-                void card.offsetWidth;
-                card.classList.add("modal-shell-enter");
-            }
-            document.getElementById("protected-scroll").scrollTop = 0;
-        }
-
-        function switchReaderTab(tab) {
-            ["notes", "pyq", "tricks"].forEach(t => {
-                const panel = document.getElementById(`panel-${t}`);
-                const isTarget = t === tab;
-                panel.classList.toggle("hidden", !isTarget);
-                if (isTarget) {
-                    panel.classList.remove("panel-enter");
-                    void panel.offsetWidth;
-                    panel.classList.add("panel-enter");
-                }
-                const btn = document.getElementById(`tab-${t}`);
-                btn.className = isTarget
-                    ? "clay-pill clay-pill-active px-4 py-1.5 text-xs font-extrabold shrink-0"
-                    : "clay-pill bg-slate-50 text-slate-700 px-4 py-1.5 text-xs font-bold shrink-0";
-            });
-        }
-
-        function closeStudyModal() {
-            const modal = document.getElementById("study-modal");
-            modal.classList.add("hidden");
-            modal.classList.remove("flex");
-        }
-
-        function buildWatermarks() {
-            const layer = document.getElementById("watermark-layer");
-            const stamp = `NOTESWALA • @${APP_CONFIG.BOT_USERNAME} • READ ONLY`;
-            layer.innerHTML = Array.from({ length: 18 }).map(() => `<span>${stamp}</span>`).join("");
-        }
-
-        // =========================================================
-        // SCREENSHOT, COPY, PRINT & SAVE RESTRICTION
-        // =========================================================
-        let toastTimer = null;
-        let shieldTimer = null;
-
-        function showToast(msg) {
-            const toast = document.getElementById("protect-toast");
-            document.getElementById("protect-toast-msg").textContent = msg;
-            toast.classList.remove("hidden", "toast-enter");
-            void toast.offsetWidth;
-            toast.classList.add("flex", "toast-enter");
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                toast.classList.add("hidden");
-                toast.classList.remove("flex", "toast-enter");
-            }, 2600);
-        }
-
-        function triggerShield() {
-            const scrollEl = document.getElementById("protected-scroll");
-            if (!scrollEl) return;
-            scrollEl.classList.add("privacy-shield");
-            clearTimeout(shieldTimer);
-            shieldTimer = setTimeout(() => scrollEl.classList.remove("privacy-shield"), 1200);
-        }
-
-        // Scroll-linked top progress bar
-        window.addEventListener("scroll", () => {
-            const bar = document.getElementById("scroll-progress");
-            if (!bar) return;
-            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-            const pct = docHeight > 0 ? Math.min(100, (window.scrollY / docHeight) * 100) : 0;
-            bar.style.width = `${pct}%`;
-        }, { passive: true });
-
-        document.addEventListener("copy", (e) => {
-            e.preventDefault();
-            showToast("Copying is disabled. Please read freely inside the portal.");
-        });
-
-        document.addEventListener("cut", (e) => e.preventDefault());
-
-        document.addEventListener("keydown", (e) => {
-            const key = e.key.toLowerCase();
-            if (
-                e.key === "PrintScreen" ||
-                ((e.ctrlKey || e.metaKey) && ["p", "s", "c", "u"].includes(key)) ||
-                ((e.ctrlKey || e.metaKey) && e.shiftKey && ["i", "s", "c"].includes(key))
-            ) {
-                e.preventDefault();
-                triggerShield();
-                if (navigator.clipboard && e.key === "PrintScreen") {
-                    navigator.clipboard.writeText("").catch(() => {});
-                }
-                showToast("Screenshots, printing & downloads are restricted on NotesWala.");
-            }
-        });
-
-        document.addEventListener("keyup", (e) => {
-            if (e.key === "PrintScreen") {
-                triggerShield();
-                showToast("Screenshot attempt detected — content shielded.");
-            }
-        });
-
-        window.addEventListener("blur", () => {
-            const modal = document.getElementById("study-modal");
-            if (modal && !modal.classList.contains("hidden")) {
-                document.getElementById("protected-scroll").classList.add("privacy-shield");
-            }
-        });
-
-        window.addEventListener("focus", () => {
-            document.getElementById("protected-scroll").classList.remove("privacy-shield");
-        });
-
-        initApp();
-    </script>
-</body>
-</html>
-```
+                ],
+                tables: [
+                    {
+                        title: "Must-Memorize Statistics Formulas",
+                        headers: ["Measure", "Formula", "When to Use"],
+                        rows: [
+                            ["C.V.", "(σ ÷ X̄) × 100", "Compare consistency (lower = better)"],
+                            ["Binomial Mean & SD", "Mean = np ; SD = √(npq)", "n independent success/failure trials"],
+                            ["Karl Pearson r", "Σxy ÷ √(Σx² × Σy²)", "Linear correlation from actual mean"],
+                            ["Regression (Y on X)", "Y − Ȳ = r(σy/σx)(X − X̄)", "Predict Y from known X"],
+                            ["Fisher's Ideal Index", "√(Laspeyres × Paasche)", "Passes Time & Factor Reversal tests"]
+                        ]
+                    }
+                ],
+                pyqs: [
+                    {
+                        q: "Differentiate between Correlation and Regression. Explain the Principle of Least Squares.",
+                        a: "Correlation measures strength/direction (symmetrical, −1 to +1, no causation). Regression predicts one variable from another (asymmetrical, two lines) by minimizing squared vertical/horizontal deviations (Least Squares)."
+                    },
+                    {
+                        q: "Explain Decision Making under Uncertainty vs. Risk in Statistical Decision Theory.",
+                        a: "Uncertainty (probabilities unknown): Laplace (equal probability), Maximin, Maximax, Minimax Regret. Risk (probabilities known): EMV, EVPI, and Decision Trees."
+                    }
+                ],
+                tricks: [
+                    "Distribution Shape — A-V-S-K: Average → Variation → Skewness → Kurtosis.",
+                    "Time Series — T-S-C-I: Trend, Seasonal, Cyclical, Irregular."
+                ],
+                recall: [
+                    { q: "Why use C.V. instead of SD to compare two firms?", a: "C.V. is unit-free; lower C.V. means higher consistency." },
+                    { q: "When is Binomial Distribution symmetrical?", a: "When p = q (0.5 each)." },
+                    { q: "Mean and SD of Standard Normal Distribution?", a: "Mean = 0, SD = 1." },
+                    { q: "What is Splicing in Inde
