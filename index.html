@@ -1,18 +1,21 @@
+```html
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth overflow-x-hidden">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NotesWala | DU SOL & IGNOU Instant Exam Notes, PYQs & Audio</title>
-    <meta name="description" content="Instant DU SOL (NEP) & IGNOU study notes, solved PYQs, 1-page cheat sheets, and 5-minute Hinglish audio summaries. Read free on web or unlock full semester PDFs for ₹9.">
-    <meta name="keywords" content="NotesWala, DU SOL Notes, IGNOU Notes, B.Com Sem 1 Notes, Corporate Accounting DU SOL, Company Law Notes, BCOC 131 Notes">
+    <title>NotesWala | Free Claymorphic Study Portal — DU SOL & IGNOU</title>
+    <meta name="description" content="Clean, distraction-free study portal for DU SOL & IGNOU. Read complete semester-wise revision notes, solved PYQs, and exam blueprints for free.">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Supabase Client -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
     <script>
@@ -21,8 +24,19 @@
                 extend: {
                     fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
                     colors: {
-                        brand: { 50: '#eef2ff', 100: '#e0e7ff', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca', 900: '#1e1b4b' },
-                        telegram: '#24A1DE',
+                        clay: {
+                            bg: '#f4f6fb',
+                            card: '#ffffff',
+                            ink: '#1e293b',
+                            muted: '#64748b',
+                            indigo: '#6366f1',
+                            peach: '#fff4ec',
+                            mint: '#ecfdf5',
+                            lavender: '#f3f1ff',
+                            sky: '#eff6ff',
+                            amber: '#fffbeb',
+                            rose: '#fff1f2'
+                        }
                     }
                 }
             }
@@ -30,505 +44,1025 @@
     </script>
 
     <style>
-        body { background-color: #f8fafc; color: #0f172a; padding-bottom: 76px; }
-        .glass-nav { background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(12px); border-bottom: 1px solid #e2e8f0; }
+        /* =========================================================
+           CLAYMORPHIC STUDY DESIGN SYSTEM + MOTION GRAPHICS
+           ========================================================= */
+        :root {
+            --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+            --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        body {
+            background: radial-gradient(circle at 12% 10%, #e0e7ff 0%, #f4f6fb 42%, #dcfce7 100%);
+            background-size: 220% 220%;
+            animation: ambientShift 16s ease-in-out infinite alternate;
+            color: #1e293b;
+            min-height: 100vh;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+            overflow-x: hidden;
+        }
+
+        @keyframes ambientShift {
+            0% { background-position: 0% 0%; }
+            50% { background-position: 100% 35%; }
+            100% { background-position: 15% 100%; }
+        }
+
+        @keyframes floatBlob {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(32px, -24px) scale(1.08); }
+        }
+
+        @keyframes floatBlobAlt {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-26px, 28px) scale(0.94); }
+        }
+
+        @keyframes heroBob {
+            0%, 100% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
+            50% { transform: translateY(-9px) rotate(calc(var(--rot, 0deg) + 1.5deg)); }
+        }
+
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes sheenSweep {
+            0% { transform: translateX(-140%) skewX(-20deg); }
+            100% { transform: translateX(240%) skewX(-20deg); }
+        }
+
+        @keyframes cardEnter {
+            0% { opacity: 0; transform: translateY(22px) scale(0.96); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes modalPop {
+            0% { opacity: 0; transform: translateY(24px) scale(0.95); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes panelFade {
+            0% { opacity: 0; transform: translateY(10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes toastSlide {
+            0% { opacity: 0; transform: translate(-50%, -16px) scale(0.95); }
+            100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+        }
+
+        .ambient-blob {
+            position: fixed;
+            border-radius: 9999px;
+            filter: blur(72px);
+            opacity: 0.55;
+            pointer-events: none;
+            z-index: 0;
+            will-change: transform;
+        }
+        .blob-1 { width: 380px; height: 380px; top: -80px; left: -80px; background: #a5b4fc; animation: floatBlob 13s ease-in-out infinite; }
+        .blob-2 { width: 340px; height: 340px; bottom: 20px; right: -70px; background: #86efac; animation: floatBlobAlt 15s ease-in-out infinite; }
+        .blob-3 { width: 260px; height: 260px; top: 38%; left: 52%; background: #fdba74; opacity: 0.35; animation: floatBlob 18s ease-in-out infinite reverse; }
+
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            width: 0%;
+            background: linear-gradient(90deg, #6366f1, #a855f7, #10b981);
+            z-index: 60;
+            transition: width 0.08s linear;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .animated-gradient-text {
+            background: linear-gradient(120deg, #4f46e5, #9333ea, #0ea5e9, #4f46e5);
+            background-size: 250% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientFlow 6s ease infinite;
+        }
+
+        .clay-nav {
+            background: rgba(255, 255, 255, 0.86);
+            backdrop-filter: blur(16px);
+            border-bottom: 2px solid #e2e8f0;
+            box-shadow: 0 10px 28px -18px rgba(30, 41, 59, 0.16);
+        }
+
+        .clay-card {
+            background: rgba(255, 255, 255, 0.94);
+            border-radius: 24px;
+            border: 2px solid #e5e9f2;
+            border-bottom: 6px solid #d5dceb;
+            box-shadow: 0 14px 30px -14px rgba(71, 85, 105, 0.14), inset 0 2px 0 rgba(255, 255, 255, 0.95);
+            transition: transform 0.25s var(--ease-spring), box-shadow 0.25s var(--ease-spring), border-color 0.22s ease;
+            position: relative;
+            z-index: 1;
+            transform-style: preserve-3d;
+        }
+
+        .clay-card-animated {
+            opacity: 0;
+            animation: cardEnter 0.48s var(--ease-spring) forwards;
+            animation-delay: calc(var(--i, 0) * 50ms);
+            overflow: hidden;
+        }
+
+        .clay-card-animated::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.65) 50%, transparent 70%);
+            transform: translateX(-140%) skewX(-20deg);
+            pointer-events: none;
+        }
+
+        .clay-card-animated:hover::after {
+            animation: sheenSweep 0.75s var(--ease-spring);
+        }
+
+        .clay-card:hover {
+            border-color: #c7d2fe;
+            border-bottom-color: #818cf8;
+            box-shadow: 0 24px 42px -14px rgba(99, 102, 241, 0.26);
+        }
+
+        /* Floating Motion Stage in Hero */
+        .hero-stage {
+            position: relative;
+            min-height: 170px;
+            border-radius: 22px;
+            background: linear-gradient(135deg, #eef2ff 0%, #fff7ed 55%, #ecfdf5 100%);
+            border: 2px solid #e2e8f0;
+            border-bottom: 5px solid #cbd5e1;
+            overflow: hidden;
+        }
+
+        .float-chip {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.96);
+            border: 2px solid #e2e8f0;
+            border-bottom: 4px solid #cbd5e1;
+            border-radius: 16px;
+            padding: 8px 12px;
+            box-shadow: 0 12px 24px -10px rgba(30, 41, 59, 0.16);
+            animation: heroBob var(--dur, 4.5s) ease-in-out infinite;
+            animation-delay: var(--delay, 0s);
+            will-change: transform;
+        }
+
+        .clay-input {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.05);
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+        .clay-input:focus {
+            background: #ffffff;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+        }
+
+        .clay-pill {
+            border-radius: 16px;
+            border: 2px solid #e2e8f0;
+            border-bottom: 4px solid #cbd5e1;
+            transition: transform 0.18s var(--ease-bounce), background-color 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+        }
+        .clay-pill:hover { transform: translateY(-2px); }
+        .clay-pill:active {
+            transform: translateY(2px) scale(0.97);
+            border-bottom-width: 2px;
+        }
+
+        .clay-pill-active {
+            background: #6366f1 !important;
+            color: #ffffff !important;
+            border-color: #4f46e5 !important;
+            border-bottom: 4px solid #4338ca !important;
+            box-shadow: 0 10px 18px -6px rgba(99, 102, 241, 0.48);
+        }
+
+        .clay-btn-primary {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(180deg, #6366f1 0%, #4f46e5 100%);
+            color: #ffffff;
+            border-radius: 16px;
+            border: 2px solid #4f46e5;
+            border-bottom: 5px solid #3730a3;
+            box-shadow: 0 10px 20px -6px rgba(79, 70, 229, 0.45);
+            transition: transform 0.18s var(--ease-bounce), filter 0.18s ease, box-shadow 0.2s ease;
+        }
+        .clay-btn-primary:hover { filter: brightness(1.07); transform: translateY(-2px); box-shadow: 0 14px 24px -6px rgba(79, 70, 229, 0.52); }
+        .clay-btn-primary:active { transform: translateY(2px) scale(0.97); border-bottom-width: 3px; }
+
+        .clay-btn-soft {
+            background: #f1f5f9;
+            color: #334155;
+            border-radius: 16px;
+            border: 2px solid #e2e8f0;
+            border-bottom: 5px solid #cbd5e1;
+            transition: transform 0.18s var(--ease-bounce), background-color 0.18s ease;
+        }
+        .clay-btn-soft:hover { background: #e2e8f0; transform: translateY(-2px); }
+        .clay-btn-soft:active { transform: translateY(2px) scale(0.97); border-bottom-width: 3px; }
+
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        .card-hover { transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
-        .card-hover:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.08); border-color: #6366f1; }
+
+        /* Protected Reader Watermark & Privacy Shield */
+        .protected-area { position: relative; }
+        .watermark-layer {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 48px 24px;
+            padding: 28px;
+            pointer-events: none;
+            user-select: none;
+            overflow: hidden;
+            z-index: 20;
+            opacity: 0.06;
+        }
+        .watermark-layer span {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            color: #0f172a;
+            transform: rotate(-22deg);
+            white-space: nowrap;
+        }
+        .privacy-shield {
+            filter: blur(18px) brightness(0.9);
+            transition: filter 0.15s ease;
+        }
+
+        .modal-shell-enter { animation: modalPop 0.32s var(--ease-spring) forwards; }
+        .panel-enter { animation: panelFade 0.25s var(--ease-spring) forwards; }
+        .toast-enter { animation: toastSlide 0.28s var(--ease-bounce) forwards; }
+
+        @media print {
+            body { display: none !important; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
     </style>
 </head>
-<body class="antialiased selection:bg-brand-600 selection:text-white">
+<body class="antialiased" oncontextmenu="return false;" ondragstart="return false;">
+
+    <!-- Ambient Motion Layers -->
+    <div id="scroll-progress" class="scroll-progress"></div>
+    <div class="ambient-blob blob-1" aria-hidden="true"></div>
+    <div class="ambient-blob blob-2" aria-hidden="true"></div>
+    <div class="ambient-blob blob-3" aria-hidden="true"></div>
 
     <!-- ================= CONFIGURATION ================= -->
     <script>
         const APP_CONFIG = {
-            BOT_USERNAME: "ExamPassStudyTestBot",
-            LAUNCH_PRICE: "₹9",
-            REGULAR_PRICE: "₹49",
+            BOT_USERNAME: "ExamPassBot",
             SUPABASE_URL: "",
-            SUPABASE_ANON_KEY: ""
+            SUPABASE_ANON_KEY: "",
+            AUTO_SYNC_INTERVAL_MS: 60000
         };
         const BOT_URL = `https://t.me/${APP_CONFIG.BOT_USERNAME}`;
     </script>
 
-    <!-- ================= STICKY HEADER (COMPACT & DIRECT) ================= -->
-    <header class="sticky top-0 z-40 glass-nav">
-        <div class="max-w-7xl mx-auto px-3 sm:px-6">
-            <div class="flex justify-between items-center h-14">
-                <!-- Brand -->
-                <a href="#" class="flex items-center gap-2">
-                    <div class="w-8 h-8 rounded-lg bg-brand-600 flex items-center justify-center text-white text-sm shadow-sm">
-                        <i class="fa-solid fa-bolt-lightning"></i>
+    <!-- ================= STICKY CLEAN HEADER ================= -->
+    <header class="sticky top-0 z-40 clay-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="flex justify-between items-center h-16">
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-500 to-indigo-700 flex items-center justify-center text-white text-base border-b-4 border-indigo-900 shadow-sm transition-transform duration-300 group-hover:rotate-6 group-hover:scale-105">
+                        <i class="fa-solid fa-book-open-reader"></i>
                     </div>
-                    <span class="text-lg font-extrabold tracking-tight text-slate-900">Notes<span class="text-brand-600">Wala</span></span>
-                    <span class="text-[10px] font-bold uppercase bg-slate-100 text-slate-700 px-2 py-0.5 rounded border border-slate-200">DU SOL • IGNOU</span>
+                    <div>
+                        <span class="text-lg font-extrabold tracking-tight text-slate-900 block leading-none">Notes<span class="text-indigo-600">Wala</span></span>
+                        <span class="text-[10px] font-bold text-slate-500 tracking-wide">FREE STUDY LIBRARY</span>
+                    </div>
                 </a>
 
-                <!-- Quick Nav Links (Desktop) -->
-                <nav class="hidden md:flex items-center gap-6 text-xs font-bold text-slate-600">
-                    <a href="#finder" class="hover:text-brand-600">📚 Subject Finder</a>
-                    <a href="#loop-features" class="hover:text-brand-600">🔄 Web vs Bot</a>
-                    <button onclick="openPassModal()" class="text-amber-600 hover:text-amber-700">🔥 ₹9 Semester Pass</button>
-                </nav>
-
-                <!-- Right Actions -->
                 <div class="flex items-center gap-2">
-                    <button onclick="openPassModal()" class="inline-flex items-center gap-1.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs px-3 py-2 rounded-lg shadow-sm transition">
-                        <i class="fa-solid fa-crown text-[11px]"></i>
-                        <span>₹9 Pass</span>
-                    </button>
-                    <a href="https://t.me/ExamPassStudyTestBot" target="_blank" rel="noopener"
-                       class="bot-link inline-flex items-center gap-1.5 bg-telegram hover:bg-[#1d8abf] text-white font-bold text-xs px-3 py-2 rounded-lg shadow-sm transition">
+                    <a href="https://t.me/ExamPassBot" target="_blank" rel="noopener"
+                       class="bot-link clay-btn-primary inline-flex items-center gap-2 px-4 py-2 text-xs font-extrabold">
                         <i class="fa-brands fa-telegram text-sm"></i>
-                        <span class="hidden sm:inline">Telegram Bot</span>
-                        <span class="sm:hidden">Bot</span>
+                        <span class="hidden sm:inline">Open @ExamPassBot</span>
+                        <span class="sm:hidden">@ExamPassBot</span>
                     </a>
-                    <button id="mobile-menu-btn" aria-label="Menu" class="md:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100">
-                        <i class="fa-solid fa-bars text-base"></i>
-                    </button>
                 </div>
             </div>
-        </div>
-
-        <!-- Mobile Dropdown -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 py-3 space-y-2 shadow-lg">
-            <a href="#finder" class="block py-2 px-3 rounded-lg text-xs font-bold text-slate-700 bg-slate-50">🔍 Search Notes & Solved PYQs</a>
-            <button onclick="openPassModal()" class="w-full text-left py-2 px-3 rounded-lg text-xs font-bold text-amber-900 bg-amber-50 border border-amber-200">🔥 ₹9 Unlimited Semester Pass (Save 80%)</button>
-            <a href="https://t.me/ExamPassStudyTestBot" target="_blank" class="bot-link block py-2 px-3 rounded-lg text-xs font-bold text-telegram bg-sky-50">✈️ Open @ExamPassStudyTestBot (1st PDF Free)</a>
         </div>
     </header>
 
-    <!-- ================= ABOVE-THE-FOLD DASHBOARD (NO TIME WASTE) ================= -->
-    <section id="finder" class="pt-5 pb-6 px-3 sm:px-6 max-w-7xl mx-auto">
-        
-        <!-- Compact Value + ₹9 Offer Banner right at the top -->
-        <div class="bg-slate-900 text-white rounded-2xl p-4 sm:p-5 mb-5 shadow-md border border-slate-800 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-            <div>
-                <div class="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-400 mb-1">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                    <span>2026 NEP UGCF & IGNOU Exam Ready • Zero Fluff</span>
-                </div>
-                <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">
-                    Read 1-Page Cheat Sheets Free — Or Unlock Full Semester PDFs @ <span class="text-amber-400 underline">₹9</span>
-                </h1>
-                <p class="text-xs text-slate-300 mt-1">
-                    Instant Web Revision below • 1st Full Chapter PDF + 5-Min Audio Summary <strong>100% Free</strong> on our Telegram Bot.
-                </p>
-            </div>
-            <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0">
-                <a href="https://t.me/ExamPassStudyTestBot?start=web_free_pdf" target="_blank" rel="noopener"
-                   class="w-full sm:w-auto text-center bg-telegram hover:bg-[#1d8abf] text-white font-extrabold text-xs sm:text-sm px-4 py-3 rounded-xl shadow transition">
-                    <i class="fa-brands fa-telegram mr-1"></i> Claim 1st Free PDF
-                </a>
-                <button onclick="openPassModal()"
-                        class="w-full sm:w-auto text-center bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm px-4 py-3 rounded-xl shadow transition">
-                    ⚡ Unlock All @ ₹9
-                </button>
-            </div>
-        </div>
+    <!-- ================= MAIN STUDY WORKSPACE ================= -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 relative z-10">
 
-        <!-- Instant Search + University/Semester Controls (Immediately Visible) -->
-        <div class="bg-white rounded-2xl p-3 sm:p-4 border border-slate-200 shadow-sm mb-5 space-y-3">
-            <div class="flex flex-col sm:flex-row gap-2.5">
-                <!-- Search Input -->
+        <!-- Hero Card with Live Floating Claymorphic Motion Stage -->
+        <section class="clay-card p-5 sm:p-7 mb-6 bg-gradient-to-br from-white via-indigo-50/40 to-emerald-50/40">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-7">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-[11px] font-extrabold mb-3">
+                        <i class="fa-solid fa-sparkles"></i>
+                        <span>Read-Only Protected Library • 100% Free Unlimited Reading</span>
+                    </div>
+                    <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                        Your Calm, Motion-Crafted Study Space for <span class="animated-gradient-text">DU SOL &amp; IGNOU</span>
+                    </h1>
+                    <p class="text-sm text-slate-600 mt-3 leading-relaxed max-w-xl">
+                        Browse all 6 semesters below to read complete structured notes, comparison tables, memory tricks, and repeated exam questions online—connected directly to <strong>@ExamPassBot</strong>.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-3 mt-5">
+                        <a href="#notes-grid" class="clay-btn-primary px-5 py-2.5 text-xs font-extrabold inline-flex items-center gap-2">
+                            <i class="fa-solid fa-compass"></i>
+                            <span>Explore Subjects</span>
+                        </a>
+                        <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-2xl bg-white border-2 border-slate-200 border-b-4 text-xs font-extrabold text-slate-700">
+                            <i class="fa-solid fa-layer-group text-amber-500"></i>
+                            <span id="total-subjects-count">18 Subjects</span>
+                            <span class="text-slate-400">•</span>
+                            <span class="text-slate-500">Sem 1–6</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Floating Motion Stage -->
+                <div id="hero-stage" class="lg:col-span-5 hero-stage p-4 select-none">
+                    <div class="float-chip top-4 left-4 flex items-center gap-2" style="--rot:-3deg; --dur:4.2s; --delay:0s;">
+                        <span class="w-7 h-7 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-xs"><i class="fa-solid fa-file-lines"></i></span>
+                        <div>
+                            <div class="text-[11px] font-extrabold text-slate-800 leading-tight">80/20 Exam Notes</div>
+                            <div class="text-[9px] font-semibold text-slate-500">All 5 Units Covered</div>
+                        </div>
+                    </div>
+
+                    <div class="float-chip top-5 right-4 flex items-center gap-2" style="--rot:3deg; --dur:4.8s; --delay:-1.2s;">
+                        <span class="w-7 h-7 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-xs"><i class="fa-solid fa-trophy"></i></span>
+                        <div>
+                            <div class="text-[11px] font-extrabold text-slate-800 leading-tight">Solved PYQs</div>
+                            <div class="text-[9px] font-semibold text-slate-500">15-Mark Blueprints</div>
+                        </div>
+                    </div>
+
+                    <div class="float-chip bottom-4 left-8 flex items-center gap-2" style="--rot:2deg; --dur:5.1s; --delay:-2.1s;">
+                        <span class="w-7 h-7 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xs"><i class="fa-solid fa-bolt"></i></span>
+                        <div>
+                            <div class="text-[11px] font-extrabold text-slate-800 leading-tight">60-Sec Recall</div>
+                            <div class="text-[9px] font-semibold text-slate-500">Memory Tricks</div>
+                        </div>
+                    </div>
+
+                    <div class="float-chip bottom-5 right-5 flex items-center gap-2" style="--rot:-2deg; --dur:4.4s; --delay:-0.7s;">
+                        <span class="w-7 h-7 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center text-xs"><i class="fa-brands fa-telegram"></i></span>
+                        <div>
+                            <div class="text-[11px] font-extrabold text-slate-800 leading-tight">@ExamPassBot</div>
+                            <div class="text-[9px] font-semibold text-slate-500">Instant PDFs &amp; Audio</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search & Filter Bar -->
+        <section class="clay-card p-4 sm:p-5 mb-6 space-y-4">
+            <div class="flex flex-col sm:flex-row gap-3">
                 <div class="relative flex-1">
-                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-                    <input type="text" id="search-input" placeholder="Type subject or paper code (e.g. Corporate Accounting, Company Law, BCOC-131, History)..."
-                           class="w-full pl-9 pr-8 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:bg-white focus:border-brand-600 outline-none text-xs sm:text-sm font-semibold">
-                    <button id="clear-search" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-xs">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                    <input type="text" id="search-input" placeholder="Search subject, unit, topic, or code (e.g., Company Law, HRM, GST, BCOC-131)..."
+                           class="clay-input w-full pl-11 pr-9 py-3 text-sm font-semibold text-slate-800">
+                    <button id="clear-search" onclick="clearSearch()" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700">
                         <i class="fa-solid fa-circle-xmark"></i>
                     </button>
                 </div>
 
-                <!-- Semester Filter Dropdown -->
-                <select id="sem-select" onchange="renderNotes()" class="py-2.5 px-3 rounded-xl bg-slate-50 border border-slate-300 text-xs sm:text-sm font-bold text-slate-700 outline-none focus:border-brand-600">
-                    <option value="ALL">All Semesters (Sem 1–6)</option>
+                <select id="sem-select" onchange="renderNotes()" class="clay-input py-3 px-4 text-sm font-bold text-slate-700 sm:w-52 cursor-pointer">
+                    <option value="ALL">All Semesters (1–6)</option>
                     <option value="1">Semester 1</option>
                     <option value="2">Semester 2</option>
                     <option value="3">Semester 3</option>
-                    <option value="4">Semester 4–6</option>
+                    <option value="4">Semester 4</option>
+                    <option value="5">Semester 5</option>
+                    <option value="6">Semester 6</option>
                 </select>
             </div>
 
             <!-- Course Filter Pills -->
-            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5">
-                <button data-filter="ALL" class="filter-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-slate-900 text-white transition">All Courses (10)</button>
-                <button data-filter="B.Com" class="filter-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">DU SOL B.Com</button>
-                <button data-filter="B.Com_Hons" class="filter-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">B.Com (Hons)</button>
-                <button data-filter="BBA" class="filter-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">BBA / BMS</button>
-                <button data-filter="B.A_Prog" class="filter-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">B.A. Prog</button>
-                <button data-filter="IGNOU" class="filter-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">IGNOU (BAG/BCOMG)</button>
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                <button data-filter="ALL" class="filter-btn clay-pill clay-pill-active shrink-0 px-4 py-2 text-xs font-extrabold">All Courses</button>
+                <button data-filter="B.Com" class="filter-btn clay-pill bg-white text-slate-700 hover:bg-slate-50 shrink-0 px-4 py-2 text-xs font-bold">B.Com (DU SOL)</button>
+                <button data-filter="B.Com_Hons" class="filter-btn clay-pill bg-white text-slate-700 hover:bg-slate-50 shrink-0 px-4 py-2 text-xs font-bold">B.Com (Hons)</button>
+                <button data-filter="BBA" class="filter-btn clay-pill bg-white text-slate-700 hover:bg-slate-50 shrink-0 px-4 py-2 text-xs font-bold">BBA / BMS</button>
+                <button data-filter="B.A_Prog" class="filter-btn clay-pill bg-white text-slate-700 hover:bg-slate-50 shrink-0 px-4 py-2 text-xs font-bold">B.A. Prog</button>
+                <button data-filter="IGNOU" class="filter-btn clay-pill bg-white text-slate-700 hover:bg-slate-50 shrink-0 px-4 py-2 text-xs font-bold">IGNOU</button>
+            </div>
+        </section>
+
+        <!-- Study Cards Grid -->
+        <section id="notes-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></section>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="hidden clay-card text-center py-12 px-6 max-w-md mx-auto my-8">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-indigo-50 text-indigo-500 flex items-center justify-center text-xl mb-3 border-2 border-indigo-100">
+                <i class="fa-solid fa-folder-open"></i>
+            </div>
+            <h3 class="text-base font-extrabold text-slate-900">No matching notes found</h3>
+            <p class="text-xs text-slate-500 mt-1 mb-5">Try clearing your search filter, or open the Telegram bot to browse updates.</p>
+            <div class="flex justify-center gap-2">
+                <button onclick="resetAllFilters()" class="clay-btn-soft px-4 py-2 text-xs font-bold">Reset Filters</button>
+                <a href="https://t.me/ExamPassBot" target="_blank" rel="noopener" class="bot-link clay-btn-primary px-4 py-2 text-xs font-bold">Open @ExamPassBot</a>
             </div>
         </div>
-
-        <!-- Notes Cards Grid (Visible without scrolling) -->
-        <div id="notes-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-
-        <!-- Empty Search Fallback -->
-        <div id="empty-state" class="hidden text-center py-10 bg-white rounded-2xl border border-slate-200 max-w-md mx-auto my-4 p-4">
-            <p class="text-sm font-extrabold text-slate-800">Can't find this subject on the web preview?</p>
-            <p class="text-xs text-slate-500 mt-1 mb-4">Our Telegram Bot holds the complete Sem 1–6 database for DU SOL & IGNOU.</p>
-            <a href="https://t.me/ExamPassStudyTestBot?start=search_missing" target="_blank" class="bot-link inline-flex items-center gap-2 bg-brand-600 text-white font-bold text-xs px-5 py-2.5 rounded-xl">
-                <i class="fa-brands fa-telegram"></i> Get It Directly on Bot
-            </a>
-        </div>
-    </section>
-
-    <!-- ================= ADSENSE BANNER 1 ================= -->
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 my-3">
-        <div class="w-full min-h-[80px] bg-white border border-dashed border-slate-300 rounded-xl flex flex-col items-center justify-center p-3 text-center">
-            <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Sponsored Ad Slot</span>
-            <p class="text-[11px] text-slate-400">Google AdSense Responsive Banner (728x90 / 320x100)</p>
-        </div>
-    </div>
-
-    <!-- ================= WHY USE BOTH? (THE WEBSITE ⇄ TELEGRAM LOOP) ================= -->
-    <section id="loop-features" class="py-8 px-3 sm:px-6 max-w-7xl mx-auto">
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
-                <div>
-                    <span class="text-[11px] font-extrabold uppercase text-brand-600">Smart Ecosystem</span>
-                    <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">How to Use NotesWala Web + Bot Together</h2>
-                </div>
-                <span class="text-xs font-bold text-slate-500">Zero login • Synced experience</span>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
-                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
-                    <div class="font-extrabold text-slate-900 mb-1 flex items-center gap-2">
-                        <i class="fa-solid fa-laptop-code text-brand-600"></i> 1. On This Website (100% Free)
-                    </div>
-                    <p class="text-slate-600 leading-relaxed">
-                        Read <strong>1-Page Last-Minute Cheat Sheets</strong>, solved high-weightage exam questions, and test yourself with quick Viva/MCQ flashcards before entering the exam hall.
-                    </p>
-                </div>
-
-                <div class="p-4 rounded-xl bg-sky-50/70 border border-sky-200/80">
-                    <div class="font-extrabold text-slate-900 mb-1 flex items-center gap-2">
-                        <i class="fa-brands fa-telegram text-telegram"></i> 2. On Our Telegram Bot
-                    </div>
-                    <p class="text-slate-600 leading-relaxed">
-                        Download <strong>Offline Unit 1–5 Full PDFs</strong>, listen to <strong>5-Min Hinglish Audio Podcasts</strong> while commuting on the metro, and get instant exam updates.
-                    </p>
-                </div>
-
-                <div class="p-4 rounded-xl bg-amber-50/80 border border-amber-200">
-                    <div class="font-extrabold text-slate-900 mb-1 flex items-center gap-2">
-                        <i class="fa-solid fa-bolt text-amber-500"></i> 3. The ₹9 Unlimited Pass
-                    </div>
-                    <p class="text-slate-600 leading-relaxed">
-                        1st Chapter PDF is free for everyone. Need the whole semester? Pay <strong>₹9 once via UPI</strong> inside the bot to unlock every subject, unit PDF & audio summary for 30 days.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
+    </main>
 
     <!-- ================= FOOTER ================= -->
-    <footer class="bg-white border-t border-slate-200 py-8 px-3 sm:px-6 mt-6">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-            <div>
-                <span class="text-base font-extrabold text-slate-900">Notes<span class="text-brand-600">Wala</span></span>
-                <p class="text-[11px] text-slate-500 mt-1">
-                    &copy; 2026 NotesWala (ExamPass). Independent educational platform; not affiliated with DU SOL or IGNOU.
-                </p>
-            </div>
-            <div class="flex flex-wrap justify-center gap-4 text-xs font-bold text-slate-600">
-                <button onclick="openPolicyModal('privacy')" class="hover:text-brand-600">Privacy Policy</button>
-                <button onclick="openPolicyModal('terms')" class="hover:text-brand-600">Terms</button>
-                <button onclick="openPolicyModal('contact')" class="hover:text-brand-600">Support</button>
-                <a href="https://t.me/ExamPassStudyTestBot" target="_blank" class="bot-link text-telegram">@ExamPassStudyTestBot</a>
-            </div>
+    <footer class="max-w-7xl mx-auto px-4 sm:px-6 py-8 mt-6 border-t-2 border-slate-200/80 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-3 relative z-10">
+        <div class="text-xs text-slate-500 font-medium">
+            <strong class="text-slate-800">NotesWala Study Library</strong> • Clean, free read-only access for students. Independent platform; not affiliated with DU SOL or IGNOU.
+        </div>
+        <div class="flex items-center gap-4 text-xs font-bold text-slate-600">
+            <span class="inline-flex items-center gap-1.5 text-emerald-700"><i class="fa-solid fa-lock text-[11px]"></i> Protected Reader</span>
+            <a href="https://t.me/ExamPassBot" target="_blank" rel="noopener" class="bot-link text-indigo-600 hover:underline">@ExamPassBot</a>
         </div>
     </footer>
 
-    <!-- ================= STICKY BOTTOM BAR (ALWAYS VISIBLE ₹9 PASS) ================= -->
-    <div class="fixed bottom-0 inset-x-0 z-30 bg-slate-900/95 backdrop-blur-md text-white border-t border-slate-700 px-3 py-2.5 shadow-2xl">
-        <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5 min-w-0">
-                <span class="bg-amber-400 text-slate-950 font-extrabold text-xs px-2 py-1 rounded-md shrink-0">₹9 PASS</span>
-                <div class="truncate">
-                    <p class="text-xs sm:text-sm font-extrabold truncate">Unlock All Sem 1–6 PDFs, Audio & Solved PYQs</p>
-                    <p class="text-[10px] text-slate-300 hidden sm:block">1st PDF 100% Free • Instant UPI Activation on Telegram</p>
+    <!-- ================= FULL-SCREEN PROTECTED CLAYMORPHIC READER ================= -->
+    <div id="study-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-md z-50 hidden items-center justify-center p-2 sm:p-5">
+        <div id="study-modal-card" class="bg-[#f8fafc] w-full max-w-4xl rounded-[28px] border-2 border-white border-b-8 border-b-slate-300 shadow-2xl max-h-[94vh] flex flex-col overflow-hidden">
+
+            <div class="bg-white px-5 py-4 border-b-2 border-slate-200 flex items-center justify-between gap-3 shrink-0">
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span id="modal-badge" class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">B.COM • SEM 1</span>
+                        <span class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200">
+                            <i class="fa-solid fa-shield-halved mr-1"></i> Read-Only • No Download
+                        </span>
+                    </div>
+                    <h2 id="modal-title" class="text-lg sm:text-xl font-extrabold text-slate-900 truncate mt-1">Subject Title</h2>
+                </div>
+                <button onclick="closeStudyModal()" aria-label="Close reader"
+                        class="w-10 h-10 rounded-2xl bg-slate-100 hover:bg-rose-100 hover:text-rose-600 text-slate-600 flex items-center justify-center border-2 border-slate-200 transition shrink-0">
+                    <i class="fa-solid fa-xmark text-base"></i>
+                </button>
+            </div>
+
+            <div class="bg-white/90 px-4 sm:px-6 py-2.5 border-b border-slate-200 flex items-center gap-2 overflow-x-auto no-scrollbar shrink-0">
+                <button onclick="switchReaderTab('notes')" id="tab-notes" class="clay-pill clay-pill-active px-4 py-1.5 text-xs font-extrabold shrink-0">
+                    <i class="fa-solid fa-book-open mr-1"></i> Complete Notes
+                </button>
+                <button onclick="switchReaderTab('pyq')" id="tab-pyq" class="clay-pill bg-slate-50 text-slate-700 px-4 py-1.5 text-xs font-bold shrink-0">
+                    <i class="fa-solid fa-circle-question mr-1"></i> Solved PYQs &amp; Blueprint
+                </button>
+                <button onclick="switchReaderTab('tricks')" id="tab-tricks" class="clay-pill bg-slate-50 text-slate-700 px-4 py-1.5 text-xs font-bold shrink-0">
+                    <i class="fa-solid fa-bolt mr-1"></i> Memory Tricks &amp; Recall
+                </button>
+            </div>
+
+            <div id="protected-scroll" class="protected-area flex-1 overflow-y-auto p-4 sm:p-6 relative">
+                <div id="watermark-layer" class="watermark-layer"></div>
+
+                <div id="panel-notes" class="relative z-10 space-y-4">
+                    <div id="modal-notes-content" class="space-y-4"></div>
+                </div>
+
+                <div id="panel-pyq" class="hidden relative z-10 space-y-4">
+                    <div id="modal-pyq-content" class="space-y-4"></div>
+                </div>
+
+                <div id="panel-tricks" class="hidden relative z-10 space-y-4">
+                    <div id="modal-tricks-content" class="space-y-4"></div>
                 </div>
             </div>
-            <div class="flex items-center gap-2 shrink-0">
-                <button onclick="openPassModal()" class="bg-white/10 hover:bg-white/20 text-white font-bold text-xs px-3 py-2 rounded-lg border border-white/15">
-                    Details
-                </button>
-                <a href="https://t.me/ExamPassStudyTestBot?start=claim_9_pass" target="_blank" rel="noopener"
-                   class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs px-3.5 py-2 rounded-lg shadow">
-                    Claim @ ₹9 &rarr;
+
+            <div class="bg-white px-5 py-3 border-t-2 border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] font-semibold text-slate-500 shrink-0">
+                <span><i class="fa-solid fa-eye text-indigo-500 mr-1"></i> Unlimited free online reading. Copying, printing &amp; screenshots are restricted.</span>
+                <a id="modal-bot-link" href="https://t.me/ExamPassBot" target="_blank" rel="noopener" class="text-indigo-600 font-extrabold hover:underline">
+                    View updates on @ExamPassBot &rarr;
                 </a>
             </div>
         </div>
     </div>
 
-    <!-- ================= INSTANT STUDY READER + BOT LOOP MODAL ================= -->
-    <div id="study-modal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-4">
-        <div class="bg-white max-w-2xl w-full rounded-2xl p-4 sm:p-6 shadow-2xl border border-slate-200 max-h-[92vh] overflow-y-auto">
-            
-            <!-- Modal Header -->
-            <div class="flex justify-between items-start gap-3 pb-3 border-b border-slate-200">
-                <div>
-                    <span id="modal-badge" class="text-[10px] font-extrabold uppercase bg-brand-50 text-brand-700 px-2 py-0.5 rounded border border-brand-200">DU SOL</span>
-                    <h3 id="modal-title" class="text-base sm:text-xl font-extrabold text-slate-900 mt-1">Subject Title</h3>
-                </div>
-                <button onclick="closeStudyModal()" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-rose-100 hover:text-rose-600 flex items-center justify-center text-slate-500 shrink-0">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-
-            <!-- Tabs Inside Reader: 1. Cheat Sheet (Instant) | 2. Solved Q&A (Instant) | 3. Full PDF Download -->
-            <div class="flex gap-1.5 my-3 bg-slate-100 p-1 rounded-xl text-xs font-extrabold">
-                <button onclick="switchReaderTab('cheat')" id="tab-cheat" class="flex-1 py-2 rounded-lg bg-white text-slate-900 shadow-sm">⚡ 1-Page Cheat Sheet</button>
-                <button onclick="switchReaderTab('pyq')" id="tab-pyq" class="flex-1 py-2 rounded-lg text-slate-600 hover:text-slate-900">🎯 Repeated PYQ</button>
-                <button onclick="switchReaderTab('download')" id="tab-download" class="flex-1 py-2 rounded-lg text-brand-600 hover:text-brand-700">📥 Full PDF & Audio</button>
-            </div>
-
-            <!-- TAB 1: Instant Cheat Sheet (Zero Wait = High Retention) -->
-            <div id="panel-cheat" class="space-y-3">
-                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line font-medium" id="modal-cheat-content"></div>
-                <div class="flex items-center justify-between bg-indigo-50 border border-indigo-200 rounded-xl p-3">
-                    <span class="text-xs font-bold text-indigo-950">Want all 5 Units + 5-Min Hinglish Audio on your phone?</span>
-                    <button onclick="switchReaderTab('download')" class="bg-brand-600 text-white font-extrabold text-xs px-3 py-1.5 rounded-lg shrink-0">Get Full PDF &rarr;</button>
-                </div>
-            </div>
-
-            <!-- TAB 2: Instant Solved PYQ + Interactive Self-Check -->
-            <div id="panel-pyq" class="hidden space-y-3">
-                <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-3.5">
-                    <span class="text-[10px] font-extrabold uppercase bg-amber-200 text-amber-950 px-2 py-0.5 rounded">15-Mark Repeated Exam Question</span>
-                    <p id="modal-pyq-q" class="text-xs sm:text-sm font-extrabold text-slate-900 mt-2"></p>
-                    <div id="modal-pyq-a" class="text-xs sm:text-sm text-slate-700 mt-2 pt-2 border-t border-amber-200/80 whitespace-pre-line leading-relaxed"></div>
-                </div>
-            </div>
-
-            <!-- TAB 3: Ad-Supported Download + Deep Link to Bot -->
-            <div id="panel-download" class="hidden space-y-3">
-                <!-- AdSense Slot Inside Download Tab (Policy Safe) -->
-                <div class="w-full min-h-[120px] bg-slate-100 border border-dashed border-slate-300 rounded-xl flex flex-col items-center justify-center p-3 text-center">
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Sponsored Advertisement</span>
-                    <p class="text-xs text-slate-500 mt-0.5">Google AdSense In-Article Display Slot (300x250)</p>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-                    <a id="modal-bot-deeplink" href="https://t.me/ExamPassStudyTestBot" target="_blank" rel="noopener"
-                       class="w-full inline-flex items-center justify-center gap-2 bg-telegram hover:bg-[#1d8abf] text-white font-extrabold text-xs sm:text-sm py-3 px-4 rounded-xl shadow transition">
-                        <i class="fa-brands fa-telegram text-base"></i>
-                        <span>Send Full PDF & Audio on Bot</span>
-                    </a>
-                    <button onclick="downloadSummaryTxt()"
-                            class="w-full inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm py-3 px-4 rounded-xl transition">
-                        <i class="fa-solid fa-file-arrow-down"></i>
-                        <span>Download Web Cheat-Sheet (.txt)</span>
-                    </button>
-                </div>
-                <p class="text-[11px] text-center text-slate-500">
-                    💡 <strong>Tip:</strong> First unit PDF on Telegram is ₹0. Unlock all subjects for 30 days at just <strong>₹9</strong>!
-                </p>
-            </div>
-        </div>
-    </div>
-
-    <!-- ================= ₹9 PASS DETAILS MODAL (NO SCROLLING NEEDED) ================= -->
-    <div id="pass-modal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-        <div class="bg-slate-900 text-white max-w-md w-full rounded-3xl p-6 shadow-2xl border-2 border-amber-400 relative">
-            <button onclick="closePassModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-300">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            <span class="bg-amber-400 text-slate-950 font-extrabold text-[10px] uppercase px-2.5 py-1 rounded-full">Limited Student Launch Offer</span>
-            <div class="flex items-baseline gap-2 mt-3 mb-1">
-                <span class="text-4xl font-extrabold text-white">₹9</span>
-                <span class="text-sm text-slate-400 line-through">₹49</span>
-                <span class="text-xs text-amber-300 font-bold">/ 30 Days Full Access</span>
-            </div>
-            <p class="text-xs text-slate-300 mb-4">Cheaper than a single samosa or photocopy. Works across DU SOL & IGNOU.</p>
-
-            <ul class="space-y-2 text-xs text-slate-200 mb-6 border-t border-slate-800 pt-4">
-                <li><i class="fa-solid fa-circle-check text-emerald-400 mr-2"></i><strong>1st PDF is 100% Free</strong> to test quality first</li>
-                <li><i class="fa-solid fa-circle-check text-emerald-400 mr-2"></i>All Unit 1–5 Crisp Revision PDFs (Sem 1 to 6)</li>
-                <li><i class="fa-solid fa-circle-check text-emerald-400 mr-2"></i>5-Minute Hinglish Audio Summaries for every subject</li>
-                <li><i class="fa-solid fa-circle-check text-emerald-400 mr-2"></i>Top 15 Repeated Exam PYQs with Answer Structure</li>
-                <li><i class="fa-solid fa-circle-check text-emerald-400 mr-2"></i>Instant activation via UPI (GPay/PhonePe/Paytm)</li>
-            </ul>
-
-            <a href="https://t.me/ExamPassStudyTestBot?start=buy_9_pass" target="_blank" rel="noopener"
-               class="block w-full text-center bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm py-3.5 rounded-xl shadow-lg transition">
-                <i class="fa-brands fa-telegram mr-1"></i> Open Bot & Claim ₹9 Pass &rarr;
-            </a>
-        </div>
-    </div>
-
-    <!-- ================= POLICY MODAL ================= -->
-    <div id="policy-modal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-        <div class="bg-white max-w-lg w-full rounded-2xl p-5 shadow-2xl border border-slate-200">
-            <div class="flex justify-between items-center pb-3 border-b border-slate-100">
-                <h3 id="policy-title" class="text-base font-extrabold text-slate-900">Policy</h3>
-                <button onclick="closePolicyModal()" class="text-slate-400 hover:text-rose-500"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-            <div id="policy-body" class="py-3 text-xs text-slate-600 space-y-2 leading-relaxed"></div>
-        </div>
+    <!-- ================= PROTECTION TOAST ================= -->
+    <div id="protect-toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[60] hidden bg-slate-900 text-white text-xs font-bold px-4 py-2.5 rounded-2xl shadow-xl border border-slate-700 items-center gap-2">
+        <i class="fa-solid fa-shield-halved text-amber-400"></i>
+        <span id="protect-toast-msg">Content is read-only. Screenshots &amp; downloads are disabled.</span>
     </div>
 
     <!-- ================= APPLICATION LOGIC ================= -->
     <script>
         const DEFAULT_LIBRARY = [
             {
-                id: 1,
+                id: "bcom_s1_fa",
                 code: "bcom_sem1_fa",
                 course: "B.Com",
                 sem: "1",
-                badge: "DU SOL • Sem 1",
+                accent: "indigo",
+                badge: "B.Com • Sem 1",
                 title: "Financial Accounting",
-                type: "pdf",
-                desc: "Accounting Concepts, IFRS, Depreciation (SLM/WDV), Inventory Valuation, Final Accounts & Branch Accounting.",
-                cheat: "• Going Concern, Accrual & Prudence (Conservatism) are the 3 most asked theory concepts.\n• SLM charges fixed depreciation on original cost; WDV charges on reducing balance.\n• AS-2 (Inventory): Valued at lower of Cost or Net Realizable Value (NRV); FIFO & Weighted Average methods.\n• Branch Debtors System: Opening Balance + Goods Sent - Cash Remitted - Closing Balance = Branch Profit/Loss.",
-                pyqQ: "Q. Distinguish between Straight Line Method (SLM) and Written Down Value (WDV) method of depreciation. Which is better for heavy machinery?",
-                pyqA: "1. Basis of Calculation: SLM calculates on Original Cost; WDV on Written Down book value.\n2. Annual Charge: Constant in SLM; decreases every year in WDV.\n3. Book Value to Zero: Asset can become zero in SLM; never becomes zero in WDV.\n4. Total Burden (Dep + Repair): Uneven in SLM; balanced in WDV (best for heavy machinery)."
+                desc: "Accounting principles, IFRS, depreciation (SLM/WDV), inventory valuation (AS-2), final accounts & branch accounting.",
+                units: [
+                    { name: "Unit 1: Accounting Principles & Standards", body: "Covers Going Concern, Accrual, Consistency, and Prudence (Conservatism). Prudence ensures anticipated losses are recorded while unrealized gains are ignored. Ind AS aligns Indian accounting with IFRS." },
+                    { name: "Unit 2: Depreciation (SLM vs WDV)", body: "Straight Line Method (SLM) charges a fixed amount on original cost every year and can reduce book value to zero. Written Down Value (WDV) charges depreciation on the reducing balance and gives an even combined charge (depreciation + repairs)." },
+                    { name: "Unit 3: Inventory Valuation (AS-2)", body: "Inventories are valued at lower of Cost or Net Realizable Value (NRV). Primary methods: FIFO (First-In First-Out) and Weighted Average Cost." },
+                    { name: "Unit 4: Branch & Departmental Accounts", body: "Debtors System for dependent branches: Opening Balance + Goods Sent - Cash Remitted - Closing Balance = Branch Profit/Loss." }
+                ],
+                pyqs: [
+                    { q: "Distinguish between SLM and WDV methods of depreciation. Which is better for heavy machinery?", a: "1. Base: Original Cost (SLM) vs Book Value (WDV).\n2. Annual Charge: Constant (SLM) vs Decreasing (WDV).\n3. Zero Value: Possible (SLM) vs Never zero (WDV).\n4. Conclusion: WDV is better for heavy machinery because repairs rise as depreciation falls, keeping total yearly cost balanced." }
+                ],
+                tricks: [
+                    "G-A-P Core Concepts: Going Concern, Accrual, Prudence.",
+                    "AS-2 Rule: Always pick the LOWER of Cost or NRV (think: Be safe, never overstate stock)."
+                ]
             },
             {
-                id: 2,
+                id: "bcom_s1_bl",
                 code: "bcom_sem1_bl",
                 course: "B.Com",
                 sem: "1",
-                badge: "DU SOL • Sem 1",
+                accent: "peach",
+                badge: "B.Com • Sem 1",
                 title: "Business Laws",
-                type: "pdf",
                 desc: "Indian Contract Act 1872, Sale of Goods Act 1930, and Limited Liability Partnership (LLP) Act 2008.",
-                cheat: "• Sec 10 Valid Contract: Offer + Acceptance + Lawful Consideration + Capacity + Free Consent.\n• 'All contracts are agreements, but all agreements are not contracts' (Balfour v. Balfour).\n• Caveat Emptor (Let the buyer beware) under Sale of Goods Act & its 5 statutory exceptions.\n• LLP is a separate legal entity with perpetual succession; minimum 2 Designated Partners.",
-                pyqQ: "Q. 'No Consideration, No Contract.' Explain this rule under Section 25 of the Indian Contract Act along with its exceptions.",
-                pyqA: "General Rule: An agreement without consideration is void (ex nudo pacto non oritur actio).\nExceptions under Sec 25:\n1. Natural Love and Affection (written & registered between near relatives).\n2. Compensation for past voluntary services.\n3. Promise to pay a time-barred debt (in writing).\n4. Completed gifts & Creation of Agency."
+                units: [
+                    { name: "Unit 1: Indian Contract Act, 1872", body: "Sec 10 Essentials of a Valid Contract: Offer + Acceptance + Lawful Consideration + Capacity + Free Consent + Lawful Object. Key Case: Balfour v. Balfour (domestic agreements are not contracts)." },
+                    { name: "Unit 2: Consideration & Free Consent", body: "Sec 25: No consideration, no contract — exceptions include natural love & affection (written & registered), past voluntary service, and time-barred debt. Consent is not free if caused by coercion, undue influence, fraud, misrepresentation, or mistake." },
+                    { name: "Unit 3: Sale of Goods Act, 1930", body: "Distinction between Sale (ownership transfers now) and Agreement to Sell (future transfer). Doctrine of Caveat Emptor ('Let the buyer beware') and its 5 statutory exceptions." },
+                    { name: "Unit 4: LLP Act, 2008", body: "Hybrid structure combining limited liability of a company with flexibility of a partnership. Separate legal entity, perpetual succession, minimum 2 Designated Partners." }
+                ],
+                pyqs: [
+                    { q: "'No Consideration, No Contract.' Explain Section 25 and its exceptions.", a: "General rule: Agreements without consideration are void.\nExceptions:\n1. Natural love & affection between near relatives (written & registered).\n2. Past voluntary service.\n3. Written promise to pay a time-barred debt.\n4. Completed gifts & Creation of Agency." }
+                ],
+                tricks: [
+                    "C-U-F-M-M destroys Free Consent: Coercion, Undue Influence, Fraud, Misrepresentation, Mistake.",
+                    "Caveat Emptor = Buyer Beware."
+                ]
             },
             {
-                id: 3,
+                id: "bcom_s1_bom",
                 code: "bcom_sem1_bom",
                 course: "B.Com",
                 sem: "1",
-                badge: "DU SOL • Sem 1",
-                title: "Business Organization & Management",
-                type: "audio",
-                desc: "5-Min Hinglish Audio + Notes: Forms of Business, POSDCORB, Maslow & Herzberg Motivation, Leadership.",
-                cheat: "• Sole Proprietorship (unlimited liability) vs LLP/Company (limited liability).\n• Planning bridges the gap between where we are and where we want to go.\n• Maslow's 5 Needs: Physiological ➔ Safety ➔ Social ➔ Esteem ➔ Self-Actualization.\n• Herzberg: Hygiene factors prevent dissatisfaction; Motivators create true satisfaction.",
-                pyqQ: "Q. Compare Maslow's Hierarchy of Needs with Herzberg's Two-Factor Theory of Motivation.",
-                pyqA: "1. Structure: Maslow gives 5 sequential steps; Herzberg divides into 2 buckets (Hygiene & Motivators).\n2. Lower Needs: Maslow's first 3 needs correspond to Herzberg's Hygiene factors (Salary, Security).\n3. Higher Needs: Esteem & Self-Actualization match Herzberg's Motivators (Recognition, Growth)."
+                accent: "mint",
+                badge: "B.Com • Sem 1",
+                title: "Business Organisation & Management",
+                desc: "Forms of business organisation, planning, organising, delegation, Maslow & Herzberg motivation, leadership & controlling.",
+                units: [
+                    { name: "Unit 1: Forms of Business Organisation", body: "Sole Proprietorship (unlimited liability), Partnership (Act 1932), LLP (Act 2008), Joint Stock Company (separate legal entity, limited liability), One Person Company (OPC), and Cooperatives." },
+                    { name: "Unit 2: Management Functions (POSDC)", body: "Planning (looking ahead), Organising (structure & roles), Staffing (hiring & training), Directing (leading & motivating), and Controlling (comparing actual vs planned performance)." },
+                    { name: "Unit 3: Motivation & Leadership", body: "Maslow's 5-step Hierarchy: Physiological → Safety → Social → Esteem → Self-Actualization. Herzberg's Two-Factor Theory: Hygiene factors prevent dissatisfaction; Motivators create true satisfaction." },
+                    { name: "Unit 4: Contemporary Trends", body: "Brick & Mortar vs Click vs Brick & Click models, E-Commerce, Franchising, and Outsourcing non-core activities." }
+                ],
+                pyqs: [
+                    { q: "Compare Maslow's Hierarchy of Needs with Herzberg's Two-Factor Theory.", a: "Maslow gives 5 sequential need levels; Herzberg splits factors into Hygiene (prevent dissatisfaction: salary, security) and Motivators (drive satisfaction: recognition, growth)." }
+                ],
+                tricks: [
+                    "POSDC: Planning, Organising, Staffing, Directing, Controlling.",
+                    "Hygiene = Zero dissatisfaction (not extra motivation)."
+                ]
             },
             {
-                id: 4,
+                id: "bcom_s1_eng",
+                code: "bcom_sem1_ef1",
+                course: "B.Com",
+                sem: "1",
+                accent: "sky",
+                badge: "B.Com • Sem 1",
+                title: "English Fluency 1",
+                desc: "Diary entry, blog writing, 10-exchange dialogue, notice writing, formal letters, CV/resume, RC & note-making.",
+                units: [
+                    { name: "Unit 1: Writing Formats (Fixed Structures)", body: "Diary Entry: Date, Day, Time, 'Dear Diary', body, sign-off. Notice: Box format, Institution Name, 'NOTICE', Date, Subject, body, Name/Designation." },
+                    { name: "Unit 2: Formal Letters & Job Applications", body: "Sender Address → Date → Receiver Address → Subject → Salutation → Body → Sign-off. Attach a clean reverse-chronological CV." },
+                    { name: "Unit 3: Note-Making & Comprehension", body: "Use Title + numbered headings (1, 1.1, 1.2) + abbreviations key inside a box at the bottom. Never copy full sentences in note-making." },
+                    { name: "Unit 4: Grammar Essentials", body: "Articles (a/an by sound, 'the' for specific nouns), Prepositions (in/on/at), and Subject-Verb Agreement." }
+                ],
+                pyqs: [
+                    { q: "Write the standard format for a Formal Letter / Job Application with CV.", a: "1. Sender Address (3 lines max)\n2. Date (15 August 2026)\n3. Receiver Address\n4. Subject Line\n5. Salutation + 3 short paragraphs (Reference, Qualification/Skills, Closing) + Enclosure (CV)." }
+                ],
+                tricks: [
+                    "Always draw a box around Notice & Advertisement.",
+                    "Articles check SOUND, not just the first letter (an hour, a university)."
+                ]
+            },
+            {
+                id: "bcom_s2_ca",
                 code: "bcom_sem2_ca",
                 course: "B.Com",
                 sem: "2",
-                badge: "DU SOL • Sem 2",
+                accent: "lavender",
+                badge: "B.Com • Sem 2",
                 title: "Corporate Accounting",
-                type: "pdf",
-                desc: "Issue & Forfeiture of Shares, Redemption of Preference Shares, Amalgamation (AS-14) & Cash Flow (AS-3).",
-                cheat: "• Forfeited shares can be re-issued at a discount not exceeding the amount forfeited.\n• Capital Reserve = Profit on Forfeiture proportionate to re-issued shares minus Re-issue Discount.\n• Sec 55 Preference Redemption: Only fully paid shares can be redeemed out of Profits (CRR) or Fresh Issue.\n• Cash Flow (AS-3): Divided into Operating, Investing, and Financing activities.",
-                pyqQ: "Q. Explain the legal provisions of Section 55 of the Companies Act 2013 regarding Redemption of Preference Shares.",
-                pyqA: "1. Must be authorized by Articles of Association.\n2. Shares must be fully paid-up before redemption.\n3. Funded either out of divisible profits (transferring nominal value to Capital Redemption Reserve - CRR) or proceeds of a fresh issue of shares.\n4. CRR can only be used for issuing fully paid bonus shares."
+                desc: "Share capital & forfeiture, redemption of preference shares (Sec 55), debentures, goodwill/share valuation, AS-14 & AS-3.",
+                units: [
+                    { name: "Unit 1: Shares, Forfeiture & Buy-back", body: "Minimum subscription = 90% (SEBI). Sec 52 limits Securities Premium use. Forfeited shares can be re-issued at a discount up to the amount forfeited; balance goes to Capital Reserve." },
+                    { name: "Unit 2: Redemption & Debentures", body: "Sec 55: Only fully paid preference shares can be redeemed out of divisible profits (creating CRR) or fresh issue proceeds. Debentures carry fixed interest regardless of profit." },
+                    { name: "Unit 3: Valuation of Goodwill & Shares", body: "Goodwill methods: Average Profit, Super Profit, and Capitalization. Share valuation: Net Assets (NAV), Yield/Income, and Fair Value." },
+                    { name: "Unit 4: AS-14 Amalgamation & AS-3 Cash Flow", body: "Amalgamation in nature of Merger (Pooling of Interests) vs Purchase (Purchase Method). AS-3 divides cash flows into Operating, Investing, and Financing." }
+                ],
+                pyqs: [
+                    { q: "Explain Section 55 provisions for Redemption of Preference Shares.", a: "1. Authorized by AOA.\n2. Fully paid-up before redemption.\n3. Out of divisible profits (transfer nominal value to CRR) or proceeds of fresh issue.\n4. CRR can only issue fully paid bonus shares." }
+                ],
+                tricks: [
+                    "AS-3 = O-I-F (Operating, Investing, Financing).",
+                    "Capital Reserve = Profit forfeited - Discount on reissue."
+                ]
             },
             {
-                id: 5,
+                id: "bcom_s2_cl",
                 code: "bcom_sem2_cl",
                 course: "B.Com",
                 sem: "2",
-                badge: "DU SOL • Sem 2",
+                accent: "indigo",
+                badge: "B.Com • Sem 2",
                 title: "Company Law",
-                type: "pdf",
-                desc: "Companies Act 2013: Corporate Veil, MOA & AOA, Doctrine of Ultra Vires, Indoor Management & Meetings.",
-                cheat: "• Salomon v. Salomon established Separate Legal Entity.\n• Lifting of Corporate Veil: Fraud, Enemy Character, Tax Evasion, Ultra Vires acts.\n• Doctrine of Ultra Vires (Ashbury Railway case): Acts beyond MOA are wholly void.\n• Doctrine of Indoor Management (Royal British Bank v. Turquand): Outsiders are protected from internal irregularities.",
-                pyqQ: "Q. What is the Doctrine of Indoor Management (Turquand's Rule)? State its exceptions.",
-                pyqA: "Meaning: While Doctrine of Constructive Notice protects the company from outsiders, Indoor Management protects innocent outsiders dealing with the company, assuming internal proceedings were regular.\nExceptions:\n1. Knowledge of irregularity.\n2. Suspicion of irregularity (negligence).\n3. Forgery (Ruben v. Great Fingall Consolidated)."
+                desc: "Companies Act 2013, Corporate Veil, MOA & AOA, Ultra Vires, Indoor Management, Directors & Meetings.",
+                units: [
+                    { name: "Unit 1: Corporate Personality & Veil", body: "Salomon v. Salomon established Separate Legal Entity. Corporate veil is lifted for fraud, tax evasion, enemy character, or improper conduct." },
+                    { name: "Unit 2: MOA, AOA & Doctrines", body: "MOA is the charter (Ultra Vires acts beyond MOA are void — Ashbury Railway case). Indoor Management (Turquand's Rule) protects innocent outsiders from internal irregularities." },
+                    { name: "Unit 3: Directors & Meetings", body: "Minimum directors: 1 (OPC), 2 (Private), 3 (Public); max 15 without special resolution. AGM must be held annually with 21 clear days' notice." }
+                ],
+                pyqs: [
+                    { q: "Explain the Doctrine of Indoor Management and its exceptions.", a: "Outsiders can assume internal company procedures are properly followed (Royal British Bank v. Turquand). Exceptions: (1) Knowledge of irregularity, (2) Suspicion/negligence, (3) Forgery." }
+                ],
+                tricks: [
+                    "MOA = External charter (Ultra Vires). AOA = Internal rulebook.",
+                    "Directors: 1-2-3 rule (OPC-Private-Public)."
+                ]
             },
             {
-                id: 6,
+                id: "bcom_s2_hrm",
+                code: "bcom_sem2_hrm",
+                course: "B.Com",
+                sem: "2",
+                accent: "mint",
+                badge: "B.Com • Sem 2",
+                title: "Human Resource Management",
+                desc: "HRP, Recruitment vs Selection, Training & Development, Performance Appraisal (360°), Compensation & Industrial Relations.",
+                units: [
+                    { name: "Unit 1: HRM & HR Planning", body: "Shift from Personnel Management to strategic HRM. HRP forecasts future HR demand and supply to avoid shortages or surpluses." },
+                    { name: "Unit 2: Recruitment & Selection", body: "Recruitment is a POSITIVE process (attracting applicants). Selection is a NEGATIVE process (screening and rejecting unsuitable candidates)." },
+                    { name: "Unit 3: Training & Performance Appraisal", body: "On-the-job (Coaching, Job Rotation) vs Off-the-job (Case Study, Vestibule). Modern appraisal includes 360-Degree Feedback, MBO, and BARS." }
+                ],
+                pyqs: [
+                    { q: "Differentiate between Recruitment and Selection.", a: "Recruitment builds a pool of candidates (positive, no contractual relation). Selection chooses the best fit from that pool (negative, creates employment contract)." }
+                ],
+                tricks: [
+                    "Recruitment = Invite (+). Selection = Reject (-)."
+                ]
+            },
+            {
+                id: "bcom_s2_dm",
+                code: "bcom_sem2_dm",
+                course: "B.Com",
+                sem: "2",
+                accent: "peach",
+                badge: "B.Com • Sem 2",
+                title: "Digital Marketing",
+                desc: "SEO (On-page/Off-page), SEM/PPC, Social Media Marketing, Content Funnel, Email Marketing & Web Analytics.",
+                units: [
+                    { name: "Unit 1: SEO & SEM Basics", body: "SEO drives organic (free) traffic via keywords, meta tags, backlinks, and page speed. SEM/PPC uses paid bidding (Google Ads) based on CPC and Quality Score." },
+                    { name: "Unit 2: Social Media & Content Marketing", body: "AIDA Funnel: Attention → Interest → Desire → Action. Organic reach vs paid targeting across Instagram, YouTube, and LinkedIn." },
+                    { name: "Unit 3: Analytics & Metrics", body: "Key KPIs: CTR (Clicks / Impressions), Conversion Rate, Bounce Rate, and ROAS (Return on Ad Spend)." }
+                ],
+                pyqs: [
+                    { q: "Differentiate between SEO and SEM.", a: "SEO builds free, long-term organic rankings. SEM delivers immediate paid visibility via auction bidding (CPC)." }
+                ],
+                tricks: [
+                    "AIDA: Attention → Interest → Desire → Action.",
+                    "CTR = Clicks ÷ Impressions × 100."
+                ]
+            },
+            {
+                id: "bcom_s3_fm",
                 code: "bcom_sem3_fm",
                 course: "B.Com",
                 sem: "3",
-                badge: "DU SOL • Sem 3",
-                title: "Financial Management & Statistics",
-                type: "pdf",
-                desc: "Time Value of Money, Capital Budgeting (NPV vs IRR), Cost of Capital (WACC), Working Capital & Correlation.",
-                cheat: "• Wealth Maximization (NPV > 0) is superior to Profit Maximization because it considers Time Value & Risk.\n• NPV is better than IRR for mutually exclusive projects due to reinvestment rate assumption.\n• WACC combines after-tax Cost of Debt (Kd), Preference (Kp), and Equity (Ke).",
-                pyqQ: "Q. Why is Wealth Maximization considered a better operational criterion than Profit Maximization?",
-                pyqA: "1. Considers Time Value of Money (discounts future cash flows).\n2. Accounts for Risk and Uncertainty.\n3. Focuses on Cash Flows rather than ambiguous accounting profits.\n4. Protects long-term shareholder value."
+                accent: "sky",
+                badge: "B.Com • Sem 3",
+                title: "Financial Management",
+                desc: "Time Value of Money, Capital Budgeting (NPV vs IRR), Cost of Capital (WACC), Capital Structure & Working Capital.",
+                units: [
+                    { name: "Unit 1: Objectives & TVM", body: "Wealth Maximization (NPV > 0) is superior to Profit Maximization because it accounts for risk and the Time Value of Money." },
+                    { name: "Unit 2: Capital Budgeting", body: "NPV discounts cash flows at cost of capital; IRR is the rate making NPV = 0. NPV is preferred for mutually exclusive projects." },
+                    { name: "Unit 3: Cost of Capital & Leverage", body: "WACC combines after-tax Kd, Kp, Ke, and Kr. Operating Leverage measures fixed operating cost risk; Financial Leverage measures debt risk." }
+                ],
+                pyqs: [
+                    { q: "Why is Wealth Maximization preferred over Profit Maximization?", a: "1. Includes Time Value of Money.\n2. Considers Risk & Uncertainty.\n3. Uses Cash Flows instead of accounting profit.\n4. Focuses on long-term value." }
+                ],
+                tricks: [
+                    "NPV Rule: Accept if NPV > 0."
+                ]
             },
             {
-                id: 7,
+                id: "bcom_s3_bs",
+                code: "bcom_sem3_bs",
+                course: "B.Com",
+                sem: "3",
+                accent: "lavender",
+                badge: "B.Com • Sem 3",
+                title: "Business Statistics",
+                desc: "Central Tendency, Dispersion, Correlation (Karl Pearson & Spearman), Regression & Index Numbers.",
+                units: [
+                    { name: "Unit 1: Central Tendency & Dispersion", body: "Mean, Median, Mode relationships (Mode = 3 Median - 2 Mean). Standard Deviation is the best measure of dispersion." },
+                    { name: "Unit 2: Correlation & Regression", body: "Correlation coefficient r lies between -1 and +1. Regression estimates unknown Y from known X." }
+                ],
+                pyqs: [
+                    { q: "Explain the properties of Karl Pearson's Correlation Coefficient (r).", a: "r always lies between -1 and +1, is independent of change of origin and scale, and measures linear relationship strength." }
+                ],
+                tricks: [
+                    "Empirical Mode Formula: Mode = 3 Median − 2 Mean."
+                ]
+            },
+            {
+                id: "bcom_s3_pm",
+                code: "bcom_sem3_pm",
+                course: "B.Com",
+                sem: "3",
+                accent: "amber",
+                badge: "B.Com • Sem 3",
+                title: "Principles of Marketing",
+                desc: "4Ps / 7Ps Marketing Mix, STP (Segmentation, Targeting, Positioning), Product Life Cycle (PLC) & Pricing Strategies.",
+                units: [
+                    { name: "Unit 1: Marketing Mix & STP", body: "Product, Price, Place, Promotion (+ People, Process, Physical Evidence for services). STP divides markets and positions value." },
+                    { name: "Unit 2: Product Life Cycle & Pricing", body: "4 PLC stages: Introduction, Growth, Maturity, Decline. Pricing: Skimming (high initial) vs Penetration (low initial)." }
+                ],
+                pyqs: [
+                    { q: "Compare Price Skimming and Price Penetration strategies.", a: "Skimming launches high to capture early adopters (ideal for tech). Penetration launches low to gain rapid market share (ideal for FMCG)." }
+                ],
+                tricks: [
+                    "PLC: I-G-M-D (Introduction, Growth, Maturity, Decline)."
+                ]
+            },
+            {
+                id: "bcom_s4_cost",
+                code: "bcom_sem4_cost",
+                course: "B.Com",
+                sem: "4",
+                accent: "indigo",
+                badge: "B.Com • Sem 4",
+                title: "Cost Accounting",
+                desc: "Cost Sheet, Material Control (EOQ, FIFO/LIFO), Labour Costing, Overheads & Process Costing.",
+                units: [
+                    { name: "Unit 1: Cost Sheet & Classification", body: "Prime Cost = Direct Material + Direct Labour + Direct Expenses. Add Factory OH → Works Cost; Admin OH → Cost of Production; Selling OH → Cost of Sales." },
+                    { name: "Unit 2: EOQ & Inventory Levels", body: "EOQ = √(2AO / C). Balances ordering cost and carrying cost." }
+                ],
+                pyqs: [
+                    { q: "What is EOQ? State its assumptions.", a: "Economic Order Quantity minimizes total ordering and carrying costs. Assumes constant demand, fixed ordering cost, and instant replenishment." }
+                ],
+                tricks: [
+                    "EOQ = Square root of (2 × Annual Demand × Ordering Cost ÷ Carrying Cost)."
+                ]
+            },
+            {
+                id: "bcom_s5_itax",
+                code: "bcom_sem5_tax",
+                course: "B.Com",
+                sem: "5",
+                accent: "rose",
+                badge: "B.Com • Sem 5",
+                title: "Income Tax Law & Practice",
+                desc: "Residential Status (Sec 6), 5 Heads of Income, Deductions (80C–80U) & Computation of Total Income.",
+                units: [
+                    { name: "Unit 1: Residential Status (Sec 6)", body: "Basic conditions: 182+ days in PY, OR 60+ days in PY and 365+ days in preceding 4 PYs." },
+                    { name: "Unit 2: Five Heads of Income", body: "Salary, House Property, PGBP, Capital Gains, and Income from Other Sources." }
+                ],
+                pyqs: [
+                    { q: "Explain the Basic and Additional conditions for determining an Individual's Residential Status.", a: "Meet either basic condition to be Resident; meet BOTH additional conditions (Resident in 2/10 PYs AND 730+ days in 7 PYs) to be ROR." }
+                ],
+                tricks: [
+                    "5 Heads: S-H-P-C-O."
+                ]
+            },
+            {
+                id: "bcom_s6_gst",
+                code: "bcom_sem6_gst",
+                course: "B.Com",
+                sem: "6",
+                accent: "mint",
+                badge: "B.Com • Sem 6",
+                title: "GST & Customs Law",
+                desc: "CGST/SGST/IGST structure, Supply under GST, Input Tax Credit (ITC), Registration & Customs Valuation.",
+                units: [
+                    { name: "Unit 1: Dual GST Structure", body: "Intra-state supply attracts CGST + SGST. Inter-state supply attracts IGST. Destination-based indirect tax." },
+                    { name: "Unit 2: Input Tax Credit (ITC)", body: "Prevents cascading effect by allowing tax paid on inputs to be offset against output tax liability (subject to Sec 16 & Sec 17(5) blocked credits)." }
+                ],
+                pyqs: [
+                    { q: "How does GST remove the cascading effect of taxes?", a: "Through seamless Input Tax Credit (ITC) across the supply chain from manufacturer to retailer." }
+                ],
+                tricks: [
+                    "Same State = CGST + SGST. Cross State = IGST."
+                ]
+            },
+            {
+                id: "bcomh_mpa",
                 code: "bcomh_mpa",
                 course: "B.Com_Hons",
                 sem: "1",
+                accent: "sky",
                 badge: "B.Com (Hons) • Sem 1",
                 title: "Management Principles & Applications",
-                type: "pdf",
-                desc: "Taylor's Scientific Management, Fayol's 14 Principles, SWOT, Porter's 5 Forces, Span of Control.",
-                cheat: "• Taylor focused on shop-floor efficiency (Time & Motion study); Fayol focused on top-level administration.\n• Porter's 5 Forces: Supplier Power, Buyer Power, Threat of Substitutes, New Entrants, Competitive Rivalry.\n• Delegation is 1-to-1 authority transfer; Decentralization is organization-wide.",
-                pyqQ: "Q. Discuss Henry Fayol's 14 Principles of Management with special emphasis on Unity of Command vs Unity of Direction.",
-                pyqA: "• Unity of Command: One subordinate receives orders from only ONE superior (prevents dual subordination).\n• Unity of Direction: One head and one plan for a group of activities having the same objective (prevents departmental overlap)."
+                desc: "Taylor's Scientific Management, Fayol's 14 Principles, SWOT, Porter's 5 Forces & Span of Control.",
+                units: [
+                    { name: "Unit 1: Classical Thinkers", body: "Taylor focused on shop-floor efficiency (Time & Motion study). Fayol focused on administration (14 Principles)." },
+                    { name: "Unit 2: Strategic Tools", body: "SWOT analysis (internal S/W, external O/T) and Porter's 5 Forces for industry attractiveness." }
+                ],
+                pyqs: [
+                    { q: "Differentiate between Unity of Command and Unity of Direction.", a: "Unity of Command = 1 employee, 1 boss. Unity of Direction = 1 plan, 1 head per objective." }
+                ],
+                tricks: [
+                    "Taylor = Shop floor. Fayol = Top floor."
+                ]
             },
             {
-                id: 8,
+                id: "bba_micro",
                 code: "bba_micro",
                 course: "BBA",
                 sem: "1",
-                badge: "BBA / BMS • Sem 1",
-                title: "Microeconomics & Business Decisions",
-                type: "pdf",
-                desc: "Price Elasticity, Indifference Curve Analysis, Law of Variable Proportions, Monopoly & Oligopoly.",
-                cheat: "• Indifference Curves (IC) slope downward, are convex to the origin, and never intersect.\n• Consumer Equilibrium: MRSxy = Px / Py.\n• Short-run production: Law of Variable Proportions (3 stages; rational producer operates in Stage II).",
-                pyqQ: "Q. Explain the properties of Indifference Curves and show how a consumer reaches equilibrium.",
-                pyqA: "1. Downward sloping (more of X requires less of Y).\n2. Convex to origin due to Diminishing Marginal Rate of Substitution (MRS).\n3. Higher IC represents higher satisfaction.\nEquilibrium occurs where the Budget Line is tangent to the highest possible Indifference Curve."
+                accent: "peach",
+                badge: "BBA • Sem 1",
+                title: "Microeconomics",
+                desc: "Elasticity of demand, Indifference Curves, Law of Variable Proportions & Market Structures.",
+                units: [
+                    { name: "Unit 1: Demand & Consumer Behaviour", body: "Indifference Curves slope downward, are convex to the origin, and never intersect. Equilibrium occurs where MRSxy = Px/Py." },
+                    { name: "Unit 2: Production & Markets", body: "Law of Variable Proportions has 3 stages; rational firms operate in Stage II." }
+                ],
+                pyqs: [
+                    { q: "State the properties of Indifference Curves.", a: "Downward sloping, convex to origin, higher IC = higher utility, and never intersect each other." }
+                ],
+                tricks: [
+                    "Equilibrium = Budget Line tangent to highest IC."
+                ]
             },
             {
-                id: 9,
+                id: "ba_pol_hist",
                 code: "ba_pol_hist",
                 course: "B.A_Prog",
                 sem: "1",
+                accent: "lavender",
                 badge: "B.A. Prog • Sem 1",
-                title: "Political Theory & Ancient Indian History",
-                type: "pdf",
-                desc: "Negative vs Positive Liberty, Rawls' Justice, Harappan Town Planning, Ashoka's Dhamma (Hindi & Eng).",
-                cheat: "• Isaiah Berlin: Negative Liberty = absence of external interference; Positive Liberty = self-mastery.\n• John Rawls' Justice: 'Veil of Ignorance' + Difference Principle (benefit the least advantaged).\n• Harappan Civilization: Grid-pattern streets, covered drainage system, Great Bath at Mohenjo-daro.",
-                pyqQ: "Q. Critically examine John Rawls' Theory of Justice with reference to the 'Veil of Ignorance'.",
-                pyqA: "Rawls proposes a hypothetical 'Original Position' behind a Veil of Ignorance where individuals do not know their class, caste, or wealth. Rational people choose two principles:\n1. Equal Basic Liberties for all.\n2. Social & economic inequalities arranged to benefit the least advantaged (Difference Principle) with fair equality of opportunity."
+                title: "Political Theory & Ancient History",
+                desc: "Negative vs Positive Liberty, Rawls' Justice, Harappan Town Planning & Ashoka's Dhamma.",
+                units: [
+                    { name: "Unit 1: Political Theory", body: "Isaiah Berlin: Negative Liberty = absence of external restraint; Positive Liberty = self-mastery. John Rawls: Veil of Ignorance + Difference Principle." },
+                    { name: "Unit 2: Ancient Indian History", body: "Harappan Civilization: grid streets, covered drains, Great Bath. Ashoka's Dhamma promoted non-violence and tolerance." }
+                ],
+                pyqs: [
+                    { q: "Explain John Rawls' Theory of Justice.", a: "Behind the Veil of Ignorance, rational people choose equal basic liberties and allow inequalities only if they benefit the least advantaged." }
+                ],
+                tricks: [
+                    "Rawls = Veil of Ignorance."
+                ]
             },
             {
-                id: 10,
+                id: "ignou_bcoc131",
                 code: "ignou_bcoc131",
                 course: "IGNOU",
                 sem: "1",
-                badge: "IGNOU • BCOMG / BAG",
-                title: "BCOC-131 & BEVAE-181 Block Summaries",
-                type: "pdf",
-                desc: "Simplified Block 1–5 Summaries, Consignment & Joint Venture Accounts, plus Solved Assignment Formats.",
-                cheat: "• Consignment: Goods sent by Principal (Consignor) to Agent (Consignee) on commission basis.\n• Del Credere Commission: Extra commission given to consignee to bear bad debt losses.\n• BEVAE-181: 50 Marks MCQ format — focus on Forest Ecosystems, Biodiversity Hotspots & Montreal/Kyoto Protocols.",
-                pyqQ: "Q. Differentiate between Consignment and Sale. What is Del Credere Commission?",
-                pyqA: "1. Ownership: Remains with consignor in Consignment; transfers immediately in Sale.\n2. Risk: Born by consignor; born by buyer in Sale.\n3. Return of Goods: Unsold stock can be returned in Consignment.\nDel Credere Commission protects the consignor against bad debts on credit sales made by the consignee."
+                accent: "amber",
+                badge: "IGNOU • BCOMG",
+                title: "BCOC-131 Financial Accounting",
+                desc: "Block 1–5 summaries: Consignment Accounts, Joint Venture, Hire Purchase & Branch Accounting.",
+                units: [
+                    { name: "Block 1–3: Consignment & Joint Venture", body: "In Consignment, ownership stays with the Consignor. Del Credere commission compensates the Consignee for bearing bad debts." },
+                    { name: "Block 4–5: Hire Purchase & Branch", body: "Hire Purchase transfers ownership only after the last installment is paid." }
+                ],
+                pyqs: [
+                    { q: "Differentiate between Consignment and Sale.", a: "Ownership stays with consignor in Consignment and transfers immediately in Sale; unsold stock can be returned in Consignment." }
+                ],
+                tricks: [
+                    "Del Credere = Bad-debt protection commission."
+                ]
             }
         ];
 
-        let activeFilter = "ALL";
-        let currentItem = null;
-        let libraryData = [...DEFAULT_LIBRARY];
+        const ACCENT_MAP = {
+            indigo:   { bg: "bg-indigo-50",  text: "text-indigo-700",  border: "border-indigo-200",  dot: "bg-indigo-500" },
+            peach:    { bg: "bg-orange-50",  text: "text-orange-700",  border: "border-orange-200",  dot: "bg-orange-400" },
+            mint:     { bg: "bg-emerald-50", text: "text-emerald-700", border: "border-emerald-200", dot: "bg-emerald-500" },
+            sky:      { bg: "bg-sky-50",     text: "text-sky-700",     border: "border-sky-200",     dot: "bg-sky-500" },
+            lavender: { bg: "bg-violet-50",  text: "text-violet-700",  border: "border-violet-200",  dot: "bg-violet-500" },
+            amber:    { bg: "bg-amber-50",   text: "text-amber-800",   border: "border-amber-200",   dot: "bg-amber-500" },
+            rose:     { bg: "bg-rose-50",    text: "text-rose-700",    border: "border-rose-200",    dot: "bg-rose-500" }
+        };
 
+        let activeFilter = "ALL";
+        let libraryData = [...DEFAULT_LIBRARY];
+        let supabaseClient = null;
+
+        // =========================================================
+        // INIT APP & BACKGROUND SUPABASE SYNC
+        // =========================================================
+        function initApp() {
+            document.querySelectorAll(".bot-link").forEach(el => {
+                el.href = BOT_URL;
+            });
+
+            if (APP_CONFIG.SUPABASE_URL && APP_CONFIG.SUPABASE_ANON_KEY && window.supabase) {
+                try {
+                    supabaseClient = window.supabase.createClient(APP_CONFIG.SUPABASE_URL, APP_CONFIG.SUPABASE_ANON_KEY);
+                    syncWithSupabase();
+                    setInterval(syncWithSupabase, APP_CONFIG.AUTO_SYNC_INTERVAL_MS);
+                } catch (e) {
+                    // Fallback silently to local library
+                }
+            }
+
+            bindHeroParallax();
+            buildWatermarks();
+            renderNotes();
+        }
+
+        async function syncWithSupabase() {
+            if (!supabaseClient) return;
+            try {
+                const { data, error } = await supabaseClient
+                    .from("resources")
+                    .select("id,course,semester,subject,chapter,resource_type,title,is_active")
+                    .eq("is_active", true)
+                    .order("id", { ascending: false });
+
+                if (error || !Array.isArray(data) || data.length === 0) return;
+
+                const grouped = {};
+                data.forEach(row => {
+                    const key = `${row.course}__${row.semester}__${row.subject}`;
+                    if (!grouped[key]) grouped[key] = [];
+                    grouped[key].push(row);
+                });
+
+                libraryData = DEFAULT_LIBRARY.map(item => ({ ...item, units: [...item.units] }));
+
+                Object.entries(grouped).forEach(([key, docs]) => {
+                    const [course, sem, subject] = key.split("__");
+                    const existing = libraryData.find(
+                        x => x.course === course && String(x.sem) === String(sem) && x.title.toLowerCase() === subject.toLowerCase()
+                    );
+                    const docUnits = docs.map(d => ({
+                        name: `${d.resource_type === 'audio' ? '🎧' : d.resource_type === 'pyq' ? '📝' : '📄'} ${d.title}`,
+                        body: `Synced directly from @${APP_CONFIG.BOT_USERNAME}. Course: ${course} (Semester ${sem}).`
+                    }));
+                    if (existing) {
+                        existing.units = [...docUnits, ...existing.units];
+                    } else {
+                        libraryData.unshift({
+                            id: `sync_${course}_${sem}_${subject.replace(/\W+/g, "_")}`,
+                            code: `${course.toLowerCase()}_sem${sem}`,
+                            course,
+                            sem: String(sem),
+                            accent: "mint",
+                            badge: `${course.replace("_", " ")} • Sem ${sem}`,
+                            title: subject,
+                            desc: `Auto-synced from @${APP_CONFIG.BOT_USERNAME} (${docs.length} uploaded document${docs.length > 1 ? 's' : ''}).`,
+                            units: docUnits,
+                            pyqs: [{ q: "How do I access newly uploaded documents?", a: "Any document uploaded via @ExamPassBot automatically appears here." }],
+                            tricks: ["Synced automatically from @ExamPassBot."]
+                        });
+                    }
+                });
+
+                renderNotes();
+            } catch (err) {
+                // Silent fallback
+            }
+        }
+
+        // =========================================================
+        // RENDER STUDY CARDS + 3D TILT MOTION
+        // =========================================================
         function renderNotes() {
             const grid = document.getElementById("notes-grid");
             const emptyState = document.getElementById("empty-state");
-            const searchInput = document.getElementById("search-input");
-            const clearBtn = document.getElementById("clear-search");
-            const semValue = document.getElementById("sem-select").value;
-            const query = (searchInput.value || "").toLowerCase().trim();
+            const query = (document.getElementById("search-input").value || "").toLowerCase().trim();
+            const semVal = document.getElementById("sem-select").value;
 
-            clearBtn.classList.toggle("hidden", !query);
+            document.getElementById("clear-search").classList.toggle("hidden", !query);
+            document.getElementById("total-subjects-count").textContent = `${libraryData.length} Subjects`;
 
             const filtered = libraryData.filter(item => {
-                const matchesCourse = activeFilter === "ALL" || item.course === activeFilter;
-                const matchesSem = semValue === "ALL" || item.sem === semValue;
-                const matchesQuery = !query ||
+                const matchCourse = activeFilter === "ALL" || item.course === activeFilter;
+                const matchSem = semVal === "ALL" || String(item.sem) === semVal;
+                const matchQuery = !query ||
                     item.title.toLowerCase().includes(query) ||
                     item.desc.toLowerCase().includes(query) ||
                     item.badge.toLowerCase().includes(query);
-                return matchesCourse && matchesSem && matchesQuery;
+                return matchCourse && matchSem && matchQuery;
             });
 
             if (filtered.length === 0) {
@@ -538,29 +1072,72 @@
             }
 
             emptyState.classList.add("hidden");
-            grid.innerHTML = filtered.map(item => `
-                <div class="bg-white rounded-2xl p-4 border border-slate-200 card-hover flex flex-col justify-between">
+            grid.innerHTML = filtered.map((item, idx) => {
+                const a = ACCENT_MAP[item.accent] || ACCENT_MAP.indigo;
+                return `
+                <article class="clay-card clay-card-animated tilt-card p-5 flex flex-col justify-between" style="--i:${Math.min(idx, 12)}">
                     <div>
-                        <div class="flex items-center justify-between gap-2 mb-2.5">
-                            <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-md bg-brand-50 text-brand-700 border border-brand-100">${item.badge}</span>
-                            <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">⚡ Instant Cheat-Sheet</span>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-[11px] font-extrabold px-3 py-1 rounded-full ${a.bg} ${a.text} border ${a.border} inline-flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full ${a.dot}"></span>
+                                ${item.badge}
+                            </span>
+                            <span class="text-[10px] font-bold text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full">Free Read</span>
                         </div>
-                        <h3 class="text-base font-extrabold text-slate-900 mb-1">${item.title}</h3>
+                        <h3 class="text-lg font-extrabold text-slate-900 leading-snug mb-1.5">${item.title}</h3>
                         <p class="text-xs text-slate-600 leading-relaxed mb-4">${item.desc}</p>
                     </div>
-                    <div class="grid grid-cols-2 gap-2 pt-3 border-t border-slate-100">
-                        <button onclick="openStudyModal(${item.id}, 'cheat')" class="inline-flex items-center justify-center gap-1.5 bg-slate-900 hover:bg-brand-600 text-white font-bold text-xs py-2.5 px-3 rounded-xl transition">
-                            <i class="fa-solid fa-book-open text-amber-400"></i>
-                            <span>Read Notes</span>
+                    <div class="flex items-center gap-2 pt-3 border-t-2 border-slate-100">
+                        <button onclick="openStudyModal('${item.id}')" class="clay-btn-primary flex-1 py-2.5 px-4 text-xs font-extrabold inline-flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-book-open"></i>
+                            <span>Read Complete Notes</span>
                         </button>
-                        <a href="${BOT_URL}?start=${item.code}" target="_blank" rel="noopener"
-                           class="inline-flex items-center justify-center gap-1.5 bg-sky-50 hover:bg-telegram hover:text-white text-telegram border border-sky-200 font-extrabold text-xs py-2.5 px-3 rounded-xl transition">
-                            <i class="fa-brands fa-telegram"></i>
-                            <span>Full PDF Bot</span>
+                        <a href="${BOT_URL}?start=${item.code}" target="_blank" rel="noopener" title="Open on @${APP_CONFIG.BOT_USERNAME}"
+                           class="clay-btn-soft w-11 h-10 inline-flex items-center justify-center text-sky-500">
+                            <i class="fa-brands fa-telegram text-base"></i>
                         </a>
                     </div>
-                </div>
-            `).join("");
+                </article>`;
+            }).join("");
+
+            bindCardTilt();
+        }
+
+        function bindCardTilt() {
+            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+            document.querySelectorAll(".tilt-card").forEach(card => {
+                card.addEventListener("mousemove", (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = (e.clientX - rect.left) / rect.width - 0.5;
+                    const y = (e.clientY - rect.top) / rect.height - 0.5;
+                    card.style.transform = `perspective(700px) rotateX(${(-y * 6).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg) translateY(-5px)`;
+                });
+                card.addEventListener("mouseleave", () => {
+                    card.style.transform = "";
+                });
+            });
+        }
+
+        function bindHeroParallax() {
+            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+            const stage = document.getElementById("hero-stage");
+            if (!stage) return;
+            stage.addEventListener("mousemove", (e) => {
+                const rect = stage.getBoundingClientRect();
+                const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 14;
+                const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 14;
+                stage.querySelectorAll(".float-chip").forEach((chip, i) => {
+                    const factor = (i % 2 === 0 ? 1 : -0.8);
+                    chip.style.marginLeft = `${(dx * factor).toFixed(1)}px`;
+                    chip.style.marginTop = `${(dy * factor).toFixed(1)}px`;
+                });
+            });
+            stage.addEventListener("mouseleave", () => {
+                stage.querySelectorAll(".float-chip").forEach(chip => {
+                    chip.style.marginLeft = "0px";
+                    chip.style.marginTop = "0px";
+                });
+            });
         }
 
         function clearSearch() {
@@ -568,44 +1145,90 @@
             renderNotes();
         }
 
+        function resetAllFilters() {
+            document.getElementById("search-input").value = "";
+            document.getElementById("sem-select").value = "ALL";
+            activeFilter = "ALL";
+            document.querySelectorAll(".filter-btn").forEach((b, i) => {
+                b.className = i === 0
+                    ? "filter-btn clay-pill clay-pill-active shrink-0 px-4 py-2 text-xs font-extrabold"
+                    : "filter-btn clay-pill bg-white text-slate-700 hover:bg-slate-50 shrink-0 px-4 py-2 text-xs font-bold";
+            });
+            renderNotes();
+        }
+
         document.querySelectorAll(".filter-btn").forEach(btn => {
             btn.addEventListener("click", () => {
                 activeFilter = btn.getAttribute("data-filter");
                 document.querySelectorAll(".filter-btn").forEach(b => {
-                    b.className = "filter-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+                    b.className = "filter-btn clay-pill bg-white text-slate-700 hover:bg-slate-50 shrink-0 px-4 py-2 text-xs font-bold";
                 });
-                btn.className = "filter-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-slate-900 text-white transition";
+                btn.className = "filter-btn clay-pill clay-pill-active shrink-0 px-4 py-2 text-xs font-extrabold";
                 renderNotes();
             });
         });
-
         document.getElementById("search-input").addEventListener("input", renderNotes);
 
-        // Study Reader Modal Logic (Instant Value First)
-        function openStudyModal(id, defaultTab = 'cheat') {
-            currentItem = libraryData.find(x => x.id === id) || libraryData[0];
-            document.getElementById("modal-badge").innerText = currentItem.badge;
-            document.getElementById("modal-title").innerText = currentItem.title;
-            document.getElementById("modal-cheat-content").innerText = currentItem.cheat;
-            document.getElementById("modal-pyq-q").innerText = currentItem.pyqQ;
-            document.getElementById("modal-pyq-a").innerText = currentItem.pyqA;
-            document.getElementById("modal-bot-deeplink").href = `${BOT_URL}?start=${currentItem.code}`;
+        // =========================================================
+        // PROTECTED READER MODAL
+        // =========================================================
+        function openStudyModal(id) {
+            const item = libraryData.find(x => x.id === id);
+            if (!item) return;
 
-            switchReaderTab(defaultTab);
+            document.getElementById("modal-badge").textContent = item.badge;
+            document.getElementById("modal-title").textContent = item.title;
+            document.getElementById("modal-bot-link").href = `${BOT_URL}?start=${item.code}`;
+
+            document.getElementById("modal-notes-content").innerHTML = item.units.map(u => `
+                <div class="bg-white rounded-2xl p-4 sm:p-5 border-2 border-slate-200 border-b-4">
+                    <h4 class="text-sm sm:text-base font-extrabold text-indigo-900 mb-1.5">${u.name}</h4>
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line">${u.body}</p>
+                </div>
+            `).join("");
+
+            document.getElementById("modal-pyq-content").innerHTML = item.pyqs.map(p => `
+                <div class="bg-amber-50 rounded-2xl p-4 sm:p-5 border-2 border-amber-200 border-b-4 border-b-amber-300">
+                    <span class="text-[10px] font-extrabold uppercase bg-amber-200 text-amber-950 px-2.5 py-0.5 rounded-full">Repeated Exam Question</span>
+                    <h4 class="text-sm font-extrabold text-slate-900 mt-2">Q. ${p.q}</h4>
+                    <div class="text-xs sm:text-sm text-slate-700 mt-2.5 pt-2.5 border-t border-amber-200 whitespace-pre-line leading-relaxed">${p.a}</div>
+                </div>
+            `).join("");
+
+            document.getElementById("modal-tricks-content").innerHTML = item.tricks.map(t => `
+                <div class="bg-emerald-50 rounded-2xl p-4 border-2 border-emerald-200 border-b-4 border-b-emerald-300 flex items-start gap-3">
+                    <i class="fa-solid fa-bolt text-emerald-600 mt-0.5"></i>
+                    <p class="text-xs sm:text-sm font-semibold text-emerald-950 leading-relaxed">${t}</p>
+                </div>
+            `).join("");
+
+            switchReaderTab("notes");
             const modal = document.getElementById("study-modal");
+            const card = document.getElementById("study-modal-card");
             modal.classList.remove("hidden");
             modal.classList.add("flex");
+            if (card) {
+                card.classList.remove("modal-shell-enter");
+                void card.offsetWidth;
+                card.classList.add("modal-shell-enter");
+            }
+            document.getElementById("protected-scroll").scrollTop = 0;
         }
 
         function switchReaderTab(tab) {
-            ['cheat', 'pyq', 'download'].forEach(t => {
-                document.getElementById(`panel-${t}`).classList.toggle("hidden", t !== tab);
-                const btn = document.getElementById(`tab-${t}`);
-                if (t === tab) {
-                    btn.className = "flex-1 py-2 rounded-lg bg-white text-slate-900 shadow-sm";
-                } else {
-                    btn.className = "flex-1 py-2 rounded-lg text-slate-600 hover:text-slate-900";
+            ["notes", "pyq", "tricks"].forEach(t => {
+                const panel = document.getElementById(`panel-${t}`);
+                const isTarget = t === tab;
+                panel.classList.toggle("hidden", !isTarget);
+                if (isTarget) {
+                    panel.classList.remove("panel-enter");
+                    void panel.offsetWidth;
+                    panel.classList.add("panel-enter");
                 }
+                const btn = document.getElementById(`tab-${t}`);
+                btn.className = isTarget
+                    ? "clay-pill clay-pill-active px-4 py-1.5 text-xs font-extrabold shrink-0"
+                    : "clay-pill bg-slate-50 text-slate-700 px-4 py-1.5 text-xs font-bold shrink-0";
             });
         }
 
@@ -615,62 +1238,91 @@
             modal.classList.remove("flex");
         }
 
-        function openPassModal() {
-            const m = document.getElementById("pass-modal");
-            m.classList.remove("hidden");
-            m.classList.add("flex");
+        function buildWatermarks() {
+            const layer = document.getElementById("watermark-layer");
+            const stamp = `NOTESWALA • @${APP_CONFIG.BOT_USERNAME} • READ ONLY`;
+            layer.innerHTML = Array.from({ length: 18 }).map(() => `<span>${stamp}</span>`).join("");
         }
 
-        function closePassModal() {
-            const m = document.getElementById("pass-modal");
-            m.classList.add("hidden");
-            m.classList.remove("flex");
+        // =========================================================
+        // SCREENSHOT, COPY, PRINT & SAVE RESTRICTION
+        // =========================================================
+        let toastTimer = null;
+        let shieldTimer = null;
+
+        function showToast(msg) {
+            const toast = document.getElementById("protect-toast");
+            document.getElementById("protect-toast-msg").textContent = msg;
+            toast.classList.remove("hidden", "toast-enter");
+            void toast.offsetWidth;
+            toast.classList.add("flex", "toast-enter");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add("hidden");
+                toast.classList.remove("flex", "toast-enter");
+            }, 2600);
         }
 
-        function downloadSummaryTxt() {
-            if (!currentItem) return;
-            const text = `NOTESWALA 1-PAGE EXAM CHEAT SHEET\nSubject: ${currentItem.title} (${currentItem.badge})\n\n--- KEY REVISION POINTS ---\n${currentItem.cheat}\n\n--- REPEATED EXAM QUESTION ---\n${currentItem.pyqQ}\n\nAnswer Structure:\n${currentItem.pyqA}\n\n----------------------------------------\nGet Full Unit 1-5 PDF & 5-Min Audio on Telegram:\n${BOT_URL}?start=${currentItem.code}`;
-            const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement("a");
-            a.href = url;
-            a.download = `${currentItem.title.replace(/\s+/g, "_")}_NotesWala.txt`;
-            a.click();
-            URL.revokeObjectURL(url);
+        function triggerShield() {
+            const scrollEl = document.getElementById("protected-scroll");
+            if (!scrollEl) return;
+            scrollEl.classList.add("privacy-shield");
+            clearTimeout(shieldTimer);
+            shieldTimer = setTimeout(() => scrollEl.classList.remove("privacy-shield"), 1200);
         }
 
-        const POLICIES = {
-            privacy: { title: "Privacy Policy", body: "<p>NotesWala does not collect personal registration data on the web. Telegram User IDs are used strictly inside @ExamPassStudyTestBot to manage the 1-Free PDF quota and ₹9 Pass validity. Third-party ad partners (Google AdSense) may use cookies to serve relevant educational ads.</p>" },
-            terms: { title: "Terms & Disclaimer", body: "<p>NotesWala is an independent exam-prep platform and is not officially affiliated with Delhi University (DU SOL) or IGNOU. All summaries are original revision aids.</p>" },
-            contact: { title: "Student Support", body: `<p>For instant support or UPI pass activation, open <a href="${BOT_URL}" target="_blank" class="text-brand-600 underline font-bold">@ExamPassStudyTestBot</a> and send <code>/paysupport</code>.</p>` }
-        };
+        // Scroll-linked top progress bar
+        window.addEventListener("scroll", () => {
+            const bar = document.getElementById("scroll-progress");
+            if (!bar) return;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const pct = docHeight > 0 ? Math.min(100, (window.scrollY / docHeight) * 100) : 0;
+            bar.style.width = `${pct}%`;
+        }, { passive: true });
 
-        function openPolicyModal(type) {
-            document.getElementById("policy-title").innerText = POLICIES[type].title;
-            document.getElementById("policy-body").innerHTML = POLICIES[type].body;
-            document.getElementById("policy-modal").classList.remove("hidden");
-            document.getElementById("policy-modal").classList.add("flex");
-        }
-
-        function closePolicyModal() {
-            document.getElementById("policy-modal").classList.add("hidden");
-            document.getElementById("policy-modal").classList.remove("flex");
-        }
-
-        // Mobile Menu Toggle
-        const menuBtn = document.getElementById("mobile-menu-btn");
-        const mobileMenu = document.getElementById("mobile-menu");
-        menuBtn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            mobileMenu.classList.toggle("hidden");
+        document.addEventListener("copy", (e) => {
+            e.preventDefault();
+            showToast("Copying is disabled. Please read freely inside the portal.");
         });
-        document.addEventListener("click", (e) => {
-            if (!mobileMenu.contains(e.target) && !menuBtn.contains(e.target)) {
-                mobileMenu.classList.add("hidden");
+
+        document.addEventListener("cut", (e) => e.preventDefault());
+
+        document.addEventListener("keydown", (e) => {
+            const key = e.key.toLowerCase();
+            if (
+                e.key === "PrintScreen" ||
+                ((e.ctrlKey || e.metaKey) && ["p", "s", "c", "u"].includes(key)) ||
+                ((e.ctrlKey || e.metaKey) && e.shiftKey && ["i", "s", "c"].includes(key))
+            ) {
+                e.preventDefault();
+                triggerShield();
+                if (navigator.clipboard && e.key === "PrintScreen") {
+                    navigator.clipboard.writeText("").catch(() => {});
+                }
+                showToast("Screenshots, printing & downloads are restricted on NotesWala.");
             }
         });
 
-        renderNotes();
+        document.addEventListener("keyup", (e) => {
+            if (e.key === "PrintScreen") {
+                triggerShield();
+                showToast("Screenshot attempt detected — content shielded.");
+            }
+        });
+
+        window.addEventListener("blur", () => {
+            const modal = document.getElementById("study-modal");
+            if (modal && !modal.classList.contains("hidden")) {
+                document.getElementById("protected-scroll").classList.add("privacy-shield");
+            }
+        });
+
+        window.addEventListener("focus", () => {
+            document.getElementById("protected-scroll").classList.remove("privacy-shield");
+        });
+
+        initApp();
     </script>
 </body>
 </html>
+```
